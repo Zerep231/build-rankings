@@ -4,6 +4,8 @@ import { GAME_NAME, LOGIN_NAME, loginEmail } from "./identity.js";
 import { initSyncSettings } from "./sync-settings.js";
 import { getClient, fetchAllScores, supabaseConfigured } from "./supabase.js";
 import { initAdminExtras } from "./admin-extra.js";
+import { createPlayerPicker, playerDirectory } from "./players.js";
+import { initAdminTotals } from "./admin-totals.js";
 
 let supabase = null;
 let session = null;
@@ -12,8 +14,10 @@ let records = [];
 let loadError = "";
 let editing = null;
 let pendingReview = null;
-let pendingAdjustment = null;
 let authGeneration = 0;
+let totalsUI = null;
+let refreshing = false;
+const scorePicker = createPlayerPicker("player",()=>editing?"edit":"new");
 
 function resetScoreEdit() {
   editing = null;
@@ -22,34 +26,9 @@ function resetScoreEdit() {
   $("save").textContent = "Lưu lượt chấm";
   $("cancelScoreEdit").classList.add("hide");
   drawCriteria();
+  scorePicker.clear();
 }
 $("cancelScoreEdit").addEventListener("click", () => { if (!$("save").disabled) resetScoreEdit(); });
-$("adjustCategory").innerHTML = Object.entries(TYPES).map(([k,v]) => `<option value="${k}">${escapeHTML(v.name)}</option>`).join("");
-$("adjustForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const button = $("adjustForm").querySelector('button[type="submit"]');
-  if (button.disabled || !isAdmin || !session) return;
-  const values = { p_player_name: $("adjustPlayer").value.trim(), p_category: $("adjustCategory").value,
-    p_delta: Number($("adjustAmount").value), p_reason: $("adjustReason").value.trim() };
-  if (!GAME_NAME.test(values.p_player_name) || !TYPES[values.p_category] || !values.p_delta || !Number.isFinite(values.p_delta)
-      || Math.abs(values.p_delta)>1000000 || !Number.isInteger(values.p_delta*2) || values.p_reason.length<3 || values.p_reason.length>500) {
-    $("adjustStatus").textContent = "Kiểm tra tên nhân vật, BP theo bước 0.5 và lý do từ 3 đến 500 ký tự."; return;
-  }
-  const fingerprint = JSON.stringify([session.user.id,values]);
-  if (pendingAdjustment?.fingerprint !== fingerprint) pendingAdjustment = { fingerprint, id: crypto.randomUUID() };
-  button.disabled = true;
-  $("adjustStatus").textContent = "Đang lưu…";
-  try {
-    const { error } = await supabase.rpc("adjust_bp", { ...values, p_operation_id: pendingAdjustment.id });
-    if (error) throw error;
-    pendingAdjustment = null;
-    $("adjustForm").reset();
-    $("adjustStatus").textContent = "Đã lưu BP. Plugin nhận ở lần đồng bộ kế tiếp.";
-    await refresh();
-  } catch (error) { $("adjustStatus").textContent = friendlyError(error); }
-  finally { button.disabled = false; }
-});
-
 const status = (text, kind = "") => {
   $("authStatus").className = `notice ${kind}`;
   $("authStatus").textContent = text;
@@ -108,6 +87,8 @@ $("scoreForm").addEventListener("submit", async (event) => {
     if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
   };
   if (!session || !isAdmin) return fail("Tài khoản hiện tại chưa có quyền chấm điểm.");
+  const recipient=scorePicker.selected();
+  if (!recipient || recipient.name.toLowerCase()!==player.value.trim().toLowerCase()) return fail("Bấm chọn đúng nhân vật trong danh sách trước khi lưu. Khi chấm mới, danh sách online phải còn mới.",player);
   if (!GAME_NAME.test(player.value.trim())) return fail("Nhập đúng tên nhân vật trong game, gồm chữ, số, gạch dưới và có thể có dấu chấm đầu tên.", player);
   if (!project.value.trim()) return fail("Nhập tên công trình trước khi lưu.", project);
   if (!validScores()) return fail("Kiểm tra lại điểm từng tiêu chí: từ 0 tới mức tối đa, bước 0.5.");
@@ -115,12 +96,14 @@ $("scoreForm").addEventListener("submit", async (event) => {
   if (points <= 0) return fail("Tổng điểm phải lớn hơn 0.");
 
   const payload = {
-    player_name: player.value.trim(),
+    player_name: recipient.name,
     project_name: project.value.trim(),
     category: $("category").value,
     criteria_scores: getScores(),
     points,
     note: $("note").value.trim(),
+    player_uuid: recipient.uuid || null,
+    server_id: recipient.serverId || null,
   };
   const editTarget = editing;
   const fingerprint = JSON.stringify([session.user.id, editTarget?.id, payload]);
@@ -170,6 +153,7 @@ $("manageRows").addEventListener("click", async (e) => {
     const row = records.find((x) => String(x.id) === edit.dataset.editScore);
     if (!row) return;
     editing = { id: row.id, revision: row.revision || 1 };
+    scorePicker.choose({name:row.player_name,uuid:row.player_uuid,serverId:row.server_id,hasHistory:true,online:false});
     $("player").value = row.player_name;
     $("project").value = row.project_name;
     $("category").value = row.category;
@@ -217,13 +201,25 @@ $("exportCSV").addEventListener("click", () => {
 
 /* ---------------- Auth ---------------- */
 async function refresh() {
+  if (refreshing || !isAdmin) return;
+  refreshing=true;
   try {
-    records = await fetchAllScores(supabase, "build_scores");
+    const userId=session?.user.id;
+    const [saved,history] = await Promise.all([fetchAllScores(supabase,"build_scores"),fetchAllScores(supabase)]);
+    if(!isAdmin || session?.user.id!==userId)return;
+    records=saved;
+    const directory=await playerDirectory(supabase,history);
+    if(!isAdmin || session?.user.id!==userId)return;
+    scorePicker.update(directory);totalsUI?.update(directory);
     loadError = "";
   } catch (error) {
     loadError = String(error?.message || error);
+    scorePicker.fail(error);totalsUI?.fail(error);
+  } finally {
+    refreshing=false;
   }
   renderManage();
+  authUI();
 }
 
 function authUI() {
@@ -244,7 +240,7 @@ async function checkAdmin() {
     if (generation !== authGeneration) return;
     isAdmin = !error && Boolean(data);
   }
-  if (!isAdmin) { resetScoreEdit(); records = []; pendingAdjustment = null; $("syncConfig").value = ""; $("syncResult").classList.add("hide"); }
+  if (!isAdmin) { resetScoreEdit(); records = []; totalsUI?.reset(); $("syncConfig").value = ""; $("syncResult").classList.add("hide"); }
   initAdminExtras(supabase, isAdmin ? session.user : null);
   if (isAdmin) await refresh();
   authUI();
@@ -279,6 +275,8 @@ $("logout").addEventListener("click", () => supabase?.auth.signOut());
   try {
     supabase = await getClient();
     initSyncSettings(supabase, () => isAdmin);
+    totalsUI=initAdminTotals(supabase,()=>isAdmin,refresh);
+    setInterval(()=>{if(isAdmin && !document.hidden)refresh();},30000);
     if (!supabase) { authUI(); return; }
     session = (await supabase.auth.getSession()).data.session;
     // Defer: calling Supabase inside this callback can deadlock the auth client.

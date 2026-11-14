@@ -31,6 +31,7 @@
             <li><a href="#news">Tin tức</a></li>
             <li><a href="#join">Tham gia</a></li>
             <li><a href="#commands">Lệnh</a></li>
+            <li><a href="#enchants">Enchant</a></li>
             <li><a href="#rank">Xếp hạng</a></li>
             <li><a href="#gallery">Ảnh</a></li>
             <li><a href="#feedback">Góp ý</a></li>
@@ -253,7 +254,7 @@
           </div>
           <dl class="summary">
             <div class="panel panel-tight"><dt>Builder</dt><dd id="playersCount">0</dd></div>
-            <div class="panel panel-tight"><dt>Lượt chấm</dt><dd id="reviewsCount">0</dd></div>
+            <div class="panel panel-tight"><dt>Công trình</dt><dd id="reviewsCount">0</dd></div>
             <div class="panel panel-tight"><dt>Tổng BP</dt><dd id="totalBP">0</dd></div>
           </dl>
           <div class="podium" id="podium"></div>
@@ -262,8 +263,6 @@
             <div class="filters">
               <label class="visually-hidden" for="rankSearch">Tìm tên Minecraft</label>
               <input id="rankSearch" type="search" placeholder="Tìm tên Minecraft…" />
-              <label class="visually-hidden" for="rankCategory">Lọc hạng mục</label>
-              <select id="rankCategory"></select>
             </div>
             <div class="table-wrap">
               <table>
@@ -275,6 +274,15 @@
         </div>
       </section>
 
+      <section id="enchants" class="page-view page hide" aria-labelledby="enchantsTitle">
+        <div class="container stack">
+          <div class="page-head"><span class="eyebrow">Cẩm nang</span><h1 id="enchantsTitle">Enchant của server</h1><p>Chọn trang bị để tìm enchant phù hợp và xem thông số từng cấp.</p></div>
+          <div id="enchantGroups" class="stack" aria-label="Nhóm trang bị"></div>
+          <div class="field"><label for="enchantSearch">Tìm enchant theo tên hoặc mô tả</label><input id="enchantSearch" type="search" placeholder="Ví dụ: đào, giáp, Stormcaller…" /></div>
+          <div class="panel-title"><h2 id="enchantListTitle" tabindex="-1">Tất cả enchant</h2><span id="enchantCount" role="status" aria-live="polite"></span></div>
+          <div id="enchantList" class="enchant-grid"></div>
+        </div>
+      </section>
       <!-- ============ History ============ -->
       <section id="history" class="page-view page hide" aria-labelledby="historyTitle">
         <div class="container">
@@ -350,7 +358,10 @@
       </div>
     </div>
 
-    <!-- Account: sign in / sign up with Minecraft name + password -->
+    <dialog class="panel dialog" id="enchantDialog" aria-labelledby="enchantDetailTitle">
+      <div class="modal-head"><h2 id="enchantDetailTitle">Enchant</h2><button class="btn" type="button" data-close>Đóng</button></div><div id="enchantDetailBody"></div>
+    </dialog>
+    <!-- Account: website name + password -->
     <dialog class="panel dialog" id="accountDialog" aria-labelledby="accountTitle">
       <div class="modal-head"><h2 id="accountTitle">Tài khoản</h2><button class="btn btn-small" type="button" data-close>Đóng</button></div>
       <div id="accountSignedOut">

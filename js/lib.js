@@ -46,7 +46,7 @@ export function rankPlayers(records) {
     const key = name.toLowerCase();
     const p = byPlayer.get(key) || { name, total: 0, count: 0 };
     p.total += Number(r.points) || 0;
-    if (r.kind !== "adjustment") p.count++;
+    p.count += r.construction_delta === undefined ? (r.kind !== "adjustment" ? 1 : 0) : (Number(r.construction_delta) || 0);
     byPlayer.set(key, p);
   }
   return [...byPlayer.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));

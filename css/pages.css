@@ -538,6 +538,16 @@
   margin-bottom: var(--space-5);
 }
 /* Threads and admin controls must also fit narrow phones. */
+.equipment-grid, .enchant-grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
+.equipment-grid { gap: var(--space-3); grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
+.equipment-button { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-3); cursor: pointer; color: var(--ink); font: inherit; }
+.equipment-button[aria-pressed="true"] { background: var(--sky-low); outline: var(--px) solid var(--navy); }
+.equipment-icon { width: var(--space-6); height: var(--space-6); }
+.enchant-card { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.enchant-card .btn { margin-top: auto; }
+.player-picker-results { display: grid; gap: var(--space-2); max-height: 18rem; overflow-y: auto; margin-block: var(--space-3); }
+.player-choice { text-align: left; white-space: normal; justify-content: flex-start; gap: var(--space-3); }
+.player-selection { padding: var(--space-3); background: var(--panel); overflow-wrap: anywhere; }
 .ticket-thread { margin-block: var(--space-3); }
 .ticket-thread > summary { list-style: none; }
 .ticket-thread [data-thread-body] { margin-top: var(--space-3); overflow-wrap: anywhere; }

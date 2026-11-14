@@ -163,23 +163,26 @@
             </form>
           </section>
 
-          <section class="panel" aria-labelledby="adjustTitle">
-            <h2 id="adjustTitle">Cộng / trừ BP</h2>
-            <p class="field-hint">Điểm lưu vào lịch sử chung và tự đồng bộ với bảng trong game.</p>
-            <form id="adjustForm">
+          <section class="panel" aria-labelledby="totalsTitle">
+            <h2 id="totalsTitle">Sửa tổng player</h2>
+            <p class="field-hint">Chọn người đã có điểm để sửa tổng BP và số công trình. Lịch sử chấm cũ vẫn được giữ.</p>
+            <div class="panel-title"><h3>Player đã chấm</h3><button class="btn" type="button" id="reloadPlayers">Tải lại player</button></div>
+            <div id="playerTotalsRows"></div>
+            <form id="totalsForm">
               <div class="grid-2">
-                <div class="field"><label for="adjustPlayer">Tên nhân vật trong game</label><input id="adjustPlayer" maxlength="17" required /></div>
-                <div class="field"><label for="adjustCategory">Hạng mục</label><select id="adjustCategory"></select></div>
-                <div class="field"><label for="adjustAmount">BP thay đổi (số âm để trừ)</label><input id="adjustAmount" type="number" min="-1000000" max="1000000" step="0.5" required /></div>
-                <div class="field"><label for="adjustReason">Lý do</label><input id="adjustReason" minlength="3" maxlength="500" required /></div>
+                <div class="field"><label for="totalPlayer">Chọn nhân vật</label><input id="totalPlayer" maxlength="17" required /></div>
+                <div class="field"><label for="totalPoints">Tổng BP mong muốn</label><input id="totalPoints" type="number" min="0" max="999999999.5" step="0.5" required disabled /></div>
+                <div class="field"><label for="totalCount">Số công trình mong muốn</label><input id="totalCount" type="number" min="0" max="1000000" step="1" required disabled /></div>
+                <div class="field"><label for="totalReason">Lý do chỉnh sửa</label><input id="totalReason" minlength="3" maxlength="500" required /></div>
               </div>
-              <button class="btn btn-primary" type="submit">Lưu điều chỉnh</button>
-              <p class="form-status" id="adjustStatus" role="status" aria-live="polite"></p>
+              <button class="btn" type="submit">Xem thay đổi</button>
+              <div class="notice hide" id="totalPreview"><p id="totalPreviewText"></p><button class="btn btn-primary" id="totalConfirm" type="button">Xác nhận lưu tổng</button></div>
+              <p class="form-status" id="totalStatus" role="status" aria-live="polite"></p>
             </form>
           </section>
           <section class="panel" aria-labelledby="syncTitle">
             <h2 id="syncTitle">Kết nối DirtyLeaderboards</h2>
-            <p>Tạo khóa riêng cho server rồi chép cấu hình vào plugin 2.5.0. Khóa chỉ hiện một lần tại đây.</p>
+            <p>Tạo khóa riêng cho server rồi chép cấu hình vào plugin 2.6.0. Khóa chỉ hiện một lần tại đây.</p>
             <form id="syncForm">
               <div class="field"><label for="syncName">Tên server</label><input id="syncName" maxlength="80" required value="EQUAL SURVIVAL" /></div>
               <button class="btn" type="submit">Tạo khóa kết nối</button>

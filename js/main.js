@@ -8,8 +8,9 @@ import { initAccount } from "./account.js";
 import { initNews } from "./news.js";
 import { initGallery } from "./gallery.js";
 import { initFeedback } from "./feedback.js";
+import { initEnchants } from "./enchants.js";
 
-const PAGES = ["home", "news", "join", "commands", "rank", "history", "gallery", "feedback", "rules"];
+const PAGES = ["home", "news", "join", "commands", "rank", "history", "gallery", "feedback", "rules", "enchants"];
 const params = new URLSearchParams(location.search);
 let records = [];
 let loadError = "";
@@ -133,9 +134,7 @@ $("rubric").innerHTML = Object.values(TYPES).map((t) =>
 /* ---------------- Scores: ranking, top 5, history ---------------- */
 const categoryOptions = `<option value="all">Tất cả hạng mục</option>${Object.entries(TYPES).map(([k, v]) => `<option value="${k}">${escapeHTML(v.name)}</option>`).join("")}`;
 const validCategory = (v) => (v && (v === "all" || TYPES[v]) ? v : "all");
-$("rankCategory").innerHTML = categoryOptions;
 $("historyCategory").innerHTML = categoryOptions;
-$("rankCategory").value = validCategory(params.get("rankGroup"));
 $("historyCategory").value = validCategory(params.get("historyGroup"));
 $("rankSearch").value = params.get("rank") || "";
 $("historySearch").value = params.get("history") || "";
@@ -151,12 +150,10 @@ function renderScores() {
     ? top.map((p, i) => `<tr><td><span class="rank-badge" data-rank="${i + 1}">${i + 1}</span></td><td>${playerCell(p.name)}</td><td class="num"><b>${formatBP(p.total)}</b></td><td class="num">${p.count}</td></tr>`).join("")
     : emptyRow(4, failText || "Chưa có công trình nào được chấm.");
 
-  const cat = $("rankCategory").value;
-  const inCat = records.filter((r) => cat === "all" || r.category === cat);
-  const players = rankPlayers(inCat);
+  const players = rankPlayers(records);
   $("playersCount").textContent = players.length;
-  $("reviewsCount").textContent = inCat.filter((r) => r.kind !== "adjustment").length;
-  $("totalBP").textContent = formatBP(inCat.reduce((s, r) => s + (Number(r.points) || 0), 0));
+  $("reviewsCount").textContent = players.reduce((sum,p)=>sum+p.count,0);
+  $("totalBP").textContent = formatBP(records.reduce((s, r) => s + (Number(r.points) || 0), 0));
 
   const q = $("rankSearch").value.trim().toLocaleLowerCase("vi");
   const order = [2, 1, 3]; // silver, gold, bronze
@@ -174,20 +171,20 @@ function renderScores() {
   const hist = records.filter((r) => (hc === "all" || r.category === hc)
     && (!hq || `${r.player_name} ${r.project_name}`.toLocaleLowerCase("vi").includes(hq)));
   $("historyRows").innerHTML = hist.length
-    ? hist.map((r) => `<tr><td>${formatDate(r.created_at)}</td><td>${playerCell(r.player_name)}</td><td>${escapeHTML(r.project_name)}</td><td><span class="tag">${escapeHTML(TYPES[r.category]?.name || r.category)}</span></td><td class="num"><b>${formatBP(r.points)}</b></td><td><button class="btn btn-small" type="button" data-detail="${escapeHTML(r.id)}">Xem</button></td></tr>`).join("")
+    ? hist.map((r) => `<tr><td>${formatDate(r.created_at)}</td><td>${playerCell(r.player_name)}</td><td>${escapeHTML(r.project_name)}</td><td><span class="tag">${escapeHTML(TYPES[r.category]?.name || (r.category === "manual" ? "Điều chỉnh tổng" : r.category))}</span></td><td class="num"><b>${formatBP(r.points)}</b></td><td><button class="btn btn-small" type="button" data-detail="${escapeHTML(r.id)}">Xem</button></td></tr>`).join("")
     : emptyRow(6, failText || "Chưa có lượt chấm phù hợp với bộ lọc.");
 }
 
 for (const [input, key, fallback] of [["rankSearch", "rank", ""], ["historySearch", "history", ""]]) {
   $(input).addEventListener("input", () => { saveParam(key, $(input).value.trim(), fallback); renderScores(); });
 }
-for (const [select, key] of [["rankCategory", "rankGroup"], ["historyCategory", "historyGroup"]]) {
+for (const [select, key] of [["historyCategory", "historyGroup"]]) {
   $(select).addEventListener("change", () => { saveParam(key, $(select).value, "all"); renderScores(); });
 }
 
 /* ---------------- Detail modal ---------------- */
 function breakdown(r) {
-  if (r.kind === "adjustment") return `<h3>Điều chỉnh BP · ${r.source === "game" ? "Trong game" : "Website"}</h3><p>${formatDate(r.created_at)} · <b>${formatBP(r.points)} BP</b></p><p>${escapeHTML(r.note)}</p>`;
+  if (r.kind === "adjustment") return `<h3>${escapeHTML(r.project_name || "Điều chỉnh BP")} · ${r.source === "game" ? "Trong game" : "Website"}</h3><p>${formatDate(r.created_at)} · <b>${formatBP(r.points)} BP</b>${r.construction_delta ? ` · ${r.construction_delta>0?"+":""}${Number(r.construction_delta)} công trình` : ""}</p><p>${escapeHTML(r.note)}</p>`;
   const t = TYPES[r.category];
   if (!t) return "";
   const v = Array.isArray(r.criteria_scores) ? r.criteria_scores : [];
@@ -224,7 +221,7 @@ document.addEventListener("click", (e) => {
     const name = player.dataset.player;
     const list = records.filter((r) => String(r.player_name).toLowerCase() === name.toLowerCase());
     const total = list.reduce((s, r) => s + (Number(r.points) || 0), 0);
-    openModal(`<h2 id="detailTitle" style="display:flex;align-items:center;gap:.75rem">${avatar(name, 40)}${escapeHTML(name)}</h2><p><b>${formatBP(total)} BP</b> · ${list.filter((r) => r.kind !== "adjustment").length} công trình và lịch sử điều chỉnh</p>${list.map(breakdown).join("<hr>")}`);
+    openModal(`<h2 id="detailTitle" style="display:flex;align-items:center;gap:.75rem">${avatar(name, 40)}${escapeHTML(name)}</h2><p><b>${formatBP(total)} BP</b> · ${rankPlayers(list)[0]?.count || 0} công trình và lịch sử điều chỉnh</p>${list.map(breakdown).join("<hr>")}`);
     return;
   }
   const detail = e.target.closest("[data-detail]");
@@ -259,6 +256,7 @@ async function loadScores() {
 window.addEventListener("open-detail", () => openModal(null)); // gallery lightbox
 
 renderScores();
+initEnchants();
 loadScores();
 setInterval(() => { if (!document.hidden && ["#rank", "#history", "#home", ""].includes(location.hash)) loadScores(); }, 30000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadScores(); });
