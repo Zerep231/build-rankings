@@ -2,10 +2,10 @@
 export const SERVER = {
   name: "EQUAL SURVIVAL",
   tagline: "Sinh tồn thư thả: xây nhà, trồng trọt, cùng bạn bè chill mỗi ngày.",
-  javaHost: "luna.lumine.buzz",
-  javaPort: 25559,
-  bedrockHost: "luna.lumine.buzz",
-  bedrockPort: 19101,
+  javaHost: "bone.lumine.buzz",
+  javaPort: 25551,
+  bedrockHost: "bone.lumine.buzz",
+  bedrockPort: 25548,
   version: "Paper 26.2",
   clientVersion: "26.2",
   highlights: [
