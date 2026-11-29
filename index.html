@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>EQUAL SURVIVAL | Server Minecraft sinh tồn chill</title>
     <meta name="description" content="EQUAL SURVIVAL: server Minecraft sinh tồn chill, thư thả. Xem cách tham gia, lệnh cho member, bảng xếp hạng Build Points và nội quy." />
-    <meta name="theme-color" content="#7cc7f5" />
+    <meta name="theme-color" content="#182b25" />
     <meta property="og:title" content="EQUAL SURVIVAL" />
     <meta property="og:description" content="Server Minecraft sinh tồn chill: xây nhà, trồng trọt, cùng bạn bè thư giãn." />
     <meta property="og:image" content="assets/favicon.svg" />
@@ -22,7 +22,6 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Bỏ qua tới nội dung</a>
-    <div class="sky" aria-hidden="true"><span class="cloud cloud-1"></span><span class="cloud cloud-2"></span><span class="cloud cloud-3"></span></div>
 
     <header class="site-header">
       <div class="container header-inner">
@@ -55,40 +54,36 @@
     <main id="main" tabindex="-1">
       <!-- ============ Home ============ -->
       <section id="home" class="page-view" aria-labelledby="homeTitle">
-        <div class="container hero">
-          <div>
-            <div class="hero-brand">
-              <div class="badge"><img src="assets/logo.svg" alt="" width="124" height="124" /></div>
-              <div>
-                <h1 class="hero-title" id="homeTitle">EQUAL<br />SURVIVAL</h1>
-                <p class="hero-sub">MINECRAFT</p>
+        <div class="hero-banner">
+          <img class="hero-landscape" src="assets/valley.webp" srcset="assets/valley-small.webp 768w, assets/valley.webp 1536w" sizes="100vw" width="1536" height="864" fetchpriority="high" alt="" />
+          <div class="container hero">
+            <div class="hero-intro">
+              <p class="hero-sub">Minecraft sinh tồn</p>
+              <h1 class="hero-title" id="homeTitle">EQUAL<br />SURVIVAL</h1>
+              <p class="hero-lead" id="tagline"></p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" id="heroCopyJava" type="button">Sao chép IP Java</button>
+                <a class="btn" href="#join">Cách tham gia</a>
               </div>
             </div>
-            <p class="hero-lead" id="tagline"></p>
-            <div class="hero-actions">
-              <button class="btn btn-primary" id="heroCopyJava" type="button">Sao chép IP Java</button>
-              <a class="btn" href="#join">Cách tham gia</a>
-            </div>
+
+            <aside class="panel status-card" aria-labelledby="statusTitle">
+              <div class="panel-title">
+                <h2 id="statusTitle">Trạng thái server</h2>
+                <span class="status" id="statusPill" data-state="unknown"><span class="status-dot" aria-hidden="true"></span><span id="statusText">Đang kiểm tra…</span></span>
+              </div>
+              <dl class="status-meta">
+                <div><dt>Người chơi</dt><dd id="statusPlayers">-</dd></div>
+                <div><dt>Phiên bản</dt><dd id="statusVersion">-</dd></div>
+              </dl>
+              <div class="address-list">
+                <div class="address"><span class="address-label">Java</span><code id="javaAddress">-</code><button class="btn btn-small" id="copyJava" type="button">Sao chép</button></div>
+                <div class="address"><span class="address-label">Bedrock</span><code id="bedrockAddress">-</code><button class="btn btn-small" id="copyBedrock" type="button">Sao chép</button></div>
+              </div>
+              <p class="muted" id="statusNote" role="status" aria-live="polite"></p>
+            </aside>
           </div>
-
-          <aside class="panel status-card" aria-labelledby="statusTitle">
-            <div class="panel-title">
-              <h2 id="statusTitle">Trạng thái server</h2>
-              <span class="status" id="statusPill" data-state="unknown"><span class="status-dot" aria-hidden="true"></span><span id="statusText">Đang kiểm tra…</span></span>
-            </div>
-            <dl class="status-meta">
-              <div><dt>Người chơi</dt><dd id="statusPlayers">-</dd></div>
-              <div><dt>Phiên bản</dt><dd id="statusVersion">-</dd></div>
-            </dl>
-            <div class="address-list">
-              <div class="address"><span class="address-label">Java</span><code id="javaAddress">-</code><button class="btn btn-small" id="copyJava" type="button">Sao chép</button></div>
-              <div class="address"><span class="address-label">Bedrock</span><code id="bedrockAddress">-</code><button class="btn btn-small" id="copyBedrock" type="button">Sao chép</button></div>
-            </div>
-            <p class="muted" id="statusNote" role="status" aria-live="polite"></p>
-          </aside>
         </div>
-
-        <div class="ledge" aria-hidden="true"></div>
 
         <div class="container stack">
           <section aria-labelledby="whyTitle">

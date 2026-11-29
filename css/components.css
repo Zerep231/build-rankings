@@ -1,49 +1,16 @@
-/* ---------- Sky decoration: slow pixel clouds ---------- */
-.sky {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 32rem;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.cloud {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: transparent;
-  /* 8px pixels drawn with box-shadows: a blocky Minecraft-style cloud */
-  box-shadow:
-    16px 0 var(--cloud), 24px 0 var(--cloud), 32px 0 var(--cloud), 40px 0 var(--cloud),
-    8px 8px var(--cloud), 16px 8px var(--cloud), 24px 8px var(--cloud), 32px 8px var(--cloud), 40px 8px var(--cloud), 48px 8px var(--cloud), 56px 8px var(--cloud),
-    0 16px var(--cloud), 8px 16px var(--cloud), 16px 16px var(--cloud), 24px 16px var(--cloud), 32px 16px var(--cloud), 40px 16px var(--cloud), 48px 16px var(--cloud), 56px 16px var(--cloud), 64px 16px var(--cloud), 72px 16px var(--cloud),
-    0 24px var(--cloud-shade), 8px 24px var(--cloud-shade), 16px 24px var(--cloud-shade), 24px 24px var(--cloud-shade), 32px 24px var(--cloud-shade), 40px 24px var(--cloud-shade), 48px 24px var(--cloud-shade), 56px 24px var(--cloud-shade), 64px 24px var(--cloud-shade), 72px 24px var(--cloud-shade);
-  opacity: 0.95;
-  animation: drift linear infinite;
-}
-
-.cloud-1 { top: 5rem; left: -12rem; transform: scale(1.6); animation-duration: 140s; }
-.cloud-2 { top: 11rem; left: -12rem; transform: scale(1.1); animation-duration: 190s; animation-delay: -70s; }
-.cloud-3 { top: 2.5rem; left: -12rem; transform: scale(0.9); animation-duration: 230s; animation-delay: -150s; opacity: 0.8; }
-
-@keyframes drift {
-  from { translate: 0 0; }
-  to { translate: calc(100vw + 24rem) 0; }
-}
-
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgb(14 18 64 / 0.92);
+  background: #182b25;
   backdrop-filter: blur(6px);
   color: var(--pixel-white);
   border-bottom: var(--px) solid var(--navy);
 }
 
 .header-inner {
+  width: min(100% - var(--gutter) * 2, 85rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -93,7 +60,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-2);
+  white-space: nowrap;
   color: var(--pixel-white);
   text-decoration: none;
   font-weight: 600;
@@ -121,8 +89,8 @@
   white-space: nowrap;
 }
 
-/* Very small phones: logo only, the full name is still the link's accessible text */
-@media (max-width: 23rem) {
+/* Keep the account controls clear of the brand on narrow phones. */
+@media (max-width: 30rem) {
   .brand-text {
     position: absolute;
     width: 1px;
@@ -145,7 +113,7 @@
   }
 }
 
-@media (max-width: 75rem) {
+@media (max-width: 80rem) {
   .nav-toggle {
     display: inline-flex;
     align-items: center;
@@ -255,7 +223,7 @@
 }
 
 .btn-primary:hover {
-  background: #2f611b;
+  background: #204b34;
 }
 
 .btn-gold {
