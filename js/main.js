@@ -9,6 +9,7 @@ import { initNews } from "./news.js";
 import { initGallery } from "./gallery.js";
 import { initFeedback } from "./feedback.js";
 import { initEnchants } from "./enchants.js";
+import { initNotifications } from "./notifications.js";
 
 const PAGES = ["home", "news", "join", "commands", "rank", "history", "gallery", "feedback", "rules", "enchants"];
 const params = new URLSearchParams(location.search);
@@ -264,6 +265,7 @@ window.addEventListener("hashchange", () => { if (["#rank", "#history"].includes
 
 // Accounts, news, gallery and feedback share one Supabase client.
 getClient().then((client) => {
+  if (client) initNotifications(client);
   initAccount(client);
   initNews(client);
   initGallery(client);

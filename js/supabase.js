@@ -7,7 +7,7 @@ export const supabaseConfigured = Boolean(SUPABASE.url && SUPABASE.anonKey);
 
 export function getClient() {
   if (!supabaseConfigured) return Promise.resolve(null);
-  clientPromise ??= import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")
+  clientPromise ??= import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm")
     .then(({ createClient }) => createClient(SUPABASE.url, SUPABASE.anonKey));
   return clientPromise;
 }

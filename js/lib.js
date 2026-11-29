@@ -15,8 +15,15 @@ export function avatar(name, size = 28) {
     return `<span class="avatar" style="width:${size}px;height:${size}px" aria-hidden="true"></span>`;
   }
   const src = AVATAR_URL.replace("{name}", encodeURIComponent(name));
-  return `<img class="avatar" src="${escapeHTML(src)}" width="${size}" height="${size}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`;
+  return `<img class="avatar" src="${escapeHTML(src)}" width="${size}" height="${size}" alt="" loading="lazy">`;
 }
+
+// Image errors do not bubble, so listen during capture for dynamically rendered avatars.
+document.addEventListener("error", (event) => {
+  if (event.target instanceof HTMLImageElement && event.target.classList.contains("avatar")) {
+    event.target.removeAttribute("src");
+  }
+}, true);
 
 /** Copy text and show short feedback on the button, then restore its label. */
 export function bindCopy(button, getValue) {

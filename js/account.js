@@ -2,6 +2,7 @@ import { LOGIN_NAME, loginEmail } from "./identity.js";
 import { $, openDialog, closeDialog, friendlyError } from "./lib.js";
 
 const listeners = new Set();
+const sessionListeners = new Set();
 const state = { client: null, session: null, profile: null };
 
 export const account = {
@@ -11,6 +12,7 @@ export const account = {
   /** Player with a profile that is not banned: may post, report and vote. */
   get canPost() { return Boolean(state.profile && !state.profile.is_banned); },
   onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+  onSessionChange(fn) { sessionListeners.add(fn); return () => sessionListeners.delete(fn); },
   /** Opens the sign-in dialog when needed; returns true if the player can act now. */
   require(message) {
     if (account.canPost) return true;
@@ -23,6 +25,14 @@ export const account = {
   },
 };
 
+function setSession(session) {
+  const changed = state.session?.user.id !== session?.user.id;
+  state.session = session;
+  if (!changed) return;
+  state.profile = null;
+  renderButton();
+  sessionListeners.forEach((fn) => fn(session?.user ?? null));
+}
 
 async function loadProfile() {
   const userId = state.session?.user.id;
@@ -126,10 +136,10 @@ export function initAccount(client) {
   });
 
   if (!client) { renderButton(); return; }
-  client.auth.getSession().then(({ data }) => { state.session = data.session; loadProfile(); });
+  client.auth.getSession().then(({ data }) => { setSession(data.session); loadProfile(); });
   // Defer: calling Supabase inside this callback can deadlock the auth client.
   client.auth.onAuthStateChange((_event, session) => {
-    state.session = session;
+    setSession(session);
     setTimeout(loadProfile, 0);
   });
 }

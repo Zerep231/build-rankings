@@ -9,6 +9,7 @@ let started = false;
 let adminUser = null;
 const background = (task) => Promise.resolve(task).catch((error) => alert(friendlyError(error)));
 const onAsync = (element, event, handler) => element.addEventListener(event, (e) => {
+  if (!adminUser) return;
   try { background(handler(e)); } catch (error) { alert(friendlyError(error)); }
 });
 const setupHint = '<p class="notice warning">Chưa chạy <code>supabase-v2.sql</code> trên Supabase, nên mục này chưa dùng được.</p>';
@@ -50,7 +51,7 @@ async function loadNews() {
   $("annRows").innerHTML = news.map((a) => `<div class="manage-row">
       <span>${a.pinned ? '<span class="label label-new">Ghim</span> ' : ""}<span class="label ${a.kind === "event" ? "label-event" : "label-new"}">${a.kind === "event" ? "Event" : "Thông báo"}</span>
       <b>${escapeHTML(a.title)}</b> · ${a.starts_at ? escapeHTML(formatDateTime(a.starts_at)) : escapeHTML(relativeTime(a.created_at))}</span>
-      <span><button class="btn btn-small" type="button" data-edit-ann="${a.id}">Sửa</button><button class="btn btn-small btn-danger" type="button" data-del-ann="${a.id}">Xóa</button></span>
+      <span><button class="btn btn-small" type="button" data-edit-ann="${escapeHTML(a.id)}">Sửa</button><button class="btn btn-small btn-danger" type="button" data-del-ann="${escapeHTML(a.id)}">Xóa</button></span>
     </div>`).join("") || '<p class="muted">Chưa có thông báo nào.</p>';
 }
 
@@ -128,8 +129,8 @@ async function loadPhotos() {
   $("photoRows").innerHTML = photos.map((p) => `<article class="panel panel-tight photo-card">
       <img src="${escapeHTML(url(p.image_path))}" alt="${escapeHTML(p.title)}" loading="lazy" />
       <h3>${escapeHTML(p.title)}</h3>
-      <p class="photo-meta">${escapeHTML(nameOf(p.user_id))} · ${escapeHTML(relativeTime(p.created_at))} · ${p.report_count} báo cáo ${p.hidden ? '<span class="label label-private">Đang ẩn</span>' : ""}</p>
-      <span><button class="btn btn-small" type="button" data-toggle-photo="${p.id}">${p.hidden ? "Hiện lại" : "Ẩn"}</button><button class="btn btn-small btn-danger" type="button" data-del-photo="${p.id}">Xóa</button></span>
+      <p class="photo-meta">${escapeHTML(nameOf(p.user_id))} · ${escapeHTML(relativeTime(p.created_at))} · ${escapeHTML(p.report_count)} báo cáo ${p.hidden ? '<span class="label label-private">Đang ẩn</span>' : ""}</p>
+      <span><button class="btn btn-small" type="button" data-toggle-photo="${escapeHTML(p.id)}">${p.hidden ? "Hiện lại" : "Ẩn"}</button><button class="btn btn-small btn-danger" type="button" data-del-photo="${escapeHTML(p.id)}">Xóa</button></span>
     </article>`).join("") || '<p class="muted">Không có ảnh nào cần xem.</p>';
 }
 
@@ -170,16 +171,16 @@ async function loadTickets() {
   tickets = data || [];
   const nameOf = await namesFor(client, tickets.map((t) => t.user_id));
   $("tkRows").innerHTML = tickets.map((t) => `<article class="panel panel-tight">
-      <div class="news-meta"><span class="label label-${t.kind}">${t.kind === "bug" ? "Báo lỗi" : "Đề xuất"}</span>
+      <div class="news-meta"><span class="label label-${escapeHTML(t.kind)}">${t.kind === "bug" ? "Báo lỗi" : "Đề xuất"}</span>
         ${t.is_private ? '<span class="label label-private">Chỉ admin xem</span>' : ""}
-        <span>${escapeHTML(nameOf(t.user_id))} · ${escapeHTML(relativeTime(t.created_at))} · ${t.vote_count} ủng hộ</span></div>
+        <span>${escapeHTML(nameOf(t.user_id))} · ${escapeHTML(relativeTime(t.created_at))} · ${escapeHTML(t.vote_count)} ủng hộ</span></div>
       <h3>${escapeHTML(t.title)}</h3>
       <p class="ticket-body">${escapeHTML(t.body)}</p>
-      <form class="grid-2" data-ticket="${t.id}" style="gap: var(--space-3)">
-        <div class="field" style="margin:0"><label for="st-${t.id}">Trạng thái</label>
-          <select id="st-${t.id}" name="status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${k === t.status ? " selected" : ""}>${v}</option>`).join("")}</select></div>
+      <form class="grid-2" data-ticket="${escapeHTML(t.id)}" style="gap: var(--space-3)">
+        <div class="field" style="margin:0"><label for="st-${escapeHTML(t.id)}">Trạng thái</label>
+          <select id="st-${escapeHTML(t.id)}" name="status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${k === t.status ? " selected" : ""}>${v}</option>`).join("")}</select></div>
         <label class="check-row" style="align-self:end"><input type="checkbox" name="is_private"${t.is_private ? " checked" : ""} /> Chỉ admin xem</label>
-        <span><button class="btn btn-small btn-primary" type="submit">Lưu</button><button class="btn btn-small btn-danger" type="button" data-del-ticket="${t.id}">Xóa</button></span>
+        <span><button class="btn btn-small btn-primary" type="submit">Lưu</button><button class="btn btn-small btn-danger" type="button" data-del-ticket="${escapeHTML(t.id)}">Xóa</button></span>
       </form>
       ${t.admin_reply ? `<div class="reply" data-legacy-reply><b>Phản hồi trước đây:</b><p>${escapeHTML(t.admin_reply)}</p></div>` : ""}
       ${threadHTML(t.id)}
@@ -223,7 +224,7 @@ function renderPlayers() {
   const q = $("plSearch").value.trim().toLowerCase();
   $("plRows").innerHTML = players.filter((p) => !q || p.username.toLowerCase().includes(q)).map((p) => `<div class="manage-row">
       <span><b>${escapeHTML(p.username)}</b> · tham gia ${escapeHTML(relativeTime(p.created_at))} ${p.is_banned ? '<span class="label label-private">Đã khóa</span>' : ""}</span>
-      <span><button class="btn btn-small" type="button" data-rename="${p.id}">Đổi tên</button><button class="btn btn-small ${p.is_banned ? "" : "btn-danger"}" type="button" data-ban="${p.id}">${p.is_banned ? "Mở khóa" : "Khóa"}</button></span>
+      <span><button class="btn btn-small" type="button" data-rename="${escapeHTML(p.id)}">Đổi tên</button><button class="btn btn-small ${p.is_banned ? "" : "btn-danger"}" type="button" data-ban="${escapeHTML(p.id)}">${p.is_banned ? "Mở khóa" : "Khóa"}</button></span>
     </div>`).join("") || '<p class="muted">Chưa có người chơi nào.</p>';
 }
 function bindPlayers() {

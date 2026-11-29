@@ -18,6 +18,7 @@
 
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 
@@ -85,6 +86,12 @@
   letter-spacing: 0.08em;
   color: var(--navy);
   text-shadow: 3px 3px 0 var(--pixel-white);
+}
+
+@media (max-width: 23rem) {
+  .hero-title {
+    font-size: clamp(1.5rem, 8.75vw, 2rem);
+  }
 }
 
 .hero-sub {

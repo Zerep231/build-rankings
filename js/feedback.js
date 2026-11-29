@@ -34,11 +34,11 @@ function render() {
       return `<article class="panel ticket">
         <button class="vote" type="button" data-vote="${escapeHTML(t.id)}" aria-pressed="${voted}" ${canVote ? "" : "disabled"}
           aria-label="${canVote ? (voted ? "Bỏ ủng hộ" : "Ủng hộ") + ` đề xuất ${escapeHTML(t.title)}` : "Báo lỗi không cần ủng hộ"}">
-          <span aria-hidden="true">▲</span><span>${t.vote_count}</span></button>
+          <span aria-hidden="true">▲</span><span>${escapeHTML(t.vote_count)}</span></button>
         <div>
           <div class="news-meta">
-            <span class="label label-${t.kind}">${KIND[t.kind]}</span>
-            <span class="label label-${t.status}">${STATUS[t.status]}</span>
+            <span class="label label-${escapeHTML(t.kind)}">${escapeHTML(KIND[t.kind])}</span>
+            <span class="label label-${escapeHTML(t.status)}">${escapeHTML(STATUS[t.status])}</span>
             ${t.is_private ? '<span class="label label-private">Chỉ admin xem</span>' : ""}
             <span style="display:inline-flex;align-items:center;gap:.4rem">${avatar(name, 20)}${escapeHTML(name)}</span>
             <span>${escapeHTML(relativeTime(t.created_at))}</span>

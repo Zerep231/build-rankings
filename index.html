@@ -2,6 +2,8 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: blob:; connect-src 'self' https://rytcmsndgwyeoqikesgz.supabase.co https://api.mcsrvstat.us; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>EQUAL SURVIVAL | Server Minecraft sinh tồn chill</title>
     <meta name="description" content="EQUAL SURVIVAL: server Minecraft sinh tồn chill, thư thả. Xem cách tham gia, lệnh cho member, bảng xếp hạng Build Points và nội quy." />
@@ -36,9 +38,14 @@
             <li><a href="#gallery">Ảnh</a></li>
             <li><a href="#feedback">Góp ý</a></li>
             <li><a href="#rules">Nội quy</a></li>
+            <li><a href="admin.html">Quản trị</a></li>
           </ul>
         </nav>
         <div class="header-actions">
+          <button class="btn btn-small notification-button hide" id="notificationButton" type="button" aria-label="Thông báo" aria-haspopup="dialog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+            <span id="notificationCount" class="notification-count hide" aria-hidden="true"></span>
+          </button>
           <button class="btn btn-small btn-gold" id="accountButton" type="button">Đăng nhập</button>
           <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav">MENU</button>
         </div>
@@ -398,6 +405,13 @@
           <button class="btn btn-danger" type="button" id="signOut">Đăng xuất</button>
         </div>
       </div>
+    </dialog>
+
+    <dialog class="panel dialog" id="notificationDialog" aria-labelledby="notificationTitle">
+      <div class="modal-head"><h2 id="notificationTitle">Thông báo</h2><button class="btn btn-small" type="button" data-close>Đóng</button></div>
+      <p id="notificationStatus" role="status"></p>
+      <button class="btn btn-small hide" id="notificationReadAll" type="button">Đánh dấu tất cả đã đọc</button>
+      <ul class="notification-list" id="notificationList"></ul>
     </dialog>
 
     <!-- Upload a gallery image -->

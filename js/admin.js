@@ -189,7 +189,11 @@ $("exportCSV").addEventListener("click", () => {
   const rows = records.map((r) => [new Date(r.created_at).toISOString(), r.player_name, r.project_name,
     TYPES[r.category]?.name || r.category, r.points, JSON.stringify(r.criteria_scores), r.note || ""]);
   // Prefix formula-like cells so spreadsheet apps do not execute them.
-  const cell = (x) => { let s = String(x ?? ""); if (/^[=+\-@]/.test(s)) s = `'${s}`; return `"${s.replace(/"/g, '""')}"`; };
+  const cell = (value) => {
+    const text = String(value ?? "");
+    const prefix = /^(?:[\t\r\n]|[\s\u0000-\u001f\u007f]*[=+\-@＝＋－＠])/u.test(text) ? "'" : "";
+    return `"${prefix}${text.replace(/"/g, '""')}"`;
+  };
   const csv = [head, ...rows].map((row) => row.map(cell).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
@@ -230,6 +234,16 @@ function authUI() {
   else if (isAdmin) status(`Đã xác minh quyền admin: ${session.user.user_metadata?.username || session.user.email?.split("@")[0] || "admin"}`, "success");
   else if (session) status("Tài khoản đã đăng nhập nhưng chưa được cấp quyền admin.", "warning");
   else status("Đăng nhập để chấm điểm.");
+}
+
+function setSession(next) {
+  const changedUser = session?.user.id !== next?.user.id;
+  session = next;
+  if (!changedUser) return;
+  authGeneration++;
+  isAdmin = false;
+  $("adminArea").classList.add("hide");
+  initAdminExtras(supabase, null);
 }
 
 async function checkAdmin() {
@@ -278,9 +292,9 @@ $("logout").addEventListener("click", () => supabase?.auth.signOut());
     totalsUI=initAdminTotals(supabase,()=>isAdmin,refresh);
     setInterval(()=>{if(isAdmin && !document.hidden)refresh();},30000);
     if (!supabase) { authUI(); return; }
-    session = (await supabase.auth.getSession()).data.session;
+    setSession((await supabase.auth.getSession()).data.session);
     // Defer: calling Supabase inside this callback can deadlock the auth client.
-    supabase.auth.onAuthStateChange((_event, next) => { session = next; setTimeout(checkAdmin, 0); });
+    supabase.auth.onAuthStateChange((_event, next) => { setSession(next); setTimeout(checkAdmin, 0); });
     await checkAdmin();
   } catch (error) {
     status(`Lỗi kết nối: ${error?.message || error}`, "error");
