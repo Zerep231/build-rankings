@@ -199,6 +199,10 @@
             <button class="chip" type="button" data-news="event" aria-pressed="false">Event</button>
             <button class="chip" type="button" data-news="news" aria-pressed="false">Thông báo</button>
           </div>
+          <section class="stack" aria-labelledby="buildEventsTitle">
+            <h2 id="buildEventsTitle">Sự kiện xây dựng</h2>
+            <div id="buildEvents" class="stack" aria-live="polite"></div>
+          </section>
           <div class="news-list" id="newsList" aria-live="polite"><p class="table-message">Đang tải…</p></div>
         </div>
       </section>
@@ -254,6 +258,11 @@
             <span class="eyebrow">Xếp hạng</span>
             <h1 id="rankTitle">Bảng xếp hạng Build Points</h1>
             <p>Điểm cộng dồn từ các công trình đã được admin chấm. Bấm vào tên để xem chi tiết, hoặc xem <a href="#history">lịch sử chấm</a>.</p>
+          </div>
+          <div class="filters">
+            <button class="btn btn-primary" id="openBuildSubmission" type="button">Gửi công trình</button>
+            <button class="btn" id="openMyBuilds" type="button">Công trình của tôi</button>
+            <a class="btn" href="#news">Sự kiện xây dựng</a>
           </div>
           <dl class="summary">
             <div class="panel panel-tight"><dt>Builder</dt><dd id="playersCount">0</dd></div>
@@ -408,6 +417,23 @@
       <p id="notificationStatus" role="status"></p>
       <button class="btn btn-small hide" id="notificationReadAll" type="button">Đánh dấu tất cả đã đọc</button>
       <ul class="notification-list" id="notificationList"></ul>
+    </dialog>
+
+    <dialog class="panel dialog" id="buildSubmitDialog" aria-labelledby="buildSubmitTitle">
+      <div class="modal-head"><h2 id="buildSubmitTitle">Gửi công trình</h2><button class="btn btn-small" type="button" data-close>Đóng</button></div>
+      <form id="buildSubmitForm">
+        <p id="buildSubmitEvent" class="hide"></p>
+        <div class="field"><label for="buildSubmitPlayer">Tên Minecraft</label><input id="buildSubmitPlayer" maxlength="17" type="text" required /></div>
+        <div class="field"><label for="buildSubmitName">Tên công trình</label><input id="buildSubmitName" maxlength="120" type="text" required /></div>
+        <div class="field"><label for="buildSubmitDescription">Mô tả công trình</label><textarea id="buildSubmitDescription" maxlength="2000" rows="4"></textarea></div>
+        <div class="field"><label for="buildSubmitImage">Ảnh công trình</label><input id="buildSubmitImage" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="buildSubmitImageHint" /><p id="buildSubmitImageHint" class="field-hint">JPG, PNG hoặc WebP tối đa 15 MB. Ảnh chỉ dành cho bạn và admin.</p></div>
+        <button class="btn btn-primary" id="buildSubmitSave" type="submit">Gửi bài</button>
+        <p id="buildSubmitStatus" class="form-status" role="status"></p>
+      </form>
+    </dialog>
+    <dialog class="panel dialog" id="myBuildsDialog" aria-labelledby="myBuildsTitle">
+      <div class="modal-head"><h2 id="myBuildsTitle">Công trình của tôi</h2><button class="btn btn-small" type="button" data-close>Đóng</button></div>
+      <div class="stack" id="myBuilds" aria-live="polite"></div>
     </dialog>
 
     <!-- Upload a gallery image -->

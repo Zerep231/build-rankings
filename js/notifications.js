@@ -1,3 +1,4 @@
+import { BUILD_STATUS } from "./build-submissions.js";
 import { account } from "./account.js";
 import { $, closeDialog, escapeHTML, isMissingTable, openDialog } from "./lib.js";
 import { initTicketThreads, threadHTML } from "./ticket-thread.js";
@@ -39,6 +40,17 @@ async function recentUpdates(client, userId) {
       version: JSON.stringify([ticket.status, reply?.id ?? hasReply]),
     }];
   }).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+}
+
+async function recentBuildUpdates(client, userId) {
+  const { data, error } = await client.from("build_submissions")
+    .select("id,title,status,updated_at").eq("user_id", userId)
+    .in("status", ["needs_info", "graded"]).order("updated_at", { ascending: false }).limit(50);
+  if (error) return [];
+  return data.map((row) => ({
+    id: `build:${row.id}`, buildId: row.id, title: row.title, message: BUILD_STATUS[row.status],
+    date: row.updated_at, version: row.updated_at,
+  }));
 }
 
 export function initNotifications(client) {
@@ -87,7 +99,8 @@ export function initNotifications(client) {
     const request = generation;
     pending = true;
     try {
-      const next = await recentUpdates(client, userId);
+      const [tickets, builds] = await Promise.all([recentUpdates(client, userId), recentBuildUpdates(client, userId)]);
+      const next = [...tickets, ...builds].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
       if (request !== generation) return;
       const changed = JSON.stringify(updates) !== JSON.stringify(next);
       updates = next;
@@ -96,7 +109,7 @@ export function initNotifications(client) {
           <span class="label label-new" data-unread>Mới</span>
           <h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.message)}</p>
           ${item.legacyReply ? `<p class="ticket-body" data-legacy-reply>${escapeHTML(item.legacyReply)}</p>` : ""}
-          ${threadHTML(item.id)}
+          ${item.buildId ? `<button class="btn btn-small" type="button" data-notification-build="${escapeHTML(item.buildId)}">Xem bài nộp</button>` : threadHTML(item.id)}
         </article></li>`).join("");
       }
       status.textContent = updates.length ? "" : "Chưa có thông báo nào.";
@@ -115,6 +128,15 @@ export function initNotifications(client) {
     const item = updates.find(({ id }) => String(id) === thread.dataset.thread);
     if (item) markRead([item]);
   }, true);
+  list.addEventListener("click", (event) => {
+    const id = event.target.closest("[data-notification-build]")?.dataset.notificationBuild;
+    if (!id) return;
+    const item = updates.find((row) => row.buildId === id);
+    if (!item) return;
+    markRead([item]);
+    closeDialog(dialog.id);
+    window.dispatchEvent(new CustomEvent("open-build-submission", { detail: id }));
+  });
   button.addEventListener("click", () => { openDialog(dialog.id); refresh(); });
   readAll.addEventListener("click", () => markRead(updates));
   account.onSessionChange((user) => {

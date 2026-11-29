@@ -5,6 +5,7 @@ import { initSyncSettings } from "./sync-settings.js";
 import { getClient, fetchAllScores, supabaseConfigured } from "./supabase.js";
 import { initAdminExtras } from "./admin-extra.js";
 import { createPlayerPicker, playerDirectory } from "./players.js";
+import { initBuildAdmin } from "./build-admin.js";
 import { initAdminTotals } from "./admin-totals.js";
 
 let supabase = null;
@@ -13,6 +14,8 @@ let isAdmin = false;
 let records = [];
 let loadError = "";
 let editing = null;
+let buildSubmission = null;
+let buildAdmin = null;
 let pendingReview = null;
 let authGeneration = 0;
 let totalsUI = null;
@@ -21,6 +24,11 @@ const scorePicker = createPlayerPicker("player",()=>editing?"edit":"new");
 
 function resetScoreEdit() {
   editing = null;
+  buildSubmission = null;
+  $("activeBuildSubmission").classList.add("hide");
+  $("activeBuildSubmission").textContent = "";
+  $("project").readOnly = false;
+  $("category").disabled = false;
   pendingReview = null;
   $("scoreForm").reset();
   $("save").textContent = "Lưu lượt chấm";
@@ -106,6 +114,10 @@ $("scoreForm").addEventListener("submit", async (event) => {
     server_id: recipient.serverId || null,
   };
   const editTarget = editing;
+  const submission = buildSubmission;
+  if (submission && recipient.name.toLowerCase() !== submission.player_name.toLowerCase()) {
+    return fail("Chọn đúng nhân vật đã ghi trong bài nộp.", player);
+  }
   const fingerprint = JSON.stringify([session.user.id, editTarget?.id, payload]);
   if (pendingReview?.fingerprint !== fingerprint) pendingReview = { fingerprint, id: crypto.randomUUID() };
   button.disabled = true;
@@ -113,7 +125,11 @@ $("scoreForm").addEventListener("submit", async (event) => {
   $("saveStatus").textContent = "Đang lưu…";
   try {
     let result;
-    if (editTarget) {
+    if (submission) {
+      result = await supabase.rpc("grade_build_submission", {
+        p_id: submission.id, p_updated_at: submission.updated_at, p_score: payload,
+      });
+    } else if (editTarget) {
       result = await supabase.from("build_scores").update(payload).eq("id", editTarget.id)
         .eq("revision", editTarget.revision).select("id").maybeSingle();
     } else {
@@ -128,6 +144,7 @@ $("scoreForm").addEventListener("submit", async (event) => {
     resetScoreEdit();
     $("saveStatus").textContent = `Đã lưu ${formatBP(points)} BP cho ${payload.player_name}.`;
     await refresh();
+    if (submission) await buildAdmin.refresh();
   } catch {
     fail("Không kết nối được cơ sở dữ liệu. Thử lưu lại nhé.");
   } finally {
@@ -244,6 +261,8 @@ function setSession(next) {
   isAdmin = false;
   $("adminArea").classList.add("hide");
   initAdminExtras(supabase, null);
+  buildAdmin?.clear();
+  resetScoreEdit();
 }
 
 async function checkAdmin() {
@@ -256,7 +275,11 @@ async function checkAdmin() {
   }
   if (!isAdmin) { resetScoreEdit(); records = []; totalsUI?.reset(); $("syncConfig").value = ""; $("syncResult").classList.add("hide"); }
   initAdminExtras(supabase, isAdmin ? session.user : null);
-  if (isAdmin) await refresh();
+  if (isAdmin) {
+    await Promise.all([refresh(), buildAdmin.refresh()]);
+  } else {
+    buildAdmin.clear();
+  }
   authUI();
 }
 
@@ -292,6 +315,25 @@ $("logout").addEventListener("click", () => supabase?.auth.signOut());
     totalsUI=initAdminTotals(supabase,()=>isAdmin,refresh);
     setInterval(()=>{if(isAdmin && !document.hidden)refresh();},30000);
     if (!supabase) { authUI(); return; }
+    buildAdmin = initBuildAdmin(supabase, () => isAdmin ? session?.user : null, (row) => {
+      if ($("save").disabled) return;
+      resetScoreEdit();
+      buildSubmission = row;
+      $("project").value = row.title;
+      $("project").readOnly = true;
+      $("player").value = row.player_name;
+      $("player").dispatchEvent(new Event("input"));
+      if (row.build_events) {
+        $("category").value = row.build_events.category;
+        $("category").disabled = true;
+      }
+      drawCriteria();
+      $("activeBuildSubmission").textContent = `Đang chấm bài “${row.title}” của ${row.player_name}.`;
+      $("activeBuildSubmission").classList.remove("hide");
+      $("cancelScoreEdit").classList.remove("hide");
+      $("player").focus();
+      $("player").scrollIntoView({ block: "center" });
+    });
     setSession((await supabase.auth.getSession()).data.session);
     // Defer: calling Supabase inside this callback can deadlock the auth client.
     supabase.auth.onAuthStateChange((_event, next) => { setSession(next); setTimeout(checkAdmin, 0); });

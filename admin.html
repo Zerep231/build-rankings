@@ -132,9 +132,30 @@
           </div>
 
           <div class="stack" data-panel="bp">
+          <section class="panel" aria-labelledby="buildQueueTitle">
+            <div class="panel-title"><h2 id="buildQueueTitle">Hàng chờ công trình</h2><button class="btn btn-small" id="reloadBuildQueue" type="button">Tải lại</button></div>
+            <div id="buildQueue" class="stack" aria-live="polite"></div>
+            <p id="buildQueueStatus" class="form-status" role="status"></p>
+          </section>
+          <section class="panel" aria-labelledby="buildEventAdminTitle">
+            <h2 id="buildEventAdminTitle">Mở sự kiện xây dựng</h2>
+            <form id="buildEventForm">
+              <div class="field"><label for="buildEventTitle">Chủ đề</label><input id="buildEventTitle" type="text" maxlength="120" required /></div>
+              <div class="field"><label for="buildEventRules">Tiêu chí và thể lệ</label><textarea id="buildEventRules" rows="4" maxlength="4000" required></textarea></div>
+              <div class="field"><label for="buildEventCategory">Hạng mục chấm BP</label><select id="buildEventCategory" required></select></div>
+              <p class="field-hint">Giờ Việt Nam (UTC+7).</p>
+              <div class="grid-2">
+                <div class="field"><label for="buildEventStart">Mở nhận bài</label><input id="buildEventStart" type="datetime-local" required /></div>
+                <div class="field"><label for="buildEventEnd">Hạn nộp</label><input id="buildEventEnd" type="datetime-local" required /></div>
+              </div>
+              <button class="btn btn-primary" type="submit">Đăng sự kiện</button>
+              <p id="buildEventStatus" class="form-status" role="status"></p>
+            </form>
+          </section>
           <div class="filters" style="margin: 0"><button class="btn" id="exportCSV" type="button">Xuất lịch sử CSV</button></div>
           <section class="panel" aria-labelledby="scoreTitle">
             <h2 id="scoreTitle">Chấm công trình</h2>
+            <p id="activeBuildSubmission" class="notice hide"></p>
             <form id="scoreForm" novalidate>
               <div class="grid-2" style="gap: 0 var(--space-5)">
                 <div class="field">

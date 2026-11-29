@@ -9,6 +9,7 @@ import { initNews } from "./news.js";
 import { initGallery } from "./gallery.js";
 import { initFeedback } from "./feedback.js";
 import { initEnchants } from "./enchants.js";
+import { initBuildSubmissions } from "./build-submissions.js";
 import { initNotifications } from "./notifications.js";
 
 const PAGES = ["home", "news", "join", "commands", "rank", "history", "gallery", "feedback", "rules", "enchants"];
@@ -267,12 +268,14 @@ window.addEventListener("hashchange", () => { if (["#rank", "#history"].includes
 getClient().then((client) => {
   if (client) initNotifications(client);
   initAccount(client);
+  initBuildSubmissions(client);
   initNews(client);
   initGallery(client);
   initFeedback(client);
 }).catch((error) => {
   console.error("Could not start Supabase", error);
   initAccount(null);
+  initBuildSubmissions(null);
   initNews(null);
   initGallery(null);
   initFeedback(null);
