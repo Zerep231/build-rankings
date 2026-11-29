@@ -67,7 +67,11 @@
                   <div class="field"><label for="annTitleInput">Tiêu đề</label><input id="annTitleInput" type="text" maxlength="120" required /></div>
                 </div>
                 <div class="field"><label for="annBody">Nội dung</label><textarea id="annBody" rows="5" maxlength="5000"></textarea></div>
-                <div class="field"><label for="annCover">Link ảnh bìa (https://…, không bắt buộc)</label><input id="annCover" type="text" inputmode="url" /></div>
+                <div class="grid-2" style="gap: 0 var(--space-5)">
+                  <div class="field"><label for="annCover">Link ảnh bìa HTTPS</label><input id="annCover" type="url" inputmode="url" aria-describedby="annCoverHint" /></div>
+                  <div class="field"><label for="annCoverFile">Hoặc chọn tệp ảnh</label><input id="annCoverFile" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="annCoverHint" /></div>
+                </div>
+                <p class="field-hint" id="annCoverHint">Ảnh bìa không bắt buộc. Tệp JPG, PNG hoặc WebP tối đa 15 MB. Tệp đã chọn sẽ thay thế link ảnh khi lưu.</p>
                 <div class="grid-2 hide" id="annEventTimes" style="gap: 0 var(--space-5)">
                   <div class="field"><label for="annStart">Bắt đầu</label><input id="annStart" type="datetime-local" /></div>
                   <div class="field"><label for="annEnd">Kết thúc (không bắt buộc)</label><input id="annEnd" type="datetime-local" /></div>

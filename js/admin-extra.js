@@ -1,5 +1,5 @@
 import { GALLERY_BUCKET } from "../data/config.js";
-import { $, escapeHTML, formatDateTime, relativeTime, friendlyError, isMissingTable } from "./lib.js";
+import { $, compressImage, escapeHTML, formatDateTime, relativeTime, friendlyError, isMissingTable } from "./lib.js";
 import { namesFor } from "./profiles.js";
 import { threadHTML, initTicketThreads } from "./ticket-thread.js";
 
@@ -64,30 +64,66 @@ function bindNews() {
     const status = (t) => { $("annStatus").textContent = t; };
     const kind = $("annKind").value;
     const title = $("annTitleInput").value.trim();
-    const cover = $("annCover").value.trim();
+    let cover = $("annCover").value.trim();
+    const file = $("annCoverFile").files[0];
+    const userId = adminUser.id;
     let starts, ends;
     try {
       starts = kind === "event" ? fromLocalInput($("annStart").value) : null;
       ends = kind === "event" ? fromLocalInput($("annEnd").value) : null;
     } catch { return status("Thời gian chưa hợp lệ. Kiểm tra lại nhé."); }
     if (!title) { $("annTitleInput").focus(); return status("Nhập tiêu đề."); }
-    if (cover && !/^https:\/\//.test(cover)) { $("annCover").focus(); return status("Link ảnh bìa phải bắt đầu bằng https://"); }
+    if (!file && cover) {
+      try {
+        const url = new URL(cover);
+        if (url.protocol !== "https:" || url.username || url.password) throw new Error();
+        cover = url.href;
+      } catch {
+        $("annCover").focus();
+        return status("Nhập link ảnh bìa HTTPS hợp lệ.");
+      }
+    }
+    if (file && !/^image\/(png|jpeg|webp)$/.test(file.type)) return status("Chỉ nhận ảnh PNG, JPG hoặc WebP.");
+    if (file && file.size > 15 * 1024 * 1024) return status("Ảnh quá lớn (tối đa 15 MB trước khi nén).");
     if (kind === "event" && !starts) { $("annStart").focus(); return status("Event cần thời gian bắt đầu."); }
     if (starts && ends && ends < starts) { $("annEnd").focus(); return status("Thời gian kết thúc phải sau khi bắt đầu."); }
     const row = { kind, title, body: $("annBody").value.trim(), cover_url: cover || null, starts_at: starts, ends_at: ends, pinned: $("annPinned").checked };
     const id = $("annId").value;
     $("annSave").disabled = true;
+    const storage = client.storage.from(GALLERY_BUCKET);
+    let uploadedPath;
     try {
-    const { error } = id ? await client.from("announcements").update(row).eq("id", id) : await client.from("announcements").insert(row);
-    $("annSave").disabled = false;
-    if (error) return status(friendlyError(error));
-    status(id ? "Đã lưu thay đổi." : "Đã đăng.");
-    resetNewsForm();
-    await loadNews();
+      if (file) {
+        status("Đang nén ảnh bìa…");
+        const blob = await compressImage(file);
+        if (blob.size > 2 * 1024 * 1024) return status("Ảnh sau khi nén vẫn trên 2 MB, thử ảnh nhỏ hơn nhé.");
+        if (adminUser?.id !== userId) return;
+        const ext = blob.type === "image/webp" ? "webp" : "jpg";
+        const path = `${userId}/cover-${crypto.randomUUID()}.${ext}`;
+        status("Đang tải ảnh bìa…");
+        const { error } = await storage.upload(path, blob, { contentType: blob.type, upsert: false });
+        if (error) return status(friendlyError(error));
+        uploadedPath = path;
+        row.cover_url = storage.getPublicUrl(path).data.publicUrl;
+      }
+      if (adminUser?.id !== userId) return;
+      const { error } = id ? await client.from("announcements").update(row).eq("id", id) : await client.from("announcements").insert(row);
+      if (error) {
+        // On a transport failure the write may already have been committed.
+        if (uploadedPath && error.code && adminUser?.id === userId) {
+          await storage.remove([uploadedPath]).catch(() => {});
+        }
+        return status(friendlyError(error));
+      }
+      if (adminUser?.id !== userId) return;
+      status(id ? "Đã lưu thay đổi." : "Đã đăng.");
+      resetNewsForm();
+      await loadNews();
     } catch (error) { status(friendlyError(error)); }
     finally { $("annSave").disabled = false; }
   });
   onAsync($("annRows"), "click", async (e) => {
+    if ($("annSave").disabled) return;
     const edit = e.target.closest("[data-edit-ann]");
     if (edit) {
       const a = news.find((x) => x.id === edit.dataset.editAnn);
@@ -97,6 +133,7 @@ function bindNews() {
       $("annTitleInput").value = a.title;
       $("annBody").value = a.body;
       $("annCover").value = a.cover_url || "";
+      $("annCoverFile").value = "";
       $("annStart").value = toLocalInput(a.starts_at);
       $("annEnd").value = toLocalInput(a.ends_at);
       $("annPinned").checked = a.pinned;
