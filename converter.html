@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#182b25" />
+    <title>Đổi schematic | EQUAL SURVIVAL</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="36" height="36" /><span class="brand-text">EQUAL SURVIVAL</span></a>
+        <a class="btn btn-small" href="./">Trang chính</a>
+      </div>
+    </header>
+    <main class="container page">
+      <div class="page-head">
+        <h1>Đổi schematic sang Litematica</h1>
+        <p>Chọn tệp WorldEdit hoặc Sponge để tạo tệp <code>.litematic</code>. Tệp được xử lý trên thiết bị của bạn.</p>
+      </div>
+      <form id="convertForm" class="panel">
+        <div class="field">
+          <label for="schemFile">Tệp .schem</label>
+          <input id="schemFile" type="file" accept=".schem" aria-describedby="schemHint" required />
+          <p id="schemHint" class="field-hint">Tối đa 10 MB. Bản này hỗ trợ tệp .schem của Minecraft Java.</p>
+        </div>
+        <div class="filters">
+          <button id="convertButton" class="btn btn-primary" type="submit">Chuyển đổi</button>
+          <a id="downloadLitematic" class="btn hide" download>Tải .litematic</a>
+        </div>
+        <p id="convertStatus" class="form-status" role="status"></p>
+      </form>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">EQUAL SURVIVAL</span>
+        <a href="https://github.com/Schem-at/Nucleation">Nucleation 0.14.1</a>
+      </div>
+    </footer>
+    <script type="module" src="js/converter.js"></script>
+  </body>
+</html>
