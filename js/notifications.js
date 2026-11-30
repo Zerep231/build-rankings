@@ -11,7 +11,7 @@ const STATUS = {
 
 async function recentUpdates(client, userId) {
   const { data: tickets, error } = await client.from("tickets")
-    .select("id,title,status,admin_reply,created_at").eq("user_id", userId)
+    .select("id,title,status,admin_reply,created_at,updated_at").eq("user_id", userId)
     .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(50);
   if (error) throw error;
   if (!tickets.length) return [];
@@ -36,8 +36,8 @@ async function recentUpdates(client, userId) {
       title: ticket.title,
       legacyReply: ticket.admin_reply,
       message: [hasReply && "Admin đã phản hồi", status && `Trạng thái: ${status}`].filter(Boolean).join(" · "),
-      date: reply?.created_at ?? ticket.created_at,
-      version: JSON.stringify([ticket.status, reply?.id ?? hasReply]),
+      date: [reply?.created_at, ticket.updated_at, ticket.created_at].filter(Boolean).sort().at(-1),
+      version: `${ticket.status}:${reply?.id ?? (hasReply ? "true" : "false")}`,
     }];
   }).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
@@ -46,7 +46,7 @@ async function recentBuildUpdates(client, userId) {
   const { data, error } = await client.from("build_submissions")
     .select("id,title,status,updated_at").eq("user_id", userId)
     .in("status", ["needs_info", "graded"]).order("updated_at", { ascending: false }).limit(50);
-  if (error) return [];
+  if (error) { if (isMissingTable(error)) return []; throw error; }
   return data.map((row) => ({
     id: `build:${row.id}`, buildId: row.id, title: row.title, message: BUILD_STATUS[row.status],
     date: row.updated_at, version: row.updated_at,
@@ -86,8 +86,21 @@ export function initNotifications(client) {
     }
   }
 
-  function markRead(items) {
-    for (const item of items) seen.set(item.id, item.version);
+  async function markRead(items) {
+    const owner = userId;
+    if (!owner || !items.length) return;
+    const selected = items.map(({ id, version }) => ({ id, version }));
+    const snapshot = selected.map(({ id, version }) => ({ item_id: id, version }));
+    try {
+      const { error } = await client.rpc("mark_notification_reads", { p_items: snapshot });
+      if (owner !== userId) return;
+      if (error) throw error;
+    } catch {
+      if (owner === userId) status.textContent = "Chưa đồng bộ được trạng thái đã đọc. Hãy thử lại.";
+      return;
+    }
+    if (owner !== userId) return;
+    for (const item of selected) seen.set(item.id, item.version);
     const current = updates.filter((item) => !unread(item)).map((item) => [item.id, item.version]);
     try { localStorage.setItem(storageKey(), JSON.stringify(current)); }
     catch { /* Keep read state in this tab if browser storage is unavailable. */ }
@@ -99,9 +112,14 @@ export function initNotifications(client) {
     const request = generation;
     pending = true;
     try {
-      const [tickets, builds] = await Promise.all([recentUpdates(client, userId), recentBuildUpdates(client, userId)]);
+      const [tickets, builds, reads] = await Promise.all([
+        recentUpdates(client, userId), recentBuildUpdates(client, userId),
+        client.from("notification_reads").select("item_id,version").eq("user_id", userId).order("read_at", { ascending: false }).limit(1000),
+      ]);
+      if (reads.error) throw reads.error;
       const next = [...tickets, ...builds].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
       if (request !== generation) return;
+      seen = new Map((reads.data || []).map((row) => [row.item_id, row.version]));
       const changed = JSON.stringify(updates) !== JSON.stringify(next);
       updates = next;
       if (changed) {
@@ -155,13 +173,12 @@ export function initNotifications(client) {
   });
   window.addEventListener("storage", (event) => {
     if (!userId || event.key !== storageKey()) return;
-    seen = readSeen();
-    paintUnread();
+    refresh();
   });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !dialog.open) refresh();
+    if (!document.hidden) refresh();
   });
   setInterval(() => {
-    if (!document.hidden && !dialog.open) refresh();
+    if (!document.hidden) refresh();
   }, 60000);
 }

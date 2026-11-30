@@ -2,6 +2,7 @@ import { GALLERY_BUCKET } from "../data/config.js";
 import { $, compressImage, escapeHTML, formatDateTime, relativeTime, friendlyError, isMissingTable } from "./lib.js";
 import { namesFor } from "./profiles.js";
 import { threadHTML, initTicketThreads } from "./ticket-thread.js";
+import { createGalleryImageLoader } from "./gallery-images.js";
 
 const STATUS = { new: "Mới", in_progress: "Đang xử lý", done: "Đã xong", rejected: "Không thực hiện" };
 let client = null;
@@ -154,15 +155,23 @@ function bindNews() {
 
 /* ---------------- Photo moderation ---------------- */
 let photos = [];
+let photoImages;
+let photoGeneration = 0;
 async function loadPhotos() {
+  const request = ++photoGeneration;
+  const userId = adminUser?.id;
+  if (!userId) return;
   let q = client.from("gallery_posts").select("id,user_id,title,caption,image_path,hidden,report_count,created_at")
     .order("created_at", { ascending: false }).limit(200);
   if ($("photoOnlyFlagged").checked) q = q.or("hidden.eq.true,report_count.gt.0");
   const { data, error } = await q;
+  if (request !== photoGeneration || adminUser?.id !== userId) return;
   if (error) { $("photoRows").innerHTML = isMissingTable(error) ? setupHint : `<p>${escapeHTML(friendlyError(error))}</p>`; return; }
   photos = data || [];
   const nameOf = await namesFor(client, photos.map((p) => p.user_id));
-  const url = (p) => client.storage.from(GALLERY_BUCKET).getPublicUrl(p).data.publicUrl;
+  photoImages ??= createGalleryImageLoader(client);
+  if (!await photoImages.load(photos.map((p) => p.image_path)) || request !== photoGeneration || adminUser?.id !== userId) return;
+  const url = (p) => photoImages.url(p);
   $("photoRows").innerHTML = photos.map((p) => `<article class="panel panel-tight photo-card">
       <img src="${escapeHTML(url(p.image_path))}" alt="${escapeHTML(p.title)}" loading="lazy" />
       <h3>${escapeHTML(p.title)}</h3>
@@ -305,7 +314,13 @@ async function loadBadges() {
 export function initAdminExtras(supabase, user) {
   client = supabase;
   adminUser = user;
-  if (!user) return;
+  if (!user) {
+    photoGeneration++;
+    photoImages?.clear();
+    photos = [];
+    $("photoRows").replaceChildren();
+    return;
+  }
   if (started) { background(loadBadges()); return; }
   started = true;
   $("adminTabs").addEventListener("click", (e) => {

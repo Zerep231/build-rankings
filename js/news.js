@@ -1,4 +1,5 @@
 import { $, escapeHTML, formatDateTime, relativeTime, isMissingTable, emptyText } from "./lib.js";
+import { createGalleryImageLoader, galleryPath } from "./gallery-images.js";
 
 let items = [];
 let filter = "all";
@@ -18,8 +19,9 @@ const PHASE_LABEL = { upcoming: "Sắp diễn ra", live: "Đang diễn ra", ende
 
 export function newsCard(a, { compact = false } = {}) {
   const phase = eventPhase(a);
-  const cover = a.cover_url && /^https:\/\//.test(a.cover_url)
-    ? `<img class="news-cover" src="${escapeHTML(a.cover_url)}" alt="" loading="lazy" />` : "";
+  const coverUrl = a.display_cover ?? a.cover_url;
+  const cover = coverUrl && /^(https:\/\/|blob:)/.test(coverUrl)
+    ? `<img class="news-cover" src="${escapeHTML(coverUrl)}" alt="" loading="lazy" />` : "";
   const when = a.kind === "event" && a.starts_at
     ? `<span><b>Thời gian:</b> ${escapeHTML(formatDateTime(a.starts_at))}${a.ends_at ? ` → ${escapeHTML(formatDateTime(a.ends_at))}` : ""}</span>` : "";
   const body = compact && a.body.length > 220 ? `${a.body.slice(0, 220)}…` : a.body;
@@ -69,5 +71,11 @@ export async function initNews(client) {
     .order("created_at", { ascending: false }).limit(100);
   loadError = error ? (isMissingTable(error) ? "setup" : error.message) : "";
   items = data || [];
+  const images = createGalleryImageLoader(client);
+  await images.load(items.map((item) => galleryPath(item.cover_url)));
+  items = items.map((item) => {
+    const path = galleryPath(item.cover_url);
+    return path ? { ...item, display_cover: images.url(path) } : item;
+  });
   render();
 }

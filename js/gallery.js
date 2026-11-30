@@ -2,6 +2,7 @@ import { GALLERY_BUCKET } from "../data/config.js";
 import { $, escapeHTML, avatar, relativeTime, openDialog, closeDialog, compressImage, friendlyError, isMissingTable, emptyText } from "./lib.js";
 import { account } from "./account.js";
 import { namesFor } from "./profiles.js";
+import { createGalleryImageLoader } from "./gallery-images.js";
 
 const PAGE = 24;
 let client = null;
@@ -10,8 +11,11 @@ let offset = 0;
 let done = false;
 let nameOf = () => "Người chơi";
 let loadError = "";
+let images;
+let generation = 0;
+let loading = false;
 
-const imageUrl = (path) => client.storage.from(GALLERY_BUCKET).getPublicUrl(path).data.publicUrl;
+const imageUrl = (path) => images?.url(path) || "";
 
 function render() {
   const me = account.user?.id;
@@ -35,16 +39,25 @@ function render() {
 
 async function loadMore(reset = false) {
   if (!client) { loadError = "no client"; render(); return; }
+  if (loading && !reset) return;
+  const request = ++generation;
+  loading = true;
+  $("galleryMore").disabled = true;
   if (reset) { posts = []; offset = 0; done = false; }
   const { data, error } = await client.from("gallery_posts")
     .select("id,user_id,title,caption,image_path,hidden,created_at")
     .order("created_at", { ascending: false }).range(offset, offset + PAGE - 1);
+  if (request !== generation) return;
+  loading = false;
+  $("galleryMore").disabled = false;
   if (error) { loadError = isMissingTable(error) ? "setup" : error.message; render(); return; }
   loadError = "";
   posts.push(...(data || []));
   offset += data?.length || 0;
   done = !data || data.length < PAGE;
   nameOf = await namesFor(client, posts.map((p) => p.user_id));
+  if (request !== generation) return;
+  if (!await images.load(posts.map((p) => p.image_path)) || request !== generation) return;
   render();
 }
 
@@ -59,6 +72,7 @@ function openLightbox(post) {
 
 export function initGallery(supabase) {
   client = supabase;
+  images = client ? createGalleryImageLoader(client) : null;
 
   $("openUpload").addEventListener("click", () => {
     if (!account.require("Đăng nhập để đăng ảnh nhé.")) return;
@@ -141,6 +155,19 @@ export function initGallery(supabase) {
     }
   });
 
-  account.onChange(() => render());
+  account.onSessionChange(() => {
+    generation++;
+    images?.clear();
+    posts = [];
+    render();
+    $("detailBody").replaceChildren();
+    setTimeout(() => loadMore(true), 0);
+  });
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#gallery") loadMore(true);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && location.hash === "#gallery") loadMore(true);
+  });
   loadMore(true);
 }

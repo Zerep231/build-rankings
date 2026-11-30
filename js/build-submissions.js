@@ -7,9 +7,9 @@ export const BUILD_IMAGE_BUCKET = "build-submissions";
 export const BUILD_STATUS = { pending: "Chờ chấm", needs_info: "Cần bổ sung", graded: "Đã chấm" };
 export const BUILD_SETUP = "Tính năng chưa được kích hoạt trên máy chủ dữ liệu.";
 
-const eventFields = "id,title,rules,category,starts_at,ends_at";
+const eventFields = "id,title,rules,category,starts_at,ends_at,cancelled_at";
 const submissionFields = "id,event_id,player_name,title,description,image_path,status,feedback,score_id,updated_at";
-const eventOpen = (event) => Date.parse(event.starts_at) <= Date.now() && Date.now() < Date.parse(event.ends_at);
+const eventOpen = (event) => !event.cancelled_at && Date.parse(event.starts_at) <= Date.now() && Date.now() < Date.parse(event.ends_at);
 const message = (error) => isMissingTable(error) ? BUILD_SETUP : friendlyError(error);
 
 export function initBuildSubmissions(client) {
@@ -33,11 +33,11 @@ export function initBuildSubmissions(client) {
     eventsRoot.innerHTML = events.map((event) => {
       const ended = Date.parse(event.ends_at) <= Date.now();
       return `<article class="panel"><h3>${escapeHTML(event.title)}</h3>
-        <p class="muted">${eventOpen(event) ? "Đang nhận bài" : ended ? "Đã hết hạn" : "Sắp mở"}
+        <p class="muted">${event.cancelled_at ? "Đã hủy" : eventOpen(event) ? "Đang nhận bài" : ended ? "Đã hết hạn" : "Sắp mở"}
         · ${escapeHTML(TYPES[event.category]?.name)} · Hạn nộp ${escapeHTML(formatDateTime(event.ends_at))}</p>
         <p class="ticket-body">${escapeHTML(event.rules)}</p>
         ${eventOpen(event) ? `<button class="btn btn-primary" type="button" data-build-enter="${escapeHTML(event.id)}">Gửi bài</button>` : ""}
-        ${ended ? `<details data-build-results="${escapeHTML(event.id)}"><summary>Kết quả</summary><div role="status"></div></details>` : ""}
+        ${ended && !event.cancelled_at ? `<details data-build-results="${escapeHTML(event.id)}"><summary>Kết quả</summary><div role="status"></div></details>` : ""}
       </article>`;
     }).join("") || '<p class="muted">Chưa có sự kiện xây dựng.</p>';
   }
@@ -127,6 +127,10 @@ export function initBuildSubmissions(client) {
     let uploadedPath;
     try {
       if (file) {
+        // Only clean this user's unreferenced uploads older than 24 hours.
+        const unused = await client.rpc("unused_build_images");
+        if (account.user?.id !== userId || draft !== current) return;
+        if (!unused.error && unused.data?.length) await bucket.remove(unused.data.map((row) => row.name));
         const blob = await compressImage(file);
         if (blob.size > 2 * 1024 * 1024) throw new Error("Ảnh sau khi nén vẫn trên 2 MB.");
         if (account.user?.id !== userId || draft !== current) return;
