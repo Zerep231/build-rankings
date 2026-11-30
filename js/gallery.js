@@ -25,7 +25,7 @@ function render() {
       const mine = p.user_id === me;
       return `<article class="panel panel-tight photo-card">
         <button class="photo" type="button" data-photo="${escapeHTML(p.id)}" aria-label="Xem lớn ảnh ${escapeHTML(p.title)}"><img src="${escapeHTML(imageUrl(p.image_path))}" alt="${escapeHTML(p.title)}" loading="lazy" /></button>
-        <h3>${escapeHTML(p.title)}</h3>
+        <h3 style="overflow-wrap:anywhere">${escapeHTML(p.title)}</h3>
         ${p.hidden ? '<span class="label label-private">Đang ẩn chờ admin xem</span>' : ""}
         <div class="photo-meta"><span style="display:inline-flex;align-items:center;gap:.4rem">${avatar(name, 20)}${escapeHTML(name)} · ${escapeHTML(relativeTime(p.created_at))}</span>
           ${mine ? `<button class="text-link" type="button" data-delete-photo="${escapeHTML(p.id)}">Xóa</button>`

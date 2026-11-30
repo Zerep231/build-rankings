@@ -174,7 +174,7 @@ async function loadPhotos() {
   const url = (p) => photoImages.url(p);
   $("photoRows").innerHTML = photos.map((p) => `<article class="panel panel-tight photo-card">
       <img src="${escapeHTML(url(p.image_path))}" alt="${escapeHTML(p.title)}" loading="lazy" />
-      <h3>${escapeHTML(p.title)}</h3>
+      <h3 style="overflow-wrap:anywhere">${escapeHTML(p.title)}</h3>
       <p class="photo-meta">${escapeHTML(nameOf(p.user_id))} · ${escapeHTML(relativeTime(p.created_at))} · ${escapeHTML(p.report_count)} báo cáo ${p.hidden ? '<span class="label label-private">Đang ẩn</span>' : ""}</p>
       <span><button class="btn btn-small" type="button" data-toggle-photo="${escapeHTML(p.id)}">${p.hidden ? "Hiện lại" : "Ẩn"}</button><button class="btn btn-small btn-danger" type="button" data-del-photo="${escapeHTML(p.id)}">Xóa</button></span>
     </article>`).join("") || '<p class="muted">Không có ảnh nào cần xem.</p>';
