@@ -6,13 +6,14 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#182b25" />
-    <title>Đổi schematic | EQUAL SURVIVAL</title>
+    <title>Schematic & vật liệu | EQUAL SURVIVAL</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/converter.css?v=materials1" />
   </head>
   <body>
     <header class="site-header">
@@ -23,21 +24,70 @@
     </header>
     <main class="container page">
       <div class="page-head">
-        <h1>Đổi schematic sang Litematica</h1>
-        <p>Chọn tệp WorldEdit hoặc Sponge để tạo tệp <code>.litematic</code>. Tệp được xử lý trên thiết bị của bạn.</p>
+        <p class="eyebrow">CÔNG CỤ CHO BUILDER</p>
+        <h1>Schematic & vật liệu</h1>
+        <p>Đọc công trình, chuẩn bị vật liệu và tải tệp Litematica. Mọi thao tác được xử lý trên thiết bị của bạn.</p>
       </div>
       <form id="convertForm" class="panel">
         <div class="field">
-          <label for="schemFile">Tệp .schem</label>
-          <input id="schemFile" type="file" accept=".schem" aria-describedby="schemHint" required />
-          <p id="schemHint" class="field-hint">Tối đa 10 MB. Bản này hỗ trợ tệp .schem của Minecraft Java.</p>
+          <label for="schemFile">Chọn công trình</label>
+          <input id="schemFile" type="file" accept=".schem,.litematic" aria-describedby="schemHint" required />
+          <p id="schemHint" class="field-hint">Tệp .schem hoặc .litematic của Minecraft Java, tối đa 10 MB và 8 triệu ô.</p>
         </div>
         <div class="filters">
-          <button id="convertButton" class="btn btn-primary" type="submit">Chuyển đổi</button>
+          <button id="convertButton" class="btn btn-primary" type="submit">Đọc tệp & thống kê</button>
+          <button id="cancelConvert" class="btn hide" type="button">Dừng xử lý</button>
           <a id="downloadLitematic" class="btn hide" download>Tải .litematic</a>
         </div>
         <p id="convertStatus" class="form-status" role="status"></p>
       </form>
+      <section class="panel saved-plans" aria-labelledby="savedPlansTitle">
+        <h2 id="savedPlansTitle">Tiến độ đã lưu</h2>
+        <div class="field">
+          <label for="savedPlans">Mở lại checklist</label>
+          <select id="savedPlans"><option value="">Chưa có tiến độ được lưu</option></select>
+          <p class="field-hint">Lưu tối đa 10 công trình gần nhất trên trình duyệt này, không đồng bộ giữa thiết bị. Chọn lại đúng tệp cũng khôi phục tiến độ. Tệp schematic gốc không được lưu.</p>
+        </div>
+      </section>
+      <section id="materialResults" class="hide" aria-labelledby="materialTitle">
+        <div class="page-head material-head">
+          <h2 id="materialTitle">Vật liệu cần chuẩn bị</h2>
+          <p id="materialFileName" class="muted"></p>
+        </div>
+        <dl class="material-stats">
+          <div class="panel"><dt>Kích thước X × Y × Z</dt><dd id="materialDimensions"></dd></div>
+          <div class="panel"><dt>Tổng khối (bỏ qua không khí)</dt><dd id="materialBlocks"></dd></div>
+          <div class="panel"><dt>Loại vật liệu</dt><dd id="materialKinds"></dd></div>
+          <div class="panel"><dt>Còn thiếu</dt><dd><span id="materialMissing"></span> vật phẩm</dd></div>
+        </dl>
+        <section class="panel" aria-labelledby="checklistTitle">
+          <div class="material-toolbar">
+            <div><h3 id="checklistTitle">Checklist chuẩn bị xây</h3><p id="materialProgressText" role="status"></p></div>
+            <div class="filters">
+              <button id="exportMaterials" class="btn" type="button">Tải CSV</button>
+              <button id="resetMaterials" class="btn" type="button">Đặt lại tiến độ</button>
+            </div>
+          </div>
+          <progress id="materialProgress" max="100" value="0" aria-label="Tiến độ chuẩn bị vật liệu"></progress>
+          <p id="materialSaveStatus" class="field-hint" role="status"></p>
+          <div class="material-controls">
+            <div class="field"><label for="materialSearch">Tìm vật liệu</label><input id="materialSearch" type="search" placeholder="Tên hoặc mã khối, ví dụ stone" /></div>
+            <label class="check-row"><input id="onlyMissingMaterials" type="checkbox" /> Chỉ hiện vật liệu còn thiếu</label>
+          </div>
+          <p class="field-hint">Nhập số vật phẩm đã có hoặc tích ô cạnh tên để đánh dấu đủ. Đóng gói tính cho phần còn thiếu, theo sức chứa của từng vật phẩm; 1 shulker có 27 ô.</p>
+          <div class="table-wrap material-table-wrap" tabindex="0" role="region" aria-label="Danh sách vật liệu và số lượng">
+            <table class="material-table">
+              <caption class="sr-only">Số lượng vật liệu cần, đã có và còn thiếu của công trình</caption>
+              <thead><tr><th scope="col">Vật liệu</th><th scope="col" class="num">Cần</th><th scope="col">Đã có</th><th scope="col" class="num">Còn thiếu</th><th scope="col">Đóng gói phần thiếu</th></tr></thead>
+              <tbody id="materialRows"></tbody>
+            </table>
+          </div>
+          <p id="materialEmpty" class="muted hide">Không có vật liệu khớp bộ lọc.</p>
+          <button id="materialMore" class="btn hide" type="button">Hiện thêm vật liệu</button>
+          <p class="field-hint material-note">Đây là ước tính vật phẩm đặt khối, không phải nguyên liệu chế tạo. Đã xử lý các trường hợp phổ biến như slab đôi, cửa và giường. Không tính đồ trong rương, entity hay nước waterlogged. Các vùng chồng lên nhau được tính riêng.</p>
+          <details id="materialReview" class="hide"><summary>Khối cần kiểm tra thủ công</summary><p class="field-hint">Các khối sau chưa được quy đổi thành vật phẩm và không nằm trong tiến độ checklist.</p><ul id="materialReviewRows"></ul></details>
+        </section>
+      </section>
     </main>
     <footer class="site-footer">
       <div class="container footer-inner">
@@ -45,6 +95,6 @@
         <a href="https://github.com/Schem-at/Nucleation">Nucleation 0.14.1</a>
       </div>
     </footer>
-    <script type="module" src="js/converter.js"></script>
+    <script type="module" src="js/converter-planner.js"></script>
   </body>
 </html>
