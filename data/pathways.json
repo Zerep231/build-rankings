@@ -1,0 +1,2281 @@
+{
+  "apothecary": {
+    "id": "apothecary",
+    "group": "goddess_of_origin",
+    "emblem": "GHAST_TEAR",
+    "vi": "Mặt Trăng",
+    "en": "Moon",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Dược Sư",
+        "en": "Apothecary",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Chẩn đoán và điều trị có kết quả",
+            "desc": "",
+            "facts": [
+              "observe",
+              "heal",
+              "cleanse"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "apothecary_diagnose",
+            "type": "active",
+            "cost": {
+              "spirituality": "3 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Chẩn Đoán Linh Thị",
+            "en": "Spiritual Diagnosis",
+            "desc_vi": "Quan sát sinh lực, hiệu ứng và trạng thái mục tiêu trong 12 khối. Chỉ quan sát hợp lệ mới tính tiến trình.",
+            "desc_en": "Inspect health, effects and Beyonder state within 12 blocks. Only valid observations count."
+          },
+          {
+            "id": "apothecary_wound_medicine",
+            "type": "active",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Thuốc Cầm Máu",
+            "en": "Wound Medicine",
+            "desc_vi": "Chữa vết thương bằng dược thuật; hồi chiêu ngắn hơn.",
+            "desc_en": "Treat wounds with medicinal arts; recovers sooner."
+          },
+          {
+            "id": "apothecary_antidote",
+            "type": "active",
+            "cost": {
+              "spirituality": "8 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Thuốc Giải Độc",
+            "en": "Antidote",
+            "desc_vi": "Thanh tẩy độc tố và hiệu ứng bất lợi; hồi chiêu ngắn hơn.",
+            "desc_en": "Cleanse poison and harmful effects; recovers sooner."
+          },
+          {
+            "id": "apothecary_stimulant",
+            "type": "active",
+            "cost": {
+              "spirituality": "9 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Thuốc Kích Thích",
+            "en": "Stimulant",
+            "desc_vi": "Tạm tăng tốc độ và sức mạnh, duy trì lâu hơn.",
+            "desc_en": "Temporarily boost speed and strength for longer."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Người Thuần Thú",
+        "en": "Beast Tamer",
+        "stats": {
+          "max_health": 2,
+          "movement_speed": 0.005
+        },
+        "acting": [
+          {
+            "vi": "Chăm sóc và thuần hóa thú hoang",
+            "desc": "",
+            "facts": [
+              "observe",
+              "heal",
+              "cleanse",
+              "tame"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "apothecary_beast_taming",
+            "type": "active",
+            "cost": {
+              "spirituality": "14 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": false,
+            "vi": "Thuần Hóa Dã Thú",
+            "en": "Beast Taming",
+            "desc_vi": "Thuần hóa thú hoang thuộc loài Minecraft có thể thuần trong 8 khối. Không giành thú đã có chủ; tôn trọng sự kiện bảo vệ. Hồi chiêu 10 giây.",
+            "desc_en": "Tame a wild native Minecraft tameable within 8 blocks. Does not steal owned pets; respects tame protection events. 10s cooldown."
+          },
+          {
+            "id": "apothecary_beast_physique",
+            "type": "passive",
+            "mental": false,
+            "vi": "Thể Chất Người Thuần Thú",
+            "en": "Beast Tamer Physique",
+            "desc_vi": "Nội tại thể chất thú, được làm mới ổn định.",
+            "desc_en": "A bestial physique passive with a steadier refresh."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Ma Cà Rồng",
+        "en": "Vampire",
+        "stats": {
+          "max_health": 4,
+          "movement_speed": 0.01
+        },
+        "acting": [
+          {
+            "vi": "Vận dụng thể chất và bóng tối của Ma Cà Rồng",
+            "desc": "",
+            "facts": [
+              "heal",
+              "cleanse",
+              "tame",
+              "combat",
+              "control"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "apothecary_blood_drain",
+            "type": "active",
+            "cost": {
+              "spirituality": "7 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Hấp Huyết",
+            "en": "Blood Drain",
+            "desc_vi": "Hút sinh lực từ mục tiêu, sát thương mạnh hơn và hồi chiêu ngắn hơn.",
+            "desc_en": "Drain a target's vitality with stronger damage and a shorter cooldown."
+          },
+          {
+            "id": "apothecary_corrosive_claw",
+            "type": "active",
+            "cost": {
+              "spirituality": "5 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Móng Vuốt Ăn Mòn",
+            "en": "Corrosive Claw",
+            "desc_vi": "Vuốt ăn mòn gây sát thương, có thể dùng lại nhanh hơn.",
+            "desc_en": "Corrosive claws deal damage and recover sooner."
+          },
+          {
+            "id": "apothecary_dark_wings",
+            "type": "active",
+            "cost": {
+              "spirituality": "11 * cost_scale()"
+            },
+            "cooldown": "5s",
+            "mental": false,
+            "vi": "Đôi Cánh Bóng Tối",
+            "en": "Wings of Darkness",
+            "desc_vi": "Lướt xa hơn, kèm hiệu ứng rơi chậm kéo dài.",
+            "desc_en": "Dash farther with longer slow falling."
+          },
+          {
+            "id": "apothecary_abyss_shackles",
+            "type": "active",
+            "cost": {
+              "spirituality": "17 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": false,
+            "vi": "Xiềng Xích Vực Sâu",
+            "en": "Abyss Shackles",
+            "desc_vi": "Dùng bóng tối gây Chậm III trong 2,5 giây cho mục tiêu trong 14 khối; hồi chiêu 10 giây.",
+            "desc_en": "Shadow shackles inflict Slowness III for 2.5s within 14 blocks; 10s cooldown."
+          }
+        ]
+      }
+    ]
+  },
+  "apprentice": {
+    "id": "apprentice",
+    "group": "lord_of_mysteries",
+    "emblem": "TRIPWIRE_HOOK",
+    "vi": "Cánh Cửa",
+    "en": "Door",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Học Đồ",
+        "en": "Apprentice",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Quan sát điều chưa biết",
+            "desc": "",
+            "facts": [
+              "observe"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "apprentice_door_opening",
+            "type": "active",
+            "cost": {
+              "spirituality": "8 * cost_scale()"
+            },
+            "cooldown": "4s",
+            "mental": false,
+            "vi": "Khai Môn",
+            "en": "Door Opening",
+            "desc_vi": "Mở cửa vượt vật cản hợp lệ, tối đa 6 khối.",
+            "desc_en": "Open a passage through valid obstacles, up to 6 blocks."
+          },
+          {
+            "id": "apprentice_spirit_sight",
+            "type": "toggle",
+            "cost": {
+              "spirituality": "2 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Linh Thị Học Đồ",
+            "en": "Apprentice Spirit Vision",
+            "desc_vi": "Bật/tắt linh thị, liên tục tiêu hao Linh lực khi duy trì.",
+            "desc_en": "Toggle spirit sight; continuously consumes Spirituality while maintained."
+          },
+          {
+            "id": "apprentice_sight_probe",
+            "type": "active",
+            "cost": {
+              "spirituality": "3 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": true,
+            "vi": "Thăm Dò Linh Tính",
+            "en": "Spiritual Probe",
+            "desc_vi": "Quan sát tình trạng một mục tiêu gần đang nhìn thấy, bài tập Linh Thị của Học Đồ; không gây sát thương.",
+            "desc_en": "Inspect a nearby visible target as an Apprentice spirit-vision exercise without dealing damage."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Bậc Thầy Ảo Thuật",
+        "en": "Trickmaster",
+        "stats": {
+          "max_health": 2
+        },
+        "acting": [
+          {
+            "vi": "Thực hành trò thuật có hiệu quả",
+            "desc": "",
+            "facts": [
+              "control",
+              "combat"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "apprentice_ignition",
+            "type": "active",
+            "cost": {
+              "spirituality": "3 * cost_scale()"
+            },
+            "cooldown": "2s",
+            "mental": false,
+            "vi": "Mồi Lửa",
+            "en": "Ignition",
+            "desc_vi": "Châm lửa gây sát thương, mạnh dần theo Sequence.",
+            "desc_en": "Ignite a target with damage that grows with Sequence."
+          },
+          {
+            "id": "apprentice_freezing_ray",
+            "type": "active",
+            "cost": {
+              "spirituality": "7 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": false,
+            "vi": "Tia Lạnh",
+            "en": "Freezing Ray",
+            "desc_vi": "Tia băng khống chế mục tiêu; hồi chiêu ngắn hơn.",
+            "desc_en": "Freeze a target with an icy ray; recovers sooner."
+          },
+          {
+            "id": "apprentice_gust",
+            "type": "active",
+            "cost": {
+              "spirituality": "4 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Gió Đẩy",
+            "en": "Gust",
+            "desc_vi": "Gió đẩy một mục tiêu trong 5 khối ra xa; tiện ích giãn khoảng cách, không gây sát thương trực tiếp.",
+            "desc_en": "Push a target within 5 blocks away with wind to create space without direct damage."
+          },
+          {
+            "id": "apprentice_tumble",
+            "type": "active",
+            "cost": {
+              "spirituality": "7 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": false,
+            "vi": "Trượt Chân",
+            "en": "Tumble",
+            "desc_vi": "Đảo lộn mục tiêu để tạo khoảng trống; hồi chiêu ngắn hơn.",
+            "desc_en": "Disrupt a target to create an opening; recovers sooner."
+          },
+          {
+            "id": "apprentice_escape_trick",
+            "type": "active",
+            "cost": {
+              "spirituality": "8 * cost_scale()"
+            },
+            "cooldown": "4s",
+            "mental": false,
+            "vi": "Trò Thoát Thân",
+            "en": "Escape Trick",
+            "desc_vi": "Thoát thân xa hơn, được che khuất trong chốc lát.",
+            "desc_en": "Escape farther with a brief concealment window."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Nhà Chiêm Tinh",
+        "en": "Astrologer",
+        "stats": {
+          "max_health": 4
+        },
+        "acting": [
+          {
+            "vi": "Chiêm tinh bằng chứng thực tế",
+            "desc": "",
+            "facts": [
+              "observe"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "apprentice_astrology",
+            "type": "active",
+            "cost": {
+              "spirituality": "5 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": true,
+            "vi": "Chiêm Tinh",
+            "en": "Astrology",
+            "desc_vi": "Mang quả cầu pha lê tượng trưng bằng khối kính; đọc tình trạng và phương hướng của mục tiêu đang nhìn thấy.",
+            "desc_en": "Carry a glass block as a symbolic crystal ball to inspect a visible target and its direction."
+          },
+          {
+            "id": "apprentice_danger_premonition",
+            "type": "active",
+            "cost": {
+              "spirituality": "9 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Linh Cảm Nguy Hiểm",
+            "en": "Danger Premonition",
+            "desc_vi": "Linh cảm nguy hiểm giúp bảo vệ bản thân lâu hơn.",
+            "desc_en": "Sense danger and protect yourself for longer."
+          }
+        ]
+      }
+    ]
+  },
+  "assassin": {
+    "id": "assassin",
+    "group": "calamity_of_destruction",
+    "emblem": "FERMENTED_SPIDER_EYE",
+    "vi": "Ma Nữ",
+    "en": "Demoness",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Sát Thủ",
+        "en": "Assassin",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Săn đuổi có chủ đích",
+            "desc": "",
+            "facts": [
+              "combat",
+              "hunt"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "assassin_shadow_body",
+            "type": "passive",
+            "mental": false,
+            "vi": "Thân Thể Sát Thủ",
+            "en": "Assassin Physique",
+            "desc_vi": "Thể chất sát thủ duy trì các lợi thế nội tại ổn định.",
+            "desc_en": "An assassin's physique maintains its passive benefits steadily."
+          },
+          {
+            "id": "assassin_night_sight",
+            "type": "toggle",
+            "cost": {
+              "spirituality": "1 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Thị Giác Ban Đêm",
+            "en": "Night Sight",
+            "desc_vi": "Bật/tắt nhìn đêm, liên tục tiêu hao Linh lực khi duy trì.",
+            "desc_en": "Toggle night sight; continuously consumes Spirituality while maintained."
+          },
+          {
+            "id": "assassin_shadow_conceal",
+            "type": "toggle",
+            "cost": {
+              "spirituality": "3 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Ẩn Trong Bóng Tối",
+            "en": "Shadow Concealment",
+            "desc_vi": "Duy trì ẩn thân khi cúi người vào ban đêm. Hiệu ứng tan sau khoảng một giây khi rời tư thế; áo giáp vẫn thấy được.",
+            "desc_en": "Maintain concealment while sneaking at night. It fades about a second after leaving this stance; armor remains visible."
+          },
+          {
+            "id": "assassin_mighty_blow",
+            "type": "active",
+            "cost": {
+              "spirituality": "6 * cost_scale()"
+            },
+            "cooldown": "2s",
+            "mental": false,
+            "vi": "Đòn Đánh Chí Mạng",
+            "en": "Mighty Blow",
+            "desc_vi": "Đòn đánh mạnh; đánh từ phía sau vẫn gây thêm sát thương.",
+            "desc_en": "Deliver a powerful blow; attacks from behind retain their damage bonus."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Kẻ Xúi Giục",
+        "en": "Instigator",
+        "stats": {
+          "max_health": 2
+        },
+        "acting": [
+          {
+            "vi": "Nhìn thấu và gieo xung đột",
+            "desc": "",
+            "facts": [
+              "observe",
+              "control"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "assassin_read_desire",
+            "type": "active",
+            "cost": {
+              "spirituality": "4 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": true,
+            "vi": "Nhìn Thấu Ác Ý",
+            "en": "Read Malice",
+            "desc_vi": "Đọc tình trạng thực tế của một mục tiêu trong tầm ngắm; mô phỏng cảm nhận ác ý, không đọc suy nghĩ người chơi.",
+            "desc_en": "Inspect a visible target as an adaptation of sensing malice; does not read player thoughts."
+          },
+          {
+            "id": "assassin_instigation",
+            "type": "active",
+            "cost": {
+              "spirituality": "14 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": true,
+            "vi": "Gieo Mầm Xung Đột",
+            "en": "Instigation",
+            "desc_vi": "Kích động một mob tấn công mob gần nó trong thời gian ngắn; cần có đối tượng phù hợp, không điều khiển người chơi.",
+            "desc_en": "Briefly incite a mob against a nearby mob; requires a valid victim and does not control players."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Nữ Phù Thủy",
+        "en": "Witch",
+        "stats": {
+          "max_health": 4
+        },
+        "acting": [
+          {
+            "vi": "Thực hành hắc thuật có kết quả",
+            "desc": "",
+            "facts": [
+              "combat",
+              "control",
+              "observe"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "assassin_black_flame",
+            "type": "active",
+            "cost": {
+              "spirituality": "6 * cost_scale()"
+            },
+            "cooldown": "1.5s",
+            "mental": false,
+            "vi": "Hắc Diễm",
+            "en": "Black Flame",
+            "desc_vi": "Hắc diễm gây sát thương mạnh hơn, hồi chiêu 1,5 giây tại cấp mở khóa.",
+            "desc_en": "Black flames deal stronger damage, with a 1.5-second cooldown at unlock."
+          },
+          {
+            "id": "assassin_frost_seal",
+            "type": "active",
+            "cost": {
+              "spirituality": "11 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": false,
+            "vi": "Phong Ấn Sương Giá",
+            "en": "Frost Seal",
+            "desc_vi": "Phong ấn băng khống chế mục tiêu; hồi chiêu ngắn hơn.",
+            "desc_en": "An icy seal controls a target; recovers sooner."
+          },
+          {
+            "id": "assassin_frozen_guard",
+            "type": "active",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Lớp Giáp Băng",
+            "en": "Frozen Guard",
+            "desc_vi": "Lớp băng bảo vệ tồn tại lâu hơn.",
+            "desc_en": "An icy guard protects you for longer."
+          },
+          {
+            "id": "assassin_mirror_divination",
+            "type": "active",
+            "cost": {
+              "spirituality": "5 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": true,
+            "vi": "Bói Gương",
+            "en": "Mirror Divination",
+            "desc_vi": "Cần mang kính màu trắng làm gương tượng trưng; quan sát tình trạng và hướng của mục tiêu đang nhìn thấy.",
+            "desc_en": "Carry white stained glass as a symbolic mirror to inspect a visible target and receive a direction hint."
+          }
+        ]
+      }
+    ]
+  },
+  "corpse_collector": {
+    "id": "corpse_collector",
+    "group": "eternal_darkness",
+    "emblem": "BONE",
+    "vi": "Tử Thần",
+    "en": "Death",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Người Thu Xác",
+        "en": "Corpse Collector",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Nhập vai Người Thu Xác",
+            "desc": "",
+            "facts": [
+              "observe",
+              "undead-hunt"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "corpse_collector_spirit_vision",
+            "type": "toggle",
+            "cost": {
+              "spirituality": "5 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Linh thị của người thu xác",
+            "en": "Corpse Collector Spirit Vision",
+            "desc_vi": "Bật/tắt linh thị, liên tục tiêu hao Linh lực khi duy trì.",
+            "desc_en": "Toggle spirit vision; continuously consumes Spirituality while maintained."
+          },
+          {
+            "id": "corpse_collector_cadaver_body",
+            "type": "passive",
+            "mental": false,
+            "vi": "Thể chất thi hài",
+            "en": "Cadaver Physique",
+            "desc_vi": "Nội tại: thêm 2 máu cơ bản và định kỳ loại bỏ Độc, chuyển thể sức chịu đựng khí mục rữa.",
+            "desc_en": "Passive: gain 2 base health and periodically remove Poison, adapting resistance to decay."
+          },
+          {
+            "id": "corpse_collector_undead_ward",
+            "type": "active",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Khí tức tử thi",
+            "en": "Cadaveric Presence",
+            "desc_vi": "Trong 8 giây, ngăn xác sống chọn bạn làm mục tiêu mới và xóa sự chú ý hiện tại. Không chặn sát thương.",
+            "desc_en": "For 8 seconds, prevent undead from selecting you as a new AI target and clear current attention. Damage can still hurt you."
+          },
+          {
+            "id": "corpse_collector_autopsy",
+            "type": "active",
+            "cost": {
+              "spirituality": "5 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Giám định tử thi",
+            "en": "Cadaver Examination",
+            "desc_vi": "Quan sát xác sống đang nhìn để đọc máu và hiệu ứng trong 16 khối.",
+            "desc_en": "Examine a sighted undead creature’s health and effects within 16 blocks."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Người Đào Mộ",
+        "en": "Gravedigger",
+        "stats": {
+          "max_health": 2
+        },
+        "acting": [
+          {
+            "vi": "Nhập vai Người Đào Mộ",
+            "desc": "",
+            "facts": [
+              "observe",
+              "undead-hunt",
+              "control"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "corpse_collector_grave_agility",
+            "type": "passive",
+            "mental": false,
+            "vi": "Thân thủ đào mộ",
+            "en": "Gravedigger Agility",
+            "desc_vi": "Nội tại: tăng sức mạnh và tốc độ nhờ thể chất được cải thiện của Người đào mộ.",
+            "desc_en": "Passive: gain strength and movement speed from the Gravedigger’s improved physique."
+          },
+          {
+            "id": "corpse_collector_spirit_grasp",
+            "type": "active",
+            "cost": {
+              "spirituality": "8 * cost_scale()"
+            },
+            "cooldown": "7s",
+            "mental": true,
+            "vi": "Linh thể níu giữ",
+            "en": "Spirit Grasp",
+            "desc_vi": "Công kích linh thể và níu chân mục tiêu; hồi chiêu 2 giây tại cấp mở khóa.",
+            "desc_en": "Strike a target's spirit and briefly slow it; a 2-second cooldown at unlock."
+          },
+          {
+            "id": "corpse_collector_eye_of_death",
+            "type": "active",
+            "cost": {
+              "spirituality": "14 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": false,
+            "vi": "Tử vong chi nhãn",
+            "en": "Eye of Death",
+            "desc_vi": "Quan sát tử linh và làm suy yếu giáp; hồi chiêu ngắn hơn.",
+            "desc_en": "Inspect undead and weaken their armor; recovers sooner."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Người Thông Linh",
+        "en": "Spirit Medium",
+        "stats": {
+          "max_health": 2
+        },
+        "acting": [
+          {
+            "vi": "Nhập vai Người Thông Linh",
+            "desc": "",
+            "facts": [
+              "observe",
+              "undead-hunt",
+              "control"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "corpse_collector_spirit_channel",
+            "type": "active",
+            "cost": {
+              "spirituality": "8 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Thông linh",
+            "en": "Spirit Channeling",
+            "desc_vi": "Đọc dấu vết tử vong thật trong 12 khối, tối đa 120 giây trước. Không có dấu vết thì không nhận tiến độ.",
+            "desc_en": "Read actual death traces within 12 blocks from the last 120 seconds. No trace means no progression credit."
+          },
+          {
+            "id": "corpse_collector_living_corpse",
+            "type": "active",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Giả trang hoạt thi",
+            "en": "Living Corpse Disguise",
+            "desc_vi": "Mô phỏng xác sống với bảo hộ và kháng sát thương kéo dài.",
+            "desc_en": "Imitate a living corpse with longer warding and damage resistance."
+          },
+          {
+            "id": "corpse_collector_spirit_rite",
+            "type": "active",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": true,
+            "vi": "Nghi thức níu hồn",
+            "en": "Spirit Restraint Rite",
+            "desc_vi": "Nghi thức linh thể gây sát thương và làm chậm tối đa 6 mục tiêu.",
+            "desc_en": "A spirit rite damages and slows up to 6 targets."
+          }
+        ]
+      }
+    ]
+  },
+  "darkness": {
+    "id": "darkness",
+    "group": "eternal_darkness",
+    "emblem": "BLACK_CANDLE",
+    "vi": "Bóng Tối",
+    "en": "Darkness",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Kẻ Không Ngủ",
+        "en": "Sleepless",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Hành động trong màn đêm",
+            "desc": "",
+            "facts": [
+              "night-combat",
+              "observe"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "darkness_sleepless_vigil",
+            "type": "passive",
+            "mental": false,
+            "vi": "Canh Thức Bất Miên",
+            "en": "Sleepless Vigil",
+            "desc_vi": "Nội tại nhìn đêm ổn định và chống chịu nhẹ.",
+            "desc_en": "Maintain steady passive night vision and mild resistance."
+          },
+          {
+            "id": "darkness_night_vigor",
+            "type": "passive",
+            "mental": false,
+            "vi": "Sức Mạnh Đêm Đen",
+            "en": "Night Vigor",
+            "desc_vi": "Ban đêm nhận tốc độ và sức mạnh; hiệu ứng được làm mới ổn định.",
+            "desc_en": "Gain speed and strength at night, with a steadier refresh."
+          },
+          {
+            "id": "darkness_shadow_step",
+            "type": "active",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            },
+            "cooldown": "5s",
+            "mental": false,
+            "vi": "Bước Chân Bóng Tối",
+            "en": "Shadow Step",
+            "desc_vi": "Lướt bóng tối xa hơn để áp sát hoặc rút lui.",
+            "desc_en": "Dash farther through shadow to engage or retreat."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Thi Nhân Nửa Đêm",
+        "en": "Midnight Poet",
+        "stats": {
+          "max_health": 2
+        },
+        "acting": [
+          {
+            "vi": "Dùng thi ca kiểm soát và hỗ trợ",
+            "desc": "",
+            "facts": [
+              "night-combat",
+              "control"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "darkness_drowsy_touch",
+            "type": "active",
+            "cost": {
+              "spirituality": "4 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": true,
+            "vi": "Lời Thì Thầm Ru Ngủ",
+            "en": "Drowsy Whisper",
+            "desc_vi": "Thi ca Danh sách 8 làm chậm và suy yếu mục tiêu trong thời gian ngắn; không gây sát thương trực tiếp.",
+            "desc_en": "Sequence 8 poetry briefly slows and weakens the target without direct damage."
+          },
+          {
+            "id": "darkness_verse_of_dread",
+            "type": "active",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": true,
+            "vi": "Thi Ca Kinh Hãi",
+            "en": "Verse of Dread",
+            "desc_vi": "Thơ ca gieo sợ hãi; hồi chiêu ngắn hơn.",
+            "desc_en": "Recite a verse that spreads dread; recovers sooner."
+          },
+          {
+            "id": "darkness_lullaby",
+            "type": "active",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": true,
+            "vi": "Khúc Ru Nửa Đêm",
+            "en": "Midnight Lullaby",
+            "desc_vi": "Khúc ru đưa mục tiêu vào trạng thái suy yếu; hồi chiêu ngắn hơn.",
+            "desc_en": "A lullaby weakens its target; recovers sooner."
+          },
+          {
+            "id": "darkness_verse_of_solace",
+            "type": "active",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": true,
+            "vi": "Thi Ca An Hồn",
+            "en": "Verse of Solace",
+            "desc_vi": "Hồi 4 Lý trí cho bản thân và tối đa 8 người chơi xung quanh trong 5 khối. Lượng hồi tăng khi thăng Danh sách; không phân biệt đồng minh và kẻ địch.",
+            "desc_en": "Restore 4 sanity to yourself and up to 8 nearby players within 5 blocks. Restoration increases at lower sequence numbers and includes enemies."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Ác Mộng",
+        "en": "Nightmare",
+        "stats": {
+          "max_health": 4
+        },
+        "acting": [
+          {
+            "vi": "Vận dụng bóng đêm và mộng cảnh",
+            "desc": "",
+            "facts": [
+              "night-combat",
+              "control",
+              "observe"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "darkness_nightmare",
+            "type": "active",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": true,
+            "vi": "Ác Mộng Xâm Tâm",
+            "en": "Invading Nightmare",
+            "desc_vi": "Ác mộng công kích tinh thần mạnh hơn, hồi chiêu ngắn hơn.",
+            "desc_en": "A nightmare strikes the mind harder and recovers sooner."
+          },
+          {
+            "id": "darkness_nightmare_domain",
+            "type": "active",
+            "cost": {
+              "spirituality": "22 * cost_scale()"
+            },
+            "cooldown": "16s",
+            "mental": true,
+            "vi": "Màn Đêm Ác Mộng",
+            "en": "Nightmare Domain",
+            "desc_vi": "Phủ Bóng tối, Chậm chạp II và Suy yếu lên tối đa 8 mục tiêu trong bán kính 5 khối. Ác mộng kéo dài 4 giây ở Danh sách 7 và mạnh dần khi thăng cấp.",
+            "desc_en": "Inflict Darkness, Slowness II and Weakness on up to 8 targets within 5 blocks. Lasts 4 seconds at sequence 7 and longer at lower sequence numbers."
+          }
+        ]
+      }
+    ]
+  },
+  "hunter": {
+    "id": "hunter",
+    "group": "calamity",
+    "emblem": "BLAZE_POWDER",
+    "vi": "Thợ Săn",
+    "en": "Red Priest",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Thợ Săn",
+        "en": "Hunter",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Săn bắt và rèn kỹ năng chiến đấu",
+            "desc": "",
+            "facts": [
+              "observe",
+              "hunt",
+              "combat"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "hunter_tracking",
+            "type": "active",
+            "cost": {
+              "spirituality": "8 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Ấn Ký Truy Liệp",
+            "en": "Hunter's Mark",
+            "desc_vi": "Quan sát mục tiêu trong 28 khối, đánh dấu Phát sáng và nhận gợi ý hướng la bàn, khoảng cách. Không đọc được mục tiêu mạnh hơn.",
+            "desc_en": "Inspect the target within 28 blocks, reveal Glowing and receive a compass direction and distance hint. Inspection cannot read stronger targets."
+          },
+          {
+            "id": "hunter_snare",
+            "type": "active",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": false,
+            "vi": "Bẫy Trói Con Mồi",
+            "en": "Prey Snare",
+            "desc_vi": "Bẫy gây sát thương và khống chế mạnh hơn, hồi chiêu ngắn hơn.",
+            "desc_en": "A stronger damaging snare that recovers sooner."
+          },
+          {
+            "id": "hunter_physique",
+            "type": "passive",
+            "mental": false,
+            "vi": "Thể Phách Thợ Săn",
+            "en": "Hunter's Physique",
+            "desc_vi": "Thể chất thợ săn duy trì các lợi thế nội tại ổn định.",
+            "desc_en": "A hunter's physique maintains its passive benefits steadily."
+          },
+          {
+            "id": "hunter_trap",
+            "type": "active",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": false,
+            "vi": "Cạm Bẫy Thợ Săn",
+            "en": "Hunter's Trap",
+            "desc_vi": "Bẫy chiến đấu gây sát thương mạnh hơn, hồi chiêu ngắn hơn.",
+            "desc_en": "Set a stronger combat trap that recovers sooner."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Kẻ Khiêu Khích",
+        "en": "Provoker",
+        "stats": {
+          "max_health": 2
+        },
+        "acting": [
+          {
+            "vi": "Đối đầu và dẫn dắt giao tranh",
+            "desc": "",
+            "facts": [
+              "observe",
+              "hunt",
+              "combat",
+              "control"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "hunter_provoke",
+            "type": "active",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": true,
+            "vi": "Khiêu Khích",
+            "en": "Provoke",
+            "desc_vi": "Ép quái trong bán kính 8 khối nhắm vào mình trong 5 giây. Người chơi địch nhận Yếu đuối và Phát sáng; tuân luật tinh thần và PvP. Đồng thời kéo, đánh dấu mục tiêu đang ngắm.",
+            "desc_en": "Force nearby mobs within 8 blocks to target you for 5 seconds. Enemy players receive Weakness and Glowing; mental and PvP rules apply. Also pulls and marks your aimed target."
+          },
+          {
+            "id": "hunter_menacing_cry",
+            "type": "active",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": true,
+            "vi": "Tiếng Thét Uy Hiếp",
+            "en": "Menacing Cry",
+            "desc_vi": "Uy hiếp tối đa 8 sinh vật trong bán kính 5 khối, gây Làm chậm I và Buồn nôn trong 4 giây. Thời gian tăng khi thăng Danh sách; mục tiêu có Danh sách thấp hơn miễn nhiễm.",
+            "desc_en": "Inflict Slowness I and Nausea for 4 seconds on up to 8 creatures within 5 blocks. Duration increases as your sequence advances; targets with a lower sequence number are immune."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Kẻ Cuồng Hỏa",
+        "en": "Pyromaniac",
+        "stats": {
+          "max_health": 4
+        },
+        "acting": [
+          {
+            "vi": "Vận dụng hỏa thuật trong săn bắt",
+            "desc": "",
+            "facts": [
+              "hunt",
+              "combat",
+              "control"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "hunter_fireball",
+            "type": "active",
+            "cost": {
+              "spirituality": "4 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Hỏa Cầu",
+            "en": "Fireball",
+            "desc_vi": "Cầu lửa gây sát thương mạnh hơn, tăng theo Sequence.",
+            "desc_en": "Launch a stronger fireball that scales with Sequence."
+          },
+          {
+            "id": "hunter_flame_wall",
+            "type": "active",
+            "cost": {
+              "spirituality": "24 * cost_scale()"
+            },
+            "cooldown": "14s",
+            "mental": false,
+            "vi": "Hỏa Tường",
+            "en": "Flame Wall",
+            "desc_vi": "Tường lửa gây sát thương vùng mạnh hơn, hồi chiêu ngắn hơn.",
+            "desc_en": "A stronger damaging wall of fire that recovers sooner."
+          },
+          {
+            "id": "hunter_pyromaniac_body",
+            "type": "passive",
+            "mental": false,
+            "vi": "Thân Thể Kẻ Phóng Hỏa",
+            "en": "Pyromaniac's Body",
+            "desc_vi": "Thể chất thao túng lửa duy trì bảo hộ ổn định.",
+            "desc_en": "A pyromaniac's physique maintains its protection steadily."
+          },
+          {
+            "id": "hunter_flaming_weapon",
+            "type": "active",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            },
+            "cooldown": "5s",
+            "mental": false,
+            "vi": "Vũ Khí Bốc Lửa",
+            "en": "Flaming Weapon",
+            "desc_vi": "Cường hóa vũ khí bằng lửa trong thời gian dài hơn.",
+            "desc_en": "Empower your weapon with fire for longer."
+          }
+        ]
+      }
+    ]
+  },
+  "sailor": {
+    "id": "sailor",
+    "group": "god_almighty",
+    "emblem": "NAUTILUS_SHELL",
+    "vi": "Bạo Quân",
+    "en": "Tyrant",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Thủy Thủ",
+        "en": "Sailor",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Nhập vai Thủy Thủ",
+            "desc": "",
+            "facts": [
+              "combat",
+              "hunt"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "sailor_aquatic_body",
+            "type": "passive",
+            "mental": false,
+            "vi": "Thể chất thủy thủ",
+            "en": "Sailor Physique",
+            "desc_vi": "Thể chất thủy sinh duy trì lợi thế dưới nước ổn định.",
+            "desc_en": "An aquatic physique maintains underwater benefits steadily."
+          },
+          {
+            "id": "sailor_phantom_scales",
+            "type": "active",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Huyễn lân",
+            "en": "Phantom Scales",
+            "desc_vi": "Vảy ảo cung cấp kháng sát thương và tốc độ lâu hơn.",
+            "desc_en": "Phantom scales grant longer resistance and speed."
+          },
+          {
+            "id": "sailor_water_dash",
+            "type": "active",
+            "cost": {
+              "spirituality": "6 * cost_scale()"
+            },
+            "cooldown": "5s",
+            "mental": false,
+            "vi": "Lướt dòng",
+            "en": "Current Dash",
+            "desc_vi": "Lao đi mạnh hơn khi ở trong nước.",
+            "desc_en": "Perform a stronger dash while in water."
+          },
+          {
+            "id": "sailor_heavy_punch",
+            "type": "active",
+            "cost": {
+              "spirituality": "4 * cost_scale()"
+            },
+            "cooldown": "2s",
+            "mental": false,
+            "vi": "Quyền thủy thủ",
+            "en": "Sailor Punch",
+            "desc_vi": "Cú đấm mạnh gây sát thương cao hơn.",
+            "desc_en": "Deliver a heavier punch with increased damage."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Bạo Nộ Chi Dân",
+        "en": "Folk of Rage",
+        "stats": {
+          "max_health": 2
+        },
+        "acting": [
+          {
+            "vi": "Nhập vai Bạo Nộ Chi Dân",
+            "desc": "",
+            "facts": [
+              "combat",
+              "hunt"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "sailor_wrath",
+            "type": "toggle",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Bạo nộ",
+            "en": "Wrath",
+            "desc_vi": "Bật/tắt cuồng nộ, liên tục tiêu hao Linh lực khi duy trì.",
+            "desc_en": "Toggle wrath; continuously consumes Spirituality while maintained."
+          },
+          {
+            "id": "sailor_raging_blow",
+            "type": "active",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": false,
+            "vi": "Nộ kích",
+            "en": "Raging Blow",
+            "desc_vi": "Đòn cuồng nộ gây sát thương mạnh hơn, hồi chiêu ngắn hơn.",
+            "desc_en": "A raging blow deals stronger damage and recovers sooner."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Nhà Hàng Hải",
+        "en": "Seafarer",
+        "stats": {
+          "max_health": 4
+        },
+        "acting": [
+          {
+            "vi": "Nhập vai Nhà Hàng Hải",
+            "desc": "",
+            "facts": [
+              "observe",
+              "combat",
+              "control",
+              "heal",
+              "cleanse"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "sailor_navigation",
+            "type": "active",
+            "cost": {
+              "spirituality": "5 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Phán đoán hàng hải",
+            "en": "Navigational Judgment",
+            "desc_vi": "Đọc tình trạng, hướng và khoảng cách của mục tiêu đang nhìn trong 32 khối; la bàn không tự tìm đảo.",
+            "desc_en": "Read a sighted target’s condition, bearing and distance within 32 blocks; this does not automatically discover islands."
+          },
+          {
+            "id": "sailor_water_film",
+            "type": "active",
+            "cost": {
+              "spirituality": "16 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": false,
+            "vi": "Thủy mạc",
+            "en": "Water Film",
+            "desc_vi": "Màng nước bám quanh mặt mục tiêu, gây Chậm II trong 3 giây và Yếu I trong 4 giây.",
+            "desc_en": "Cover the target with a water film: Slowness II for 3 seconds and Weakness I for 4 seconds."
+          },
+          {
+            "id": "sailor_azure_wave",
+            "type": "active",
+            "cost": {
+              "spirituality": "22 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": false,
+            "vi": "Lam triều",
+            "en": "Azure Wave",
+            "desc_vi": "Làn sóng gây sát thương vùng mạnh hơn, hồi chiêu ngắn hơn.",
+            "desc_en": "A stronger wave damages an area and recovers sooner."
+          },
+          {
+            "id": "sailor_water_restoration",
+            "type": "active",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Nước phục hồi",
+            "en": "Restorative Water",
+            "desc_vi": "Hồi phục bằng nước; hồi chiêu ngắn hơn.",
+            "desc_en": "Restore yourself with water; recovers sooner."
+          }
+        ]
+      }
+    ]
+  },
+  "savant": {
+    "id": "savant",
+    "group": "demon_of_knowledge",
+    "emblem": "SPYGLASS",
+    "vi": "Hoàn Mỹ",
+    "en": "Paragon",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Người Thông Hiểu",
+        "en": "Savant",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Nghiên cứu nhiều loại vật phẩm thực tế",
+            "desc": "",
+            "facts": [
+              "study"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "savant_material_study",
+            "type": "active",
+            "cost": {
+              "spirituality": "3 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Nghiên Cứu Vật Liệu",
+            "en": "Material Study",
+            "desc_vi": "Đọc vật phẩm thật đang cầm: vật liệu, độ bền và dấu vết phù phép. Mẫu khác biệt mới tạo tiến trình; tên trang trí không làm mẫu mới.",
+            "desc_en": "Read the held item: material, durability and enchantment presence. Distinct meaningful specimens advance study; cosmetic renaming does not."
+          },
+          {
+            "id": "savant_practical_handling",
+            "type": "active",
+            "cost": {
+              "spirituality": "7 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Thao Tác Thành Thạo",
+            "en": "Practical Handling",
+            "desc_vi": "Tăng thao tác và tốc độ di chuyển tạm thời để xử lý tình huống.",
+            "desc_en": "Temporarily improve handling and movement speed."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Nhà Khảo Cổ",
+        "en": "Archaeologist",
+        "stats": {
+          "max_health": 2
+        },
+        "acting": [
+          {
+            "vi": "Vận dụng kiến thức khi khảo sát",
+            "desc": "",
+            "facts": [
+              "study",
+              "observe"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "savant_ruin_survey",
+            "type": "active",
+            "cost": {
+              "spirituality": "5 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Khảo Sát Di Tích",
+            "en": "Ruin Survey",
+            "desc_vi": "Kiểm tra sinh lực và hiệu ứng của sinh vật trước mặt trong 14 khối. Không suy diễn lịch sử của công trình Minecraft.",
+            "desc_en": "Inspect a creature's health and effects within 14 blocks. Does not invent a Minecraft structure's history."
+          },
+          {
+            "id": "savant_survival_body",
+            "type": "passive",
+            "mental": false,
+            "vi": "Thể Chất Khảo Cổ",
+            "en": "Archaeologist Physique",
+            "desc_vi": "Nội tại sinh tồn tăng chống chịu và độ chính xác, cộng sát thương vũ khí.",
+            "desc_en": "Survival training adds resilience and precision, increasing weapon damage."
+          },
+          {
+            "id": "savant_careful_descent",
+            "type": "active",
+            "cost": {
+              "spirituality": "8 * cost_scale()"
+            },
+            "cooldown": "5s",
+            "mental": false,
+            "vi": "Chuẩn Bị Xuống Sâu",
+            "en": "Careful Descent",
+            "desc_vi": "Chuẩn bị tiếp đất với rơi chậm và tốc độ kéo dài.",
+            "desc_en": "Prepare a descent with longer slow falling and speed."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Giám Định Sư",
+        "en": "Appraiser",
+        "stats": {
+          "max_health": 3
+        },
+        "acting": [
+          {
+            "vi": "Giám định công năng và rủi ro của vật phẩm",
+            "desc": "",
+            "facts": [
+              "study",
+              "appraise",
+              "observe",
+              "cleanse"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "savant_item_appraisal",
+            "type": "active",
+            "cost": {
+              "spirituality": "6 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Giám Định Vật Phẩm",
+            "en": "Item Appraisal",
+            "desc_vi": "Giám định vật phẩm đang cầm: mã LOTM, phù phép, độ bền và dữ liệu khả dụng. Không khẳng định biết tác dụng bí mật của plugin khác.",
+            "desc_en": "Appraise the held item: LOTM identity, enchantments, durability and available metadata. Does not claim hidden knowledge of other plugins."
+          },
+          {
+            "id": "savant_hazard_precautions",
+            "type": "active",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Đề Phòng Tác Dụng Phụ",
+            "en": "Hazard Precautions",
+            "desc_vi": "Giảm hậu quả của nguy hiểm; hồi chiêu ngắn hơn.",
+            "desc_en": "Prepare against hazards; recovers sooner."
+          },
+          {
+            "id": "savant_cautious_handling",
+            "type": "active",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Sử Dụng Thận Trọng",
+            "en": "Cautious Handling",
+            "desc_vi": "Tạm tăng mức chống chịu cao hơn nội tại trong 6 giây tại cấp mở khóa.",
+            "desc_en": "Temporarily gain stronger resistance than the passive for 6 seconds at unlock."
+          }
+        ]
+      }
+    ]
+  },
+  "seer": {
+    "id": "seer",
+    "group": "fool",
+    "emblem": "PAPER",
+    "vi": "Kẻ Khờ",
+    "en": "Fool",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Chiêm Bốc Gia",
+        "en": "Seer",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Quan sát và chiêm nghiệm dấu hiệu",
+            "desc": "",
+            "facts": [
+              "observe"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "spirit_vision",
+            "type": "toggle",
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Linh Thị",
+            "en": "Spirit Vision",
+            "desc_vi": "Bật/tắt linh thị, liên tục tiêu hao Linh lực khi duy trì.",
+            "desc_en": "Toggle spirit vision; continuously consumes Spirituality while maintained."
+          },
+          {
+            "id": "seer_danger_sense",
+            "type": "passive",
+            "mental": false,
+            "vi": "Linh Cảm Nguy Hiểm",
+            "en": "Danger Premonition",
+            "desc_vi": "Nội tại cảm nhận nguy hiểm duy trì bảo hộ ổn định.",
+            "desc_en": "Passive danger sense maintains its protection steadily."
+          },
+          {
+            "id": "seer_spirit_pulse",
+            "type": "active",
+            "cost": {
+              "spirituality": "5 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": false,
+            "vi": "Linh Tính Cảm Tri",
+            "en": "Spiritual Perception",
+            "desc_vi": "Cảm nhận và quan sát sinh vật trong phạm vi; không gây sát thương hoặc đẩy lùi.",
+            "desc_en": "Sense and observe nearby creatures without damage or knockback."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Chú Hề",
+        "en": "Clown",
+        "stats": {
+          "max_health": 2,
+          "movement_speed": 0.005
+        },
+        "acting": [
+          {
+            "vi": "Giữ bình tĩnh trong nguy hiểm",
+            "desc": "",
+            "facts": [
+              "observe",
+              "combat"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "seer_clown_body",
+            "type": "passive",
+            "mental": false,
+            "vi": "Thân Pháp Chú Hề",
+            "en": "Clown's Balance",
+            "desc_vi": "Thể chất Chú Hề duy trì lợi thế vận động ổn định.",
+            "desc_en": "A Clown's physique maintains its movement benefits steadily."
+          },
+          {
+            "id": "seer_card_throw",
+            "type": "active",
+            "cost": {
+              "spirituality": "3 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Phi Bài",
+            "en": "Card Throw",
+            "desc_vi": "Phi bài công kích tầm xa mạnh hơn.",
+            "desc_en": "Throw a card for stronger ranged damage."
+          },
+          {
+            "id": "seer_attack_prediction",
+            "type": "active",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": false,
+            "vi": "Dự Cảm Đòn Đánh",
+            "en": "Attack Premonition",
+            "desc_vi": "Dự đoán đòn đánh và bảo vệ bản thân lâu hơn.",
+            "desc_en": "Predict attacks and protect yourself for longer."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Ảo Thuật Gia",
+        "en": "Magician",
+        "stats": {
+          "max_health": 4,
+          "movement_speed": 0.01
+        },
+        "acting": [
+          {
+            "vi": "Vận dụng quan sát và kỹ nghệ ảo thuật",
+            "desc": "",
+            "facts": [
+              "observe",
+              "combat",
+              "hunt"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "air_bullet",
+            "type": "active",
+            "cost": {
+              "spirituality": "5 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Khí Đạn",
+            "en": "Air Bullet",
+            "desc_vi": "Đạn khí công kích tầm xa mạnh hơn, tăng theo Sequence.",
+            "desc_en": "Fire a stronger ranged air bullet that scales with Sequence."
+          },
+          {
+            "id": "seer_flame_jump",
+            "type": "active",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            },
+            "cooldown": "5s",
+            "mental": false,
+            "vi": "Hỏa Diễm Khiêu Dược",
+            "en": "Flaming Jump",
+            "desc_vi": "Lướt xa hơn bằng lửa, kèm bảo hộ lửa kéo dài.",
+            "desc_en": "Dash farther with flame and gain longer fire protection."
+          },
+          {
+            "id": "seer_underwater_breathing",
+            "type": "passive",
+            "mental": false,
+            "vi": "Hô Hấp Dưới Nước",
+            "en": "Underwater Breathing",
+            "desc_vi": "Nội tại hô hấp dưới nước được làm mới ổn định.",
+            "desc_en": "Passive underwater breathing refreshes steadily."
+          },
+          {
+            "id": "seer_paper_substitute",
+            "type": "reactive",
+            "cost": {
+              "spirituality": "24 * cost_scale()"
+            },
+            "cooldown": "90s",
+            "mental": false,
+            "vi": "Thế Thân Giấy",
+            "en": "Paper Substitute",
+            "desc_vi": "Phản ứng: chặn đòn chí mạng, sống sót với 2 tim, tàng hình 3 giây và dịch lùi 5 khối nếu an toàn. Tốn 24 Linh tính; hồi chiêu 90 giây.",
+            "desc_en": "Reactive: prevent lethal damage, survive at 2 hearts, become invisible for 3 seconds and blink 5 blocks backward if safe. Costs 24 spirituality; 90 second cooldown."
+          },
+          {
+            "id": "seer_palm_flame",
+            "type": "active",
+            "cost": {
+              "spirituality": "4 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Hỏa Diễm Chưởng Tâm",
+            "en": "Palm Flame",
+            "desc_vi": "Ngọn lửa trong lòng bàn tay gây sát thương mạnh hơn.",
+            "desc_en": "Palm flames deal stronger damage."
+          }
+        ]
+      }
+    ]
+  },
+  "spectator": {
+    "id": "spectator",
+    "group": "god_almighty",
+    "emblem": "SPYGLASS",
+    "vi": "Khán Giả",
+    "en": "Visionary",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Khán Giả",
+        "en": "Spectator",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Quan sát mà không can thiệp",
+            "desc": "",
+            "facts": [
+              "observe"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "spectator_observation",
+            "type": "active",
+            "cost": {
+              "spirituality": "8 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": true,
+            "vi": "Quan Sát Nhập Vi",
+            "en": "Keen Observation",
+            "desc_vi": "Quan sát và tập trung trong thời gian dài hơn.",
+            "desc_en": "Observe and focus for longer."
+          },
+          {
+            "id": "spectator_composure",
+            "type": "passive",
+            "mental": false,
+            "vi": "Tâm Trí Tĩnh Lặng",
+            "en": "Unshaken Mind",
+            "desc_vi": "Sự điềm tĩnh nội tại được duy trì ổn định.",
+            "desc_en": "Passive composure refreshes steadily."
+          },
+          {
+            "id": "spectator_discerning_gaze",
+            "type": "active",
+            "cost": {
+              "spirituality": "4 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": true,
+            "vi": "Ánh Nhìn Thấu Suốt",
+            "en": "Discerning Gaze",
+            "desc_vi": "Quan sát mục tiêu và đọc trạng thái; không gây sát thương hoặc suy yếu.",
+            "desc_en": "Observe the target and read its state without damage or debuffs."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Độc Tâm Giả",
+        "en": "Telepathist",
+        "stats": {
+          "max_health": 2
+        },
+        "acting": [
+          {
+            "vi": "Đọc hành vi qua quan sát",
+            "desc": "",
+            "facts": [
+              "observe"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "spectator_empathy",
+            "type": "active",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": true,
+            "vi": "Thấu Cảm",
+            "en": "Empathy",
+            "desc_vi": "Đọc biểu cảm và đánh dấu mục tiêu trong tầm 18 khối để theo dõi ngắn hạn; không làm suy yếu và không hiển thị suy nghĩ thật.",
+            "desc_en": "Read outward cues and briefly mark the target within 18 blocks for tracking, without debuffs or revealing actual thoughts."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Bác Sĩ Tâm Lý",
+        "en": "Psychiatrist",
+        "stats": {
+          "max_health": 4
+        },
+        "acting": [
+          {
+            "vi": "Quan sát và ổn định tâm trí trong giao tranh",
+            "desc": "",
+            "facts": [
+              "observe",
+              "heal",
+              "control",
+              "cleanse"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "spectator_awe",
+            "type": "active",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": true,
+            "vi": "Uy Hiếp Tâm Linh",
+            "en": "Awe",
+            "desc_vi": "Uy áp tinh thần mạnh hơn, hồi chiêu ngắn hơn.",
+            "desc_en": "Exert stronger mental awe; recovers sooner."
+          },
+          {
+            "id": "spectator_psychological_guard",
+            "type": "toggle",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": true,
+            "vi": "Phòng Vệ Tâm Lý",
+            "en": "Psychological Guard",
+            "desc_vi": "Bật/tắt phòng hộ tâm lý, liên tục tiêu hao Linh lực khi duy trì.",
+            "desc_en": "Toggle psychological protection; continuously consumes Spirituality while maintained."
+          },
+          {
+            "id": "spectator_soothe",
+            "type": "active",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            },
+            "cooldown": "6s",
+            "mental": true,
+            "vi": "Xoa Dịu Tâm Linh",
+            "en": "Soothe",
+            "desc_vi": "Xoa dịu tinh thần và hồi phục; hồi chiêu ngắn hơn.",
+            "desc_en": "Soothe and restore the mind; recovers sooner."
+          },
+          {
+            "id": "spectator_suggestion",
+            "type": "active",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": true,
+            "vi": "Ám Thị Tâm Lý",
+            "en": "Suggestion",
+            "desc_vi": "Ám thị tác động lên mục tiêu; hồi chiêu ngắn hơn.",
+            "desc_en": "Influence a target through suggestion; recovers sooner."
+          },
+          {
+            "id": "spectator_incite",
+            "type": "active",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": true,
+            "vi": "Kích Động",
+            "en": "Incite",
+            "desc_vi": "Khiến quái đang nhìn tấn công quái chưa thuần hóa gần nhất trong 8 khối suốt 5 giây. Mục tiêu mạnh hơn kháng khống chế tinh thần.",
+            "desc_en": "Make the mob you face attack its nearest other untamed mob within 8 blocks for 5 seconds. Stronger targets resist mental control."
+          }
+        ]
+      }
+    ]
+  },
+  "sun": {
+    "id": "sun",
+    "group": "god_almighty",
+    "emblem": "SUNFLOWER",
+    "vi": "Mặt Trời",
+    "en": "Sun",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Ca Sĩ",
+        "en": "Bard",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Hỗ trợ đồng đội trong giao tranh",
+            "desc": "",
+            "facts": [
+              "combat",
+              "heal",
+              "control",
+              "cleanse"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "sun_courage_hymn",
+            "type": "active",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            },
+            "cooldown": "12s",
+            "mental": true,
+            "vi": "Khúc Ca Dũng Khí",
+            "en": "Hymn of Courage",
+            "desc_vi": "Thánh ca hỗ trợ đồng minh trong vùng lâu hơn.",
+            "desc_en": "A hymn supports nearby allies for longer."
+          },
+          {
+            "id": "sun_fearless_verse",
+            "type": "active",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            },
+            "cooldown": "3s",
+            "mental": true,
+            "vi": "Thi Ca Vô Úy",
+            "en": "Verse of Fearlessness",
+            "desc_vi": "Lời ca không sợ hãi duy trì bảo hộ lâu hơn.",
+            "desc_en": "A fearless verse maintains protection for longer."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Người Cầu Ánh Sáng",
+        "en": "Light Suppliant",
+        "stats": {
+          "max_health": 2
+        },
+        "acting": [
+          {
+            "vi": "Thanh tẩy và đối đầu tà vật",
+            "desc": "",
+            "facts": [
+              "combat",
+              "heal",
+              "control",
+              "cleanse",
+              "undead-hunt"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "sun_sunlight_bolt",
+            "type": "active",
+            "cost": {
+              "spirituality": "4 * cost_scale()"
+            },
+            "cooldown": "1.5s",
+            "mental": false,
+            "vi": "Triệu Hồi Dương Quang",
+            "en": "Summon Sunlight",
+            "desc_vi": "Tia nắng gây sát thương mạnh hơn, hồi chiêu 1,5 giây tại cấp mở khóa.",
+            "desc_en": "A stronger sunlight bolt with a 1.5-second cooldown at unlock."
+          },
+          {
+            "id": "sun_purification",
+            "type": "active",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": true,
+            "vi": "Thánh Ca Thanh Tẩy",
+            "en": "Purifying Hymn",
+            "desc_vi": "Thanh tẩy mù lòa, bóng tối và yếu đuối; khôi phục lý trí. Không hồi máu trực tiếp.",
+            "desc_en": "Cleanse blindness, darkness and weakness, and restore sanity. Does not directly heal health."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Thái Dương Tế Ti",
+        "en": "Solar High Priest",
+        "stats": {
+          "max_health": 4
+        },
+        "acting": [
+          {
+            "vi": "Dùng thánh quang bảo vệ đồng đội",
+            "desc": "",
+            "facts": [
+              "combat",
+              "heal",
+              "control",
+              "cleanse",
+              "undead-hunt"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "sun_holy_light",
+            "type": "active",
+            "cost": {
+              "spirituality": "22 * cost_scale()"
+            },
+            "cooldown": "2s",
+            "mental": false,
+            "vi": "Thánh Quang",
+            "en": "Holy Light",
+            "desc_vi": "Thánh quang gây sát thương mạnh hơn lên mục tiêu phù hợp.",
+            "desc_en": "Holy light deals stronger damage to valid targets."
+          },
+          {
+            "id": "sun_luminous_flame",
+            "type": "active",
+            "cost": {
+              "spirituality": "23 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": false,
+            "vi": "Quang Minh Chi Hỏa",
+            "en": "Luminous Flame",
+            "desc_vi": "Ngọn lửa quang minh gây sát thương vùng mạnh hơn.",
+            "desc_en": "Luminous flames deal stronger area damage."
+          },
+          {
+            "id": "sun_blessing",
+            "type": "toggle",
+            "cost": {
+              "spirituality": "8 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Chúc Phúc Thái Dương",
+            "en": "Solar Blessing",
+            "desc_vi": "Bật/tắt chúc phúc, liên tục tiêu hao Linh lực khi duy trì.",
+            "desc_en": "Toggle blessing; continuously consumes Spirituality while maintained."
+          },
+          {
+            "id": "sun_purify",
+            "type": "active",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": false,
+            "vi": "Thanh Tẩy",
+            "en": "Purify",
+            "desc_vi": "Xóa hiệu ứng bất lợi của bản thân và tối đa 8 đồng minh trong 5 khối. Đồng minh cùng đội scoreboard; nếu không có đội, người chơi ở thế giới tắt PvP là đồng minh.",
+            "desc_en": "Remove negative effects from yourself and up to 8 allies within 5 blocks. Allies share your scoreboard team; without a team, players in a PvP-disabled world are allies."
+          }
+        ]
+      }
+    ]
+  },
+  "warrior": {
+    "id": "warrior",
+    "group": "eternal_darkness",
+    "emblem": "IRON_SWORD",
+    "vi": "Người Khổng Lồ Hoàng Hôn",
+    "en": "Twilight Giant",
+    "desc_vi": "",
+    "seqs": [
+      {
+        "seq": 9,
+        "vi": "Chiến Binh",
+        "en": "Warrior",
+        "stats": {},
+        "acting": [
+          {
+            "vi": "Rèn luyện qua chiến đấu thực tế",
+            "desc": "",
+            "facts": [
+              "combat",
+              "hunt"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "warrior_giant_physique",
+            "type": "passive",
+            "mental": false,
+            "vi": "Thể Phách Cự Nhân",
+            "en": "Giant Physique",
+            "desc_vi": "Nội tại: sức mạnh khổng lồ được rèn luyện cộng 3 sát thương tấn công khi còn được cấp.",
+            "desc_en": "Passive: trained giant strength adds 3 attack damage while granted."
+          },
+          {
+            "id": "warrior_heavy_strike",
+            "type": "active",
+            "cost": {
+              "spirituality": "4 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Trọng Kích Chiến Sĩ",
+            "en": "Heavy Strike",
+            "desc_vi": "Trọng kích gây sát thương cao hơn.",
+            "desc_en": "Deliver a stronger heavy strike."
+          },
+          {
+            "id": "warrior_charging_step",
+            "type": "active",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            },
+            "cooldown": "5s",
+            "mental": false,
+            "vi": "Bước Chân Xung Phong",
+            "en": "Charging Step",
+            "desc_vi": "Xung phong xa hơn, kèm bảo hộ ngắn hạn kéo dài.",
+            "desc_en": "Charge farther with a longer brief protection window."
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "vi": "Quyền Sư",
+        "en": "Pugilist",
+        "stats": {
+          "max_health": 4,
+          "attack_damage": 1
+        },
+        "acting": [
+          {
+            "vi": "Làm chủ thể thuật trong giao tranh",
+            "desc": "",
+            "facts": [
+              "combat",
+              "hunt"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "warrior_pugilist_blow",
+            "type": "active",
+            "cost": {
+              "spirituality": "5 * cost_scale()"
+            },
+            "cooldown": "1s",
+            "mental": false,
+            "vi": "Thiết Quyền",
+            "en": "Iron Fist",
+            "desc_vi": "Đòn võ sĩ gây sát thương mạnh hơn.",
+            "desc_en": "Deliver a stronger pugilist blow."
+          },
+          {
+            "id": "warrior_finishing_blow",
+            "type": "active",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": false,
+            "vi": "Quyền Kết Liễu",
+            "en": "Finishing Blow",
+            "desc_vi": "Đòn kết liễu mạnh hơn, hồi chiêu ngắn hơn.",
+            "desc_en": "A stronger finishing blow that recovers sooner."
+          },
+          {
+            "id": "warrior_iron_body",
+            "type": "passive",
+            "mental": false,
+            "vi": "Thiết Thân",
+            "en": "Iron Body",
+            "desc_vi": "Thân thể sắt duy trì chống chịu ổn định.",
+            "desc_en": "An iron body maintains passive resistance steadily."
+          },
+          {
+            "id": "warrior_counter",
+            "type": "reactive",
+            "cost": {
+              "spirituality": "6 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": false,
+            "vi": "Phản Kích Quyền Sĩ",
+            "en": "Pugilist Counter",
+            "desc_vi": "Phản ứng: sau khi nhận ít nhất 2 sát thương, đẩy lùi kẻ tấn công. Tốn 6 Linh tính; hồi chiêu 8 giây.",
+            "desc_en": "Reactive: after taking at least 2 damage, repel the attacker. Costs 6 spirituality; 8 second cooldown."
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "vi": "Bậc Thầy Vũ Khí",
+        "en": "Weapon Master",
+        "stats": {
+          "max_health": 8,
+          "attack_damage": 2
+        },
+        "acting": [
+          {
+            "vi": "Làm chủ vũ khí và bảo vệ bản thân",
+            "desc": "",
+            "facts": [
+              "combat",
+              "hunt"
+            ]
+          }
+        ],
+        "abilities": [
+          {
+            "id": "warrior_weapon_forms",
+            "type": "active",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            },
+            "cooldown": "10s",
+            "mental": false,
+            "vi": "Bách Binh Chiêu Thức",
+            "en": "Weapon Forms",
+            "desc_vi": "Thế vũ khí gây sát thương vùng mạnh hơn, hồi chiêu ngắn hơn.",
+            "desc_en": "Weapon forms deal stronger area damage and recover sooner."
+          },
+          {
+            "id": "warrior_armor_break",
+            "type": "active",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            },
+            "cooldown": "8s",
+            "mental": false,
+            "vi": "Phá Giáp Trọng Thứ",
+            "en": "Armor-Breaking Thrust",
+            "desc_vi": "Phá giáp gây sát thương mạnh hơn, hồi chiêu ngắn hơn.",
+            "desc_en": "Break armor with stronger damage and a shorter cooldown."
+          },
+          {
+            "id": "warrior_combat_focus",
+            "type": "passive",
+            "mental": false,
+            "vi": "Chiến Ý Bậc Thầy",
+            "en": "Weapon Master's Focus",
+            "desc_vi": "Tập trung chiến đấu duy trì lợi thế nội tại ổn định.",
+            "desc_en": "Combat focus maintains its passive benefits steadily."
+          },
+          {
+            "id": "warrior_weapon_mastery",
+            "type": "passive",
+            "mental": false,
+            "vi": "Tinh Thông Vũ Khí",
+            "en": "Weapon Mastery",
+            "desc_vi": "Nội tại theo vũ khí đang cầm: kiếm +1 sát thương/+0,3 tốc đánh; rìu +2 sát thương/+0,15 tốc đánh; đinh ba +1 sát thương; tay không +0,5 tốc đánh. Cập nhật khi đổi vũ khí.",
+            "desc_en": "Passive by held weapon: sword +1 damage/+0.3 attack speed; axe +2 damage/+0.15 speed; trident +1 damage; empty hand +0.5 speed. Updates on weapon changes."
+          }
+        ]
+      }
+    ]
+  }
+}

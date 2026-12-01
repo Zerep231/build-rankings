@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#182b25" />
+    <title>Pathways — Con Đường | EQUAL SURVIVAL</title>
+    <meta name="description" content="Khám phá hệ nghề nghiệp Pathways lấy cảm hứng từ Lord of the Mysteries tại EQUAL SURVIVAL: chọn Con Đường, xem kỹ năng, Danh sách và cách nhập vai." />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pathways.css" />
+  </head>
+  <body class="pathways-page">
+    <a class="skip-link" href="#catalog">Bỏ qua tới danh sách Con Đường</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="36" height="36" /><span class="brand-text">EQUAL SURVIVAL</span></a>
+        <nav class="pw-header-links" aria-label="Điều hướng"><a href="#catalog" aria-current="page">Pathways</a><a class="btn btn-small" href="./">Trang chính</a></nav>
+      </div>
+    </header>
+    <main>
+      <section class="pw-hero">
+        <div class="container pw-hero-inner">
+          <div class="pw-hero-copy">
+            <p class="pw-kicker">CẨM NANG KẺ PHI PHÀM</p>
+            <h1 id="pathwaysTitle">Chọn Con Đường của bạn</h1>
+            <p id="pathwaysIntroduction">Hệ nghề nghiệp của EQUAL SURVIVAL, lấy cảm hứng từ Lord of the Mysteries.</p>
+            <div class="pw-hero-actions"><a class="btn btn-gold" href="#catalog">Khám phá Con Đường</a><a class="pw-hero-link" href="#basics">Mình là người mới</a></div>
+            <dl class="pw-hero-stats"><div><dt>Con Đường</dt><dd id="pathwayCount">—</dd></div><div><dt>Bậc đã có dữ liệu</dt><dd id="sequenceCount">—</dd></div><div><dt>Kỹ năng</dt><dd id="abilityCount">—</dd></div></dl>
+          </div>
+          <div class="pw-hero-art" aria-hidden="true">
+            <svg viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="174"/><circle cx="200" cy="200" r="149"/><circle cx="200" cy="200" r="114"/><path d="m200 25 151 263H49L200 25zm0 350L49 112h302L200 375z"/><path d="M125 200c40-57 110-57 150 0-40 57-110 57-150 0z"/><circle cx="200" cy="200" r="25"/><path d="M200 0v50m0 300v50M0 200h50m300 0h50"/><circle cx="200" cy="200" r="5"/></svg>
+            <span class="pw-art-caption">PATHWAYS · EQUAL SURVIVAL</span>
+          </div>
+        </div>
+      </section>
+      <div class="container pw-content">
+        <details id="basics" class="pw-primer" open>
+          <summary><span>Trước khi trở thành Kẻ Phi Phàm</span><span class="pw-primer-hint">4 khái niệm cần biết</span></summary>
+          <div id="pathwayConcepts" class="pw-concepts"></div>
+          <p class="pw-primer-note">Danh sách 9 là điểm khởi đầu. Số bậc giảm dần khi sức mạnh tăng lên; cẩm nang chỉ mô tả những bậc server đã cung cấp.</p>
+        </details>
+        <section id="catalog" class="pw-catalog" aria-labelledby="catalogTitle">
+          <div class="pw-section-head"><div><p class="eyebrow">MỖI CON ĐƯỜNG, MỘT LỐI CHƠI</p><h2 id="catalogTitle">Bạn muốn trở thành ai?</h2></div><p id="pathwayResultCount" class="muted" role="status"></p></div>
+          <div class="pw-search-row"><div class="field"><label for="pathwaySearch">Tìm Con Đường hoặc kỹ năng</label><input id="pathwaySearch" type="search" placeholder="Ví dụ: Kẻ Khờ, hồi máu, hỏa cầu…" autocomplete="off" disabled /></div><button id="pathwayReset" class="btn" type="button">Xóa bộ lọc</button></div>
+          <div id="pathwayFilters" class="pw-filter-list" role="group" aria-label="Lọc theo lối chơi"></div>
+          <p id="pathwayLoadStatus" role="status">Đang mở cẩm nang…</p><button id="pathwayRetry" type="button" class="btn hide">Thử tải lại</button>
+          <div id="pathwayCards" class="pw-card-grid"></div>
+          <p id="pathwayEmpty" class="pw-empty hide">Chưa tìm thấy Con Đường phù hợp. Thử từ khóa hoặc lối chơi khác.</p>
+        </section>
+        <aside class="pw-balance-note" aria-label="Thông tin cân bằng"><span class="pw-status-dot" aria-hidden="true"></span><div><strong>Nội dung đang phát triển</strong><p id="pathwayBalanceNote"></p><p id="pathwayUpdated" class="muted"></p></div></aside>
+        <section class="pw-next"><h2>Tìm được Con Đường dành cho mình?</h2><p>Đọc kỹ cách nhập vai, tìm hiểu kỹ năng rồi khám phá hệ nghề trong server.</p><a class="btn btn-primary" href="./#join">Cách tham gia server</a></section>
+        <noscript><p>Hãy bật JavaScript để tìm kiếm và xem kỹ năng. Bạn cũng có thể <a href="data/pathways.json">đọc dữ liệu Pathways</a>.</p></noscript>
+      </div>
+    </main>
+    <dialog id="pathwayDialog" class="pw-dialog" aria-labelledby="pathwayDetailTitle">
+      <div class="pw-dialog-top"><span class="pw-dialog-label">HỒ SƠ CON ĐƯỜNG</span><button id="pathwayClose" class="btn btn-small" type="button" autofocus>Đóng</button></div>
+      <div id="pathwayDetail"></div>
+    </dialog>
+    <footer class="site-footer"><div class="container footer-inner"><span class="footer-brand">EQUAL SURVIVAL</span><span>Pathways · Lấy cảm hứng từ Lord of the Mysteries</span><a href="./">Trang chính</a></div></footer>
+    <script type="module" src="js/pathways.js"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EQUAL SURVIVAL Pathways",
+  "type": "object",
+  "minProperties": 1,
+  "maxProperties": 100,
+  "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+  "additionalProperties": { "$ref": "#/$defs/pathway" },
+  "$defs": {
+    "pathway": {
+      "type": "object",
+      "required": ["id", "vi", "seqs"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+        "vi": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "en": { "type": "string", "maxLength": 160 },
+        "desc_vi": { "type": "string", "maxLength": 6000 },
+        "group": { "type": "string" },
+        "emblem": { "type": "string" },
+        "seqs": { "type": "array", "minItems": 1, "maxItems": 10, "items": { "$ref": "#/$defs/sequence" } }
+      }
+    },
+    "sequence": {
+      "type": "object",
+      "required": ["seq", "vi", "acting", "abilities"],
+      "properties": {
+        "seq": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "vi": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "en": { "type": "string" },
+        "stats": { "type": "object", "additionalProperties": { "type": "number" } },
+        "acting": { "type": "array", "items": { "type": "object", "required": ["vi", "facts"], "properties": { "vi": { "type": "string" }, "desc": { "type": "string" }, "facts": { "type": "array", "items": { "type": "string" } } } } },
+        "abilities": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/ability" } }
+      }
+    },
+    "ability": {
+      "type": "object",
+      "required": ["id", "type", "vi", "desc_vi"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+        "type": { "enum": ["active", "toggle", "passive", "reactive"] },
+        "vi": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "en": { "type": "string" },
+        "desc_vi": { "type": "string", "maxLength": 6000 },
+        "desc_en": { "type": "string" },
+        "cooldown": { "type": "string", "maxLength": 100 },
+        "mental": { "type": "boolean" },
+        "cost": { "type": "object", "additionalProperties": { "type": ["string", "number"] } }
+      }
+    }
+  }
+}

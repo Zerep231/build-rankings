@@ -1,0 +1,189 @@
+{
+  "updatedAt": "2026-12-01",
+  "order": [
+    "seer",
+    "spectator",
+    "sun",
+    "hunter",
+    "darkness",
+    "warrior",
+    "sailor",
+    "apothecary",
+    "apprentice",
+    "assassin",
+    "corpse_collector",
+    "savant"
+  ],
+  "title": "Chọn Con Đường của bạn",
+  "introduction": "Từ một người bình thường đến một Kẻ Phi Phàm. Khám phá hệ nghề nghiệp của EQUAL SURVIVAL, lấy cảm hứng từ Lord of the Mysteries, và tìm lối chơi dành cho bạn.",
+  "balanceNote": "Nội dung thử nghiệm của server, có thể tiếp tục cân bằng. Thông số kỹ năng là giá trị gốc; hiệu quả tăng theo Danh sách và mức Tiêu hóa.",
+  "roleLabels": {
+    "combat": "Chiến đấu",
+    "support": "Hỗ trợ",
+    "control": "Khống chế",
+    "explore": "Khám phá"
+  },
+  "typeLabels": {
+    "active": "Chủ động",
+    "toggle": "Bật / tắt",
+    "passive": "Nội tại",
+    "reactive": "Phản ứng"
+  },
+  "statLabels": {
+    "max_health": "Máu tối đa",
+    "movement_speed": "Tốc độ di chuyển",
+    "attack_damage": "Sát thương tấn công"
+  },
+  "actionLabels": {
+    "observe": "Quan sát người, quái hoặc vật thể",
+    "heal": "Hồi máu cho người khác",
+    "cleanse": "Thanh tẩy hiệu ứng xấu",
+    "tame": "Chăm sóc, thuần hóa thú",
+    "combat": "Chiến đấu",
+    "control": "Khống chế đối thủ",
+    "hunt": "Săn quái",
+    "undead-hunt": "Tiêu diệt xác sống",
+    "night-combat": "Chiến đấu ban đêm",
+    "study": "Nghiên cứu nhiều loại vật phẩm",
+    "appraise": "Giám định vật phẩm"
+  },
+  "concepts": [
+    {
+      "title": "Con Đường",
+      "text": "Chức nghiệp quyết định lối chơi và hệ kỹ năng. Mỗi người chọn một Con Đường và bắt đầu ở Danh sách 9."
+    },
+    {
+      "title": "Danh sách",
+      "text": "Bậc sức mạnh của Kẻ Phi Phàm. Số càng nhỏ, bậc càng cao: từ 9 lên 8, rồi 7. Cẩm nang chỉ hiển thị các bậc đã có dữ liệu."
+    },
+    {
+      "title": "Ma dược & Tiêu hóa",
+      "text": "Nhập vai đúng Con Đường để tăng Tiêu hóa từ 0 đến 100%. Khi đủ điều kiện, pha và uống Ma dược để thăng lên Danh sách tiếp theo."
+    },
+    {
+      "title": "Linh tính & Lý trí",
+      "text": "Linh tính là năng lượng dùng kỹ năng, tự hồi theo thời gian. Sử dụng sức mạnh quá mức có thể làm giảm Lý trí."
+    }
+  ],
+  "pathways": {
+    "seer": {
+      "style": "Tâm linh, linh hoạt",
+      "summary": "Đòn bắn nhẹ spam được (Phi Bài, Khí Đạn), né tránh, tự cứu mạng bằng Thế Thân Giấy",
+      "suitedFor": "Người thích di chuyển nhiều, đánh từ xa",
+      "roles": [
+        "explore",
+        "combat"
+      ],
+      "tone": "violet"
+    },
+    "spectator": {
+      "style": "Khống chế tinh thần, hỗ trợ",
+      "summary": "Đọc trạng thái mục tiêu, làm yếu/chậm, ám thị, kích động quái đánh nhau, hồi Lý trí đồng đội",
+      "suitedFor": "Người thích điều khiển trận đấu, chơi nhóm",
+      "roles": [
+        "control",
+        "support"
+      ],
+      "tone": "violet"
+    },
+    "sun": {
+      "style": "Hỗ trợ, thánh quang",
+      "summary": "Buff sức mạnh cả nhóm, hồi máu, thanh tẩy hiệu ứng xấu, sát thương mạnh lên undead",
+      "suitedFor": "Người chơi nhóm, đánh boss và undead",
+      "roles": [
+        "support",
+        "combat"
+      ],
+      "tone": "gold"
+    },
+    "hunter": {
+      "style": "Chiến đấu, lửa",
+      "summary": "Đặt bẫy, đánh dấu con mồi, khiêu khích quái nhắm vào mình, cầu lửa, tường lửa, vũ khí bốc lửa",
+      "suitedFor": "Người thích săn quái, PvE",
+      "roles": [
+        "combat",
+        "control"
+      ],
+      "tone": "ember"
+    },
+    "darkness": {
+      "style": "Ban đêm, khống chế",
+      "summary": "Mạnh hơn về đêm, ru ngủ, gây sợ hãi, ác mộng, vùng bóng tối",
+      "suitedFor": "Người chơi đêm, thích khống chế",
+      "roles": [
+        "control",
+        "combat"
+      ],
+      "tone": "night"
+    },
+    "warrior": {
+      "style": "Cận chiến thuần",
+      "summary": "Máu và sát thương cao nhất, đấm nhanh, đòn kết liễu, phá giáp, phản đòn, thành thạo mọi vũ khí",
+      "suitedFor": "Người thích đánh tay đôi, cận chiến",
+      "roles": [
+        "combat"
+      ],
+      "tone": "gold"
+    },
+    "sailor": {
+      "style": "Nước, cuồng nộ",
+      "summary": "Mạnh dưới nước, lướt dòng, bạo nộ tăng sát thương, sóng nước, hồi phục bằng nước",
+      "suitedFor": "Người thích biển, cận chiến hung hãn",
+      "roles": [
+        "combat",
+        "explore"
+      ],
+      "tone": "tide"
+    },
+    "apothecary": {
+      "style": "Thuốc, thú, hút máu",
+      "summary": "Chẩn đoán, thuốc cầm máu/giải độc/kích thích, thuần hóa thú; Ma Cà Rồng hút máu, cánh bóng tối",
+      "suitedFor": "Người thích hỗ trợ rồi chuyển sang chiến đấu hút máu",
+      "roles": [
+        "support",
+        "combat"
+      ],
+      "tone": "rose"
+    },
+    "apprentice": {
+      "style": "Phép thuật, mở đường",
+      "summary": "Khai môn, thăm dò, trò ảo thuật (mồi lửa, tia lạnh, gió đẩy, trượt chân, thoát thân), chiêm tinh",
+      "suitedFor": "Người thích phép thuật đa dạng, thoát hiểm",
+      "roles": [
+        "explore",
+        "control"
+      ],
+      "tone": "tide"
+    },
+    "assassin": {
+      "style": "Ám sát, hắc thuật",
+      "summary": "Ẩn trong bóng tối, đòn chí mạng, gieo xung đột, hắc diễm, phong ấn băng, giáp băng",
+      "suitedFor": "Người thích đánh lén, dồn sát thương",
+      "roles": [
+        "combat",
+        "control"
+      ],
+      "tone": "rose"
+    },
+    "corpse_collector": {
+      "style": "Xác sống, linh hồn",
+      "summary": "Linh thị thấy linh thể, níu giữ linh hồn, ánh mắt tử vong, thông linh, giả làm xác sống",
+      "suitedFor": "Người thích diệt undead, khống chế",
+      "roles": [
+        "control",
+        "explore"
+      ],
+      "tone": "night"
+    },
+    "savant": {
+      "style": "Tri thức, giám định",
+      "summary": "Nghiên cứu, khảo sát di tích, giám định vật phẩm và rủi ro, thao tác thành thạo",
+      "suitedFor": "Người thích khám phá, chơi chậm, ít chiến đấu",
+      "roles": [
+        "explore",
+        "support"
+      ],
+      "tone": "gold"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+import { abilityDescription,cooldownLabel,costLabel,escapeHTML as esc,orderedPathways,pathwayMatches,routeFor,validatePathways } from "./pathways-data.js";
+import { pathwaySigil } from "./pathways-icons.js";
+
+const $=id=>document.getElementById(id);
+const tones=new Set(["violet","gold","ember","night","tide","rose"]);
+const tone=profile=>tones.has(profile.tone)?profile.tone:"violet";
+let data={},display={},role="",loaded=false,loading=false;
+const dialog=$("pathwayDialog");
+const profileFor=path=>display.pathways?.[path.id]||{};
+const levelsFor=path=>[...path.seqs].sort((a,b)=>b.seq-a.seq);
+
+function renderCards() {
+  const all=orderedPathways(data,display);
+  const matching=all.filter(path=>pathwayMatches(path,profileFor(path),$("pathwaySearch").value,role));
+  $("pathwayCards").innerHTML=matching.map(path=>{
+    const profile=profileFor(path),seqs=levelsFor(path);
+    const summary=path.desc_vi?.trim()||profile.summary||`Khám phá kỹ năng và cách nhập vai của ${path.vi}.`;
+    return `<article class="pw-card pw-tone-${tone(profile)}">
+      <div class="pw-card-top"><span class="pw-sigil">${pathwaySigil(path.emblem)}</span><span class="pw-card-style">${esc(profile.style||"Con Đường của server")}</span></div>
+      <h3>${esc(path.vi)}</h3><p class="pw-english" lang="en">${esc(path.en||path.id)}</p>
+      <p class="pw-card-summary">${esc(summary)}</p>
+      <ul class="pw-card-levels" aria-label="Các Danh sách hiện có">${seqs.map(seq=>`<li>Danh sách ${seq.seq}</li>`).join("")}</ul>
+      <a href="#${path.id}/${seqs[0].seq}" aria-label="Khám phá Con Đường ${esc(path.vi)}">Khám phá Con Đường</a>
+    </article>`;
+  }).join("");
+  $("pathwayResultCount").textContent=`${matching.length} / ${all.length} Con Đường`;
+  $("pathwayEmpty").classList.toggle("hide",matching.length>0);
+}
+
+function skillHTML(ability) {
+  const cost=costLabel(ability.cost);
+  return `<article class="pw-skill"><div class="pw-skill-tags"><span class="pw-skill-tag">${esc(display.typeLabels?.[ability.type]||ability.type)}</span>${ability.mental?'<span class="pw-skill-tag mental">Tinh thần</span>':""}</div>
+    <h4>${esc(ability.vi)}</h4>${ability.en?`<p class="pw-english" lang="en">${esc(ability.en)}</p>`:""}
+    <p>${esc(abilityDescription(ability))}</p>
+    <div class="pw-skill-meta"><span>${esc(cost)}</span><span>Hồi chiêu: ${esc(cooldownLabel(ability.cooldown))}</span></div>
+  </article>`;
+}
+
+function renderDetail(route) {
+  const {path}=route,profile=profileFor(path);
+  const seqs=levelsFor(path),seq=seqs.find(s=>s.seq===route.seq);
+  const stats=Object.entries(seq.stats||{});
+  const tasks=seq.acting||[];
+  const actions=[...new Set(tasks.flatMap(task=>task.facts))];
+  dialog.className=`pw-dialog pw-tone-${tone(profile)}`;
+  $("pathwayDetail").innerHTML=`
+    <div class="pw-detail-head"><span class="pw-sigil">${pathwaySigil(path.emblem)}</span><div><h2 id="pathwayDetailTitle">${esc(path.vi)}</h2><p class="pw-english" lang="en">${esc(path.en||path.id)}</p><p>${esc(path.desc_vi?.trim()||profile.summary||"")}</p></div></div>
+    <div class="pw-detail-body">
+      ${profile.suitedFor?`<p class="pw-suited"><strong>Phù hợp với</strong><br>${esc(profile.suitedFor)}</p>`:""}
+      <p class="eyebrow">HÀNH TRÌNH THĂNG TIẾN</p>
+      <nav class="pw-sequence-nav" aria-label="Chọn Danh sách">${seqs.map(s=>`<a href="#${path.id}/${s.seq}" ${s.seq===seq.seq?'aria-current="true"':""}>Danh sách ${s.seq}</a>`).join("")}</nav>
+      <div class="pw-sequence-title"><h3>Danh sách ${seq.seq} · ${esc(seq.vi)}</h3>${seq.en?`<span class="muted" lang="en">${esc(seq.en)}</span>`:""}</div>
+      <ul class="pw-stat-list" aria-label="Chỉ số cộng">${stats.length?stats.map(([key,value])=>`<li>${value>=0?"+":""}${Number(value).toLocaleString("vi-VN",{maximumFractionDigits:5})} ${esc(display.statLabels?.[key]||key)}</li>`).join(""):'<li>Không có chỉ số cộng riêng được ghi nhận</li>'}</ul>
+      <section class="pw-acting" aria-labelledby="pathwayActingTitle"><h4 id="pathwayActingTitle">Nhập vai để tăng Tiêu hóa</h4>
+        <ul>${tasks.map(task=>`<li>${esc(task.vi)}${task.desc?` — ${esc(task.desc)}`:""}</li>`).join("")||"<li>Chưa có hướng dẫn nhập vai cho bậc này.</li>"}</ul>
+        <div class="pw-actions">${actions.map(action=>`<span>${esc(display.actionLabels?.[action]||action)}</span>`).join("")}</div>
+      </section>
+      <h3 class="pw-ability-heading">Kỹ năng mở khóa ở Danh sách này</h3>
+      <div class="pw-skills">${seq.abilities.map(skillHTML).join("")||'<p class="muted">Chưa có kỹ năng được ghi nhận.</p>'}</div>
+      <p class="pw-detail-note">“Linh tính gốc” là chi phí trước hệ số điều chỉnh. Kỹ năng bật / tắt có tiêu hao khi duy trì; kỹ năng phản ứng tự kích hoạt theo điều kiện. Mục tiêu mạnh hơn có thể kháng kỹ năng tinh thần.</p>
+      <button class="btn pw-copy-link" type="button" id="pathwayCopyLink">Sao chép liên kết Con Đường</button><p class="form-status" id="pathwayCopyStatus" role="status"></p>
+    </div>`;
+  $("pathwayCopyLink").addEventListener("click",async()=>{
+    const url=new URL(location.href);url.hash=`${path.id}/${seq.seq}`;
+    try {await navigator.clipboard.writeText(url.href);$("pathwayCopyStatus").textContent="Đã sao chép liên kết.";}
+    catch {$("pathwayCopyStatus").textContent="Bạn có thể sao chép đường dẫn trên thanh địa chỉ để chia sẻ.";}
+  });
+}
+
+function syncHash() {
+  if(!loaded)return;
+  const route=routeFor(location.hash,data);
+  if(!route){if(dialog.open)dialog.close();return;}
+  const hadOpen=dialog.open;
+  const sequenceFocused=Boolean(document.activeElement?.closest?.(".pw-sequence-nav"));
+  renderDetail(route);
+  if(!hadOpen)dialog.showModal();
+  else {
+    if(sequenceFocused)dialog.querySelector('.pw-sequence-nav [aria-current="true"]').focus({preventScroll:true});
+    $("pathwayDetailTitle").scrollIntoView({block:"start",behavior:"instant"});
+  }
+}
+
+dialog.addEventListener("close",()=>{
+  if(routeFor(location.hash,data))history.replaceState(null,"",location.pathname+location.search);
+});
+$("pathwayClose").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",event=>{
+  if(event.target!==dialog)return;
+  const bounds=dialog.getBoundingClientRect();
+  if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();
+});
+window.addEventListener("hashchange",syncHash);
+$("pathwaySearch").addEventListener("input",renderCards);
+$("pathwayFilters").addEventListener("click",event=>{
+  const button=event.target.closest("[data-pathway-role]");if(!button)return;
+  role=button.dataset.pathwayRole;
+  $("pathwayFilters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+  renderCards();
+});
+$("pathwayReset").addEventListener("click",()=>{
+  role="";$("pathwaySearch").value="";
+  $("pathwayFilters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pathwayRole==="")));
+  if(loaded)renderCards();$("pathwaySearch").focus();
+});
+
+export async function loadPathways() {
+  if(loading)return;loading=true;
+  $("pathwayLoadStatus").textContent="Đang mở cẩm nang…";$("pathwayRetry").classList.add("hide");
+  try {
+    const responses=await Promise.all([fetch(new URL("../data/pathways.json",import.meta.url),{cache:"no-cache"}),fetch(new URL("../data/pathways-display.json",import.meta.url),{cache:"no-cache"})]);
+    if(responses.some(r=>!r.ok))throw new Error("load");
+    const [source,presentation]=await Promise.all(responses.map(r=>r.json()));
+    const errors=validatePathways(source);if(errors.length)throw new Error("invalid");
+    data=source;display=presentation;loaded=true;
+    $("pathwaysTitle").textContent=display.title||"Chọn Con Đường của bạn";
+    $("pathwaysIntroduction").textContent=display.introduction||"Khám phá hệ nghề nghiệp của EQUAL SURVIVAL.";
+    const all=Object.values(data);
+    $("pathwayCount").textContent=all.length;
+    $("sequenceCount").textContent=new Set(all.flatMap(p=>p.seqs.map(s=>s.seq))).size;
+    $("abilityCount").textContent=all.reduce((n,p)=>n+p.seqs.reduce((m,s)=>m+s.abilities.length,0),0);
+    $("pathwayConcepts").innerHTML=(display.concepts||[]).map(concept=>`<article><h3>${esc(concept.title)}</h3><p>${esc(concept.text)}</p></article>`).join("");
+    $("pathwayBalanceNote").textContent=display.balanceNote||"Số liệu có thể tiếp tục cân bằng.";
+    const date=new Date(`${display.updatedAt}T00:00:00+07:00`);
+    $("pathwayUpdated").textContent=Number.isNaN(date.getTime())?"":`Dữ liệu cập nhật: ${date.toLocaleDateString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"})}`;
+    $("pathwayFilters").innerHTML='<button type="button" data-pathway-role="" aria-pressed="true">Tất cả</button>'+Object.entries(display.roleLabels||{}).filter(([id])=>/^[a-z_]+$/.test(id)).map(([id,label])=>`<button type="button" data-pathway-role="${id}" aria-pressed="false">${esc(label)}</button>`).join("");
+    role="";$("pathwaySearch").disabled=false;$("pathwayLoadStatus").textContent="";
+    renderCards();syncHash();
+  } catch {
+    $("pathwayLoadStatus").textContent="Chưa mở được cẩm nang. Hãy thử tải lại; nếu lỗi vẫn còn, báo admin kiểm tra dữ liệu Pathways.";
+    $("pathwayRetry").classList.remove("hide");
+  } finally {loading=false;}
+}
+$("pathwayRetry").addEventListener("click",loadPathways);
+loadPathways();
