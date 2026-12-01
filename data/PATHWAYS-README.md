@@ -76,3 +76,9 @@ Schema. Không thêm khóa `$schema` vào `pathways.json`, vì mọi khóa gốc
 Lưu ý: sửa hai tệp JSON chỉ cập nhật **cẩm nang trên website**, không thay đổi cấu
 hình kỹ năng của plugin Minecraft. Sau khi cân bằng trong game, cập nhật dữ liệu
 web tương ứng hoặc thay `pathways.json` bằng bản xuất mới từ plugin.
+# Vòng chọn biểu tượng
+
+Vòng chọn xuất hiện đầu trang và tự lấy thứ tự từ `order`. Trong `pathways-display.json`, mỗi nghề có `symbol.src` trỏ tới ảnh PNG trong `assets/pathways/`, và `symbol.source` ghi trang nguồn. Thay ảnh hoặc nội dung bằng cách sửa các tệp này trong GitHub. Chỉ đường dẫn ảnh nội bộ dạng `assets/pathways/ten-anh.png` được chấp nhận. Nghề chưa có ảnh sẽ dùng biểu tượng dự phòng. Khi có hơn 16 nghề, bảng tự chuyển sang dạng lưới để tránh chồng biểu tượng.
+
+Nguồn từng ảnh được ghi trong `assets/pathways/SOURCES.md`. Hình tải từ wiki được giữ nguyên; màu sáng ở màn chọn là hiệu ứng hiển thị của website. Vòng chọn hỗ trợ các phím mũi tên, Home, End và cài đặt giảm chuyển động của thiết bị.
+

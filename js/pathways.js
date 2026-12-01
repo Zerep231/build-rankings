@@ -1,5 +1,5 @@
 import { abilityDescription,cooldownLabel,costLabel,escapeHTML as esc,orderedPathways,pathwayMatches,routeFor,validatePathways } from "./pathways-data.js";
-import { pathwaySigil } from "./pathways-icons.js";
+import { pathwaySymbol,mountOrbit } from "./pathways-orbit.js";
 
 const $=id=>document.getElementById(id);
 const tones=new Set(["violet","gold","ember","night","tide","rose"]);
@@ -16,7 +16,7 @@ function renderCards() {
     const profile=profileFor(path),seqs=levelsFor(path);
     const summary=path.desc_vi?.trim()||profile.summary||`Khám phá kỹ năng và cách nhập vai của ${path.vi}.`;
     return `<article class="pw-card pw-tone-${tone(profile)}">
-      <div class="pw-card-top"><span class="pw-sigil">${pathwaySigil(path.emblem)}</span><span class="pw-card-style">${esc(profile.style||"Con Đường của server")}</span></div>
+      <div class="pw-card-top"><span class="pw-sigil">${pathwaySymbol(path,profile)}</span><span class="pw-card-style">${esc(profile.style||"Con Đường của server")}</span></div>
       <h3>${esc(path.vi)}</h3><p class="pw-english" lang="en">${esc(path.en||path.id)}</p>
       <p class="pw-card-summary">${esc(summary)}</p>
       <ul class="pw-card-levels" aria-label="Các Danh sách hiện có">${seqs.map(seq=>`<li>Danh sách ${seq.seq}</li>`).join("")}</ul>
@@ -44,7 +44,7 @@ function renderDetail(route) {
   const actions=[...new Set(tasks.flatMap(task=>task.facts))];
   dialog.className=`pw-dialog pw-tone-${tone(profile)}`;
   $("pathwayDetail").innerHTML=`
-    <div class="pw-detail-head"><span class="pw-sigil">${pathwaySigil(path.emblem)}</span><div><h2 id="pathwayDetailTitle">${esc(path.vi)}</h2><p class="pw-english" lang="en">${esc(path.en||path.id)}</p><p>${esc(path.desc_vi?.trim()||profile.summary||"")}</p></div></div>
+    <div class="pw-detail-head"><span class="pw-sigil">${pathwaySymbol(path,profile,true)}</span><div><h2 id="pathwayDetailTitle">${esc(path.vi)}</h2><p class="pw-english" lang="en">${esc(path.en||path.id)}</p><p>${esc(path.desc_vi?.trim()||profile.summary||"")}</p></div></div>
     <div class="pw-detail-body">
       ${profile.suitedFor?`<p class="pw-suited"><strong>Phù hợp với</strong><br>${esc(profile.suitedFor)}</p>`:""}
       <p class="eyebrow">HÀNH TRÌNH THĂNG TIẾN</p>
@@ -125,8 +125,9 @@ export async function loadPathways() {
     $("pathwayUpdated").textContent=Number.isNaN(date.getTime())?"":`Dữ liệu cập nhật: ${date.toLocaleDateString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"})}`;
     $("pathwayFilters").innerHTML='<button type="button" data-pathway-role="" aria-pressed="true">Tất cả</button>'+Object.entries(display.roleLabels||{}).filter(([id])=>/^[a-z_]+$/.test(id)).map(([id,label])=>`<button type="button" data-pathway-role="${id}" aria-pressed="false">${esc(label)}</button>`).join("");
     role="";$("pathwaySearch").disabled=false;$("pathwayLoadStatus").textContent="";
-    renderCards();syncHash();
+    mountOrbit(orderedPathways(data,display),display.pathways||{});renderCards();syncHash();
   } catch {
+    if($("pathwayPreview"))$("pathwayPreview").textContent="Chưa tải được bảng Con Đường. Bạn có thể thử lại ở danh sách bên dưới.";
     $("pathwayLoadStatus").textContent="Chưa mở được cẩm nang. Hãy thử tải lại; nếu lỗi vẫn còn, báo admin kiểm tra dữ liệu Pathways.";
     $("pathwayRetry").classList.remove("hide");
   } finally {loading=false;}
