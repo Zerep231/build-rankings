@@ -82,3 +82,14 @@ Vòng chọn xuất hiện đầu trang và tự lấy thứ tự từ `order`. 
 
 Nguồn từng ảnh được ghi trong `assets/pathways/SOURCES.md`. Hình tải từ wiki được giữ nguyên; màu sáng ở màn chọn là hiệu ứng hiển thị của website. Vòng chọn hỗ trợ các phím mũi tên, Home, End và cài đặt giảm chuyển động của thiết bị.
 
+
+## Bản công khai 035
+
+Dữ liệu trên trang được trích từ bản 035 theo danh sách trường cho phép:
+tên, vai trò, gợi ý chơi, Danh sách 9–7, chỉ số cộng, mục nhập vai và kỹ năng.
+Giữ ID Con Đường và liên kết dạng `#seer/7`. Mục **Đã có** cộng các kỹ năng
+được mở ở bậc hiện tại và ở các bậc có số lớn hơn, loại ID trùng lặp.
+
+Không commit gói bàn giao, công thức, nghi thức, dữ liệu Danh sách 6–5 hoặc
+biểu tượng mới chưa rõ quyền sử dụng. Bốn Con Đường mới dùng SVG có sẵn.
+Cẩm nang vẫn đọc JSON tĩnh; cấu hình Supabase của xếp hạng giữ nguyên.

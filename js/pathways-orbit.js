@@ -34,13 +34,22 @@ export function mountOrbit(paths,profiles) {
     const preview=document.getElementById('pathwayPreview');
     preview.innerHTML=`<span class="pw-preview-symbol">${pathwaySymbol(path,profile,true)}</span><p class="pw-preview-style">${esc(profile.style||'CON ĐƯỜNG CỦA SERVER')}</p><h2>${esc(path.vi)}</h2><p class="pw-preview-english" lang="en">${esc(path.en||path.id)}</p><p class="pw-preview-summary">${esc(path.desc_vi?.trim()||profile.summary||'Khám phá kỹ năng và cách nhập vai của Con Đường này.')}</p><a class="pw-preview-link" href="#${path.id}/${level}">Khám phá kỹ năng <span aria-hidden="true">↗</span></a>`;
     preview.style.setProperty('--selected-color',colors[profile.tone]||colors.violet);
-    preview.getAnimations?.().forEach(animation=>animation.cancel());
-    if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)preview.animate?.([{opacity:.2},{opacity:1}],{duration:260,easing:'ease-out'});
+    const frame=root.parentElement;
+    frame.style.setProperty('--selected-color',colors[profile.tone]||colors.violet);
+    const motion=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(motion){
+      preview.querySelector('.pw-preview-symbol')?.animate([{opacity:.45,scale:.88},{opacity:1,scale:1}],{duration:360,easing:'cubic-bezier(.2,.7,.2,1)'});
+      preview.querySelectorAll('h2,p,a').forEach((item,i)=>item.animate([{opacity:.15,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:240,delay:Math.min(i*24,85),easing:'ease-out',fill:'backwards'}));
+      const glow=frame.querySelector('.pw-orbit-glow');
+      glow?.getAnimations().forEach(animation=>animation.cancel());
+      glow?.animate([{opacity:.8,scale:.94},{opacity:.28,scale:1.04}],{duration:460,easing:'ease-out'});
+    }
     document.getElementById('pathwayOrbitPosition').textContent=`${String(selected+1).padStart(2,'0')} / ${paths.length}`;
     if(focus)buttons[selected].focus({preventScroll:true});
   }
   root.onkeydown=event=>{
-    const keys={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};
+    const rowStep=window.matchMedia('(max-width: 760px)').matches?4:1;
+    const keys={ArrowRight:1,ArrowDown:rowStep,ArrowLeft:-1,ArrowUp:-rowStep};
     if(event.key in keys){event.preventDefault();select(selected+keys[event.key],true);}
     else if(event.key==='Home'||event.key==='End'){event.preventDefault();select(event.key==='Home'?0:paths.length-1,true);}
   };
