@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-13",
   "order": [
     "seer",
     "spectator",
@@ -12,11 +12,15 @@
     "apprentice",
     "assassin",
     "corpse_collector",
-    "savant"
+    "savant",
+    "planter",
+    "prisoner",
+    "arbiter",
+    "criminal"
   ],
   "title": "Chọn Con Đường của bạn",
   "introduction": "Từ một người bình thường đến một Kẻ Phi Phàm. Khám phá hệ nghề nghiệp của EQUAL SURVIVAL, lấy cảm hứng từ Lord of the Mysteries, và tìm lối chơi dành cho bạn.",
-  "balanceNote": "Nội dung thử nghiệm của server, có thể tiếp tục cân bằng. Thông số kỹ năng là giá trị gốc; hiệu quả tăng theo Danh sách và mức Tiêu hóa.",
+  "balanceNote": "Bản 035 · Cẩm nang công khai giới thiệu Danh sách 9–7. Công thức và nghi thức không được đưa lên web. Chỉ số thực tế có thể thay đổi theo cấu hình server.",
   "roleLabels": {
     "combat": "Chiến đấu",
     "support": "Hỗ trợ",
@@ -67,9 +71,9 @@
   ],
   "pathways": {
     "seer": {
-      "style": "Tâm linh, linh hoạt",
-      "summary": "Đòn bắn nhẹ spam được (Phi Bài, Khí Đạn), né tránh, tự cứu mạng bằng Thế Thân Giấy",
-      "suitedFor": "Người thích di chuyển nhiều, đánh từ xa",
+      "style": "Trinh sát, bí ngẫu",
+      "summary": "Nhìn Tơ để tìm mục tiêu, kéo tơ rồi ra lệnh cho bí ngẫu.",
+      "suitedFor": "",
       "roles": [
         "explore",
         "combat"
@@ -81,9 +85,9 @@
       }
     },
     "spectator": {
-      "style": "Khống chế tinh thần, hỗ trợ",
-      "summary": "Đọc trạng thái mục tiêu, làm yếu/chậm, ám thị, kích động quái đánh nhau, hồi Lý trí đồng đội",
-      "suitedFor": "Người thích điều khiển trận đấu, chơi nhóm",
+      "style": "Khống chế tâm trí",
+      "summary": "Thôi Miên mở đường cho Dẫn Mộng và Mộng Hành.",
+      "suitedFor": "",
       "roles": [
         "control",
         "support"
@@ -95,9 +99,9 @@
       }
     },
     "sun": {
-      "style": "Hỗ trợ, thánh quang",
-      "summary": "Buff sức mạnh cả nhóm, hồi máu, thanh tẩy hiệu ứng xấu, sát thương mạnh lên undead",
-      "suitedFor": "Người chơi nhóm, đánh boss và undead",
+      "style": "Thanh tẩy, công chứng",
+      "summary": "Công chứng hỗ trợ đội và dùng ánh sáng để thanh tẩy.",
+      "suitedFor": "",
       "roles": [
         "support",
         "combat"
@@ -109,9 +113,9 @@
       }
     },
     "hunter": {
-      "style": "Chiến đấu, lửa",
-      "summary": "Đặt bẫy, đánh dấu con mồi, khiêu khích quái nhắm vào mình, cầu lửa, tường lửa, vũ khí bốc lửa",
-      "suitedFor": "Người thích săn quái, PvE",
+      "style": "Sát thương kết liễu",
+      "summary": "Dò Điểm Yếu, ép đường bằng lửa rồi dùng Thu Hoạch.",
+      "suitedFor": "",
       "roles": [
         "combat",
         "control"
@@ -123,9 +127,9 @@
       }
     },
     "darkness": {
-      "style": "Ban đêm, khống chế",
-      "summary": "Mạnh hơn về đêm, ru ngủ, gây sợ hãi, ác mộng, vùng bóng tối",
-      "suitedFor": "Người chơi đêm, thích khống chế",
+      "style": "Chỉ huy linh thể",
+      "summary": "Quét trước giao tranh, dùng An Hồn Khúc rồi điều linh thể công kích.",
+      "suitedFor": "",
       "roles": [
         "control",
         "combat"
@@ -137,9 +141,9 @@
       }
     },
     "warrior": {
-      "style": "Cận chiến thuần",
-      "summary": "Máu và sát thương cao nhất, đấm nhanh, đòn kết liễu, phá giáp, phản đòn, thành thạo mọi vũ khí",
-      "suitedFor": "Người thích đánh tay đôi, cận chiến",
+      "style": "Chống chịu tuyến đầu",
+      "summary": "Bật Giáp Bình Minh, bảo hộ đồng đội và quét đường bằng Bão Ánh Sáng.",
+      "suitedFor": "",
       "roles": [
         "combat"
       ],
@@ -150,9 +154,9 @@
       }
     },
     "sailor": {
-      "style": "Nước, cuồng nộ",
-      "summary": "Mạnh dưới nước, lướt dòng, bạo nộ tăng sát thương, sóng nước, hồi phục bằng nước",
-      "suitedFor": "Người thích biển, cận chiến hung hãn",
+      "style": "Sát thương diện rộng",
+      "summary": "Dùng Màn Nước che chắn rồi gọi sét vào nhóm địch.",
+      "suitedFor": "",
       "roles": [
         "combat",
         "explore"
@@ -164,9 +168,9 @@
       }
     },
     "apothecary": {
-      "style": "Thuốc, thú, hút máu",
-      "summary": "Chẩn đoán, thuốc cầm máu/giải độc/kích thích, thuần hóa thú; Ma Cà Rồng hút máu, cánh bóng tối",
-      "suitedFor": "Người thích hỗ trợ rồi chuyển sang chiến đấu hút máu",
+      "style": "Hồi phục cơ động",
+      "summary": "Dựng Vùng Trăng Tròn cho đồng đội rồi dùng Nguyệt Thiểm đổi vị trí.",
+      "suitedFor": "",
       "roles": [
         "support",
         "combat"
@@ -178,9 +182,9 @@
       }
     },
     "apprentice": {
-      "style": "Phép thuật, mở đường",
-      "summary": "Khai môn, thăm dò, trò ảo thuật (mồi lửa, tia lạnh, gió đẩy, trượt chân, thoát thân), chiêm tinh",
-      "suitedFor": "Người thích phép thuật đa dạng, thoát hiểm",
+      "style": "Dịch chuyển, ứng biến",
+      "summary": "Ghi lại kỹ năng hữu ích và mở cổng cho đội rút lui.",
+      "suitedFor": "",
       "roles": [
         "explore",
         "control"
@@ -192,9 +196,9 @@
       }
     },
     "assassin": {
-      "style": "Ám sát, hắc thuật",
-      "summary": "Ẩn trong bóng tối, đòn chí mạng, gieo xung đột, hắc diễm, phong ấn băng, giáp băng",
-      "suitedFor": "Người thích đánh lén, dồn sát thương",
+      "style": "Phục kích, gây bệnh",
+      "summary": "Đặt Bẫy Tơ ở lối hẹp để giữ nhóm địch trong vùng bệnh.",
+      "suitedFor": "",
       "roles": [
         "combat",
         "control"
@@ -206,9 +210,9 @@
       }
     },
     "corpse_collector": {
-      "style": "Xác sống, linh hồn",
-      "summary": "Linh thị thấy linh thể, níu giữ linh hồn, ánh mắt tử vong, thông linh, giả làm xác sống",
-      "suitedFor": "Người thích diệt undead, khống chế",
+      "style": "Linh thể, tiêu hao",
+      "summary": "Kết hợp Linh Thị với Cánh Cổng Minh Giới để kiểm soát giao tranh.",
+      "suitedFor": "",
       "roles": [
         "control",
         "explore"
@@ -220,9 +224,9 @@
       }
     },
     "savant": {
-      "style": "Tri thức, giám định",
-      "summary": "Nghiên cứu, khảo sát di tích, giám định vật phẩm và rủi ro, thao tác thành thạo",
-      "suitedFor": "Người thích khám phá, chơi chậm, ít chiến đấu",
+      "style": "Phòng tuyến cơ khí",
+      "summary": "Bố trí Tháp Máy ở điểm giữ rồi phủ Chòm Sao Giả.",
+      "suitedFor": "",
       "roles": [
         "explore",
         "support"
@@ -232,6 +236,46 @@
         "src": "assets/pathways/savant.png",
         "source": "https://lordofmysteries.wiki.gg/wiki/File:Paragon_Symbol3.png"
       }
+    },
+    "planter": {
+      "tone": "tide",
+      "roles": [
+        "support",
+        "explore"
+      ],
+      "style": "Biến hình, hộ vệ",
+      "summary": "Cho golem bảo vệ tuyến sau rồi đổi Gấu hoặc Sói theo tình huống.",
+      "suitedFor": ""
+    },
+    "prisoner": {
+      "tone": "night",
+      "roles": [
+        "combat",
+        "control"
+      ],
+      "style": "Khống chế cận chiến",
+      "summary": "Dựng Tường Băng chia cắt đội hình rồi áp sát bằng Kính Thiểm.",
+      "suitedFor": ""
+    },
+    "arbiter": {
+      "tone": "gold",
+      "roles": [
+        "control",
+        "support"
+      ],
+      "style": "Kiểm soát khu vực",
+      "summary": "Cấm Bay hoặc Cấm Thi Triển rồi trừng phạt người vi phạm.",
+      "suitedFor": ""
+    },
+    "criminal": {
+      "tone": "ember",
+      "roles": [
+        "combat",
+        "explore"
+      ],
+      "style": "Đột kích trên không",
+      "summary": "Lao xuống, đánh dấu rồi kích nổ khi đối phương giao chiến.",
+      "suitedFor": ""
     }
   }
 }

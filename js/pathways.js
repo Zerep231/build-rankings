@@ -1,5 +1,5 @@
 import { abilityDescription,cooldownLabel,costLabel,escapeHTML as esc,orderedPathways,pathwayMatches,routeFor,validatePathways } from "./pathways-data.js";
-import { pathwaySymbol,mountOrbit } from "./pathways-orbit.js";
+import { pathwaySymbol,mountOrbit } from "./pathways-orbit.js?v=035";
 
 const $=id=>document.getElementById(id);
 const tones=new Set(["violet","gold","ember","night","tide","rose"]);
@@ -42,6 +42,7 @@ function renderDetail(route) {
   const stats=Object.entries(seq.stats||{});
   const tasks=seq.acting||[];
   const actions=[...new Set(tasks.flatMap(task=>task.facts))];
+  const acquired=[...new Map(seqs.filter(s=>s.seq>=seq.seq).flatMap(s=>s.abilities).map(a=>[a.id,a])).values()];
   dialog.className=`pw-dialog pw-tone-${tone(profile)}`;
   $("pathwayDetail").innerHTML=`
     <div class="pw-detail-head"><span class="pw-sigil">${pathwaySymbol(path,profile,true)}</span><div><h2 id="pathwayDetailTitle">${esc(path.vi)}</h2><p class="pw-english" lang="en">${esc(path.en||path.id)}</p><p>${esc(path.desc_vi?.trim()||profile.summary||"")}</p></div></div>
@@ -55,11 +56,16 @@ function renderDetail(route) {
         <ul>${tasks.map(task=>`<li>${esc(task.vi)}${task.desc?` — ${esc(task.desc)}`:""}</li>`).join("")||"<li>Chưa có hướng dẫn nhập vai cho bậc này.</li>"}</ul>
         <div class="pw-actions">${actions.map(action=>`<span>${esc(display.actionLabels?.[action]||action)}</span>`).join("")}</div>
       </section>
-      <h3 class="pw-ability-heading">Kỹ năng mở khóa ở Danh sách này</h3>
-      <div class="pw-skills">${seq.abilities.map(skillHTML).join("")||'<p class="muted">Chưa có kỹ năng được ghi nhận.</p>'}</div>
+      <div class="pw-skill-heading"><h3 class="pw-ability-heading">Kỹ năng</h3><div class="pw-skill-switch" role="group" aria-label="Phạm vi kỹ năng"><button type="button" aria-pressed="true" data-skill-mode="new">Mới mở · ${seq.abilities.length}</button><button type="button" aria-pressed="false" data-skill-mode="all">Đã có · ${acquired.length}</button></div></div>
+      <div class="pw-skills" id="pathwaySkills">${seq.abilities.map(skillHTML).join("")||'<p class="muted">Chưa có kỹ năng được ghi nhận.</p>'}</div>
       <p class="pw-detail-note">“Linh tính gốc” là chi phí trước hệ số điều chỉnh. Kỹ năng bật / tắt có tiêu hao khi duy trì; kỹ năng phản ứng tự kích hoạt theo điều kiện. Mục tiêu mạnh hơn có thể kháng kỹ năng tinh thần.</p>
       <button class="btn pw-copy-link" type="button" id="pathwayCopyLink">Sao chép liên kết Con Đường</button><p class="form-status" id="pathwayCopyStatus" role="status"></p>
     </div>`;
+  $("pathwayDetail").querySelectorAll("[data-skill-mode]").forEach(button=>button.addEventListener("click",()=>{
+    $("pathwayDetail").querySelectorAll("[data-skill-mode]").forEach(el=>el.setAttribute("aria-pressed",String(el===button)));
+    const list=button.dataset.skillMode==="all"?acquired:seq.abilities;
+    $("pathwaySkills").innerHTML=list.map(skillHTML).join("")||'<p class="muted">Chưa có kỹ năng được ghi nhận.</p>';
+  }));
   $("pathwayCopyLink").addEventListener("click",async()=>{
     const url=new URL(location.href);url.hash=`${path.id}/${seq.seq}`;
     try {await navigator.clipboard.writeText(url.href);$("pathwayCopyStatus").textContent="Đã sao chép liên kết.";}
