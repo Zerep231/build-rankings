@@ -1,8 +1,9 @@
+import {mountGuide, progress, initProgress, skillInfo} from './lotm-guide.js?v=038-grimoire';
 import { abilityDescription,cooldownLabel,costLabel,escapeHTML as esc,orderedPathways,pathwayMatches,routeFor,validatePathways } from "./pathways-data.js";
-import { pathwaySymbol,mountOrbit } from "./pathways-orbit.js?v=035-levels";
+import { pathwaySymbol,mountOrbit } from "./pathways-orbit.js?v=038-grimoire";
 
 const $=id=>document.getElementById(id);
-const tones=new Set(["violet","gold","ember","night","tide","rose"]);
+const tones=new Set(["violet","gold","ember","night","tide","rose","planter","prisoner","arbiter","criminal"]);
 const tone=profile=>tones.has(profile.tone)?profile.tone:"violet";
 let data={},display={},role="",loaded=false,loading=false;
 const dialog=$("pathwayDialog");
@@ -15,11 +16,14 @@ function renderCards() {
   $("pathwayCards").innerHTML=matching.map(path=>{
     const profile=profileFor(path),seqs=levelsFor(path);
     const summary=path.desc_vi?.trim()||profile.summary||`Khám phá kỹ năng và cách nhập vai của ${path.vi}.`;
-    return `<article class="pw-card pw-tone-${tone(profile)}">
+    return `<article class="pw-card pw-tone-${tone(profile)} pw-id-${esc(path.id)}">
       <div class="pw-card-top"><span class="pw-sigil">${pathwaySymbol(path,profile)}</span><span class="pw-card-style">${esc(profile.style||"Con Đường của server")}</span></div>
-      <h3>${esc(path.vi)}</h3><p class="pw-english" lang="en">${esc(path.en||path.id)}</p>
+      <h3>${esc(path.vi)}</h3><p class="pw-english" lang="en">${esc(profile.pathwayName||path.en||path.id)}</p>
       <p class="pw-card-summary">${esc(summary)}</p>
-      <ul class="pw-card-levels" aria-label="Các Danh sách hiện có">${seqs.map(seq=>`<li>Danh sách ${seq.seq}</li>`).join("")}</ul>
+      <ul class="pw-card-levels" aria-label="Mở từng Danh sách">${seqs.map(seq=>`
+        <li><a href="#${path.id}/${seq.seq}" aria-label="${esc(path.vi)}, Danh sách ${seq.seq} · ${esc(seq.vi)}">
+          <strong>DS${seq.seq}</strong> ${esc(seq.vi)}
+        </a></li>`).join("")}</ul>
       <a href="#${path.id}/${seqs[0].seq}" aria-label="Khám phá Con Đường ${esc(path.vi)}">Khám phá Con Đường</a>
     </article>`;
   }).join("");
@@ -32,6 +36,7 @@ function skillHTML(ability) {
   return `<article class="pw-skill"><div class="pw-skill-tags"><span class="pw-skill-tag">${esc(display.typeLabels?.[ability.type]||ability.type)}</span>${ability.mental?'<span class="pw-skill-tag mental">Tinh thần</span>':""}</div>
     <h4>${esc(ability.vi)}</h4>${ability.en?`<p class="pw-english" lang="en">${esc(ability.en)}</p>`:""}
     <p>${esc(abilityDescription(ability))}</p>
+    ${skillInfo(ability.id)}
     <div class="pw-skill-meta"><span>${esc(cost)}</span><span>Hồi chiêu: ${esc(cooldownLabel(ability.cooldown))}</span></div>
   </article>`;
 }
@@ -43,14 +48,15 @@ function renderDetail(route) {
   const tasks=seq.acting||[];
   const actions=[...new Set(tasks.flatMap(task=>task.facts))];
   const acquired=[...new Map(seqs.filter(s=>s.seq>=seq.seq).flatMap(s=>s.abilities).map(a=>[a.id,a])).values()];
-  dialog.className=`pw-dialog pw-tone-${tone(profile)}`;
+  dialog.className=`pw-dialog pw-tone-${tone(profile)} pw-id-${esc(path.id)}`;
   $("pathwayDetail").innerHTML=`
-    <div class="pw-detail-head"><span class="pw-sigil">${pathwaySymbol(path,profile,true)}</span><div><h2 id="pathwayDetailTitle">${esc(path.vi)}</h2><p class="pw-english" lang="en">${esc(path.en||path.id)}</p><p>${esc(path.desc_vi?.trim()||profile.summary||"")}</p></div></div>
+    <div class="pw-detail-head"><span class="pw-sigil">${pathwaySymbol(path,profile,true)}</span><div><h2 id="pathwayDetailTitle">${esc(path.vi)}</h2><p class="pw-english" lang="en">${esc(profile.pathwayName||path.en||path.id)}</p><p>${esc(path.desc_vi?.trim()||profile.summary||"")}</p></div></div>
     <div class="pw-detail-body">
       ${profile.suitedFor?`<p class="pw-suited"><strong>Phù hợp với</strong><br>${esc(profile.suitedFor)}</p>`:""}
       <p class="eyebrow">HÀNH TRÌNH THĂNG TIẾN</p>
       <nav class="pw-sequence-nav" aria-label="Chọn Danh sách">${seqs.map(s=>`<a href="#${path.id}/${s.seq}" ${s.seq===seq.seq?'aria-current="true"':""}><span class="pw-seq-number">DS${s.seq}</span><span class="pw-seq-label">${esc(s.vi)}</span></a>`).join("")}</nav>
       <div class="pw-sequence-title"><h3>Danh sách ${seq.seq} · ${esc(seq.vi)}</h3>${seq.en?`<span class="muted" lang="en">${esc(seq.en)}</span>`:""}</div>
+      ${progress(path.id,seq.seq)}
       <ul class="pw-stat-list" aria-label="Chỉ số cộng">${stats.length?stats.map(([key,value])=>`<li>${value>=0?"+":""}${Number(value).toLocaleString("vi-VN",{maximumFractionDigits:5})} ${esc(display.statLabels?.[key]||key)}</li>`).join(""):'<li>Không có chỉ số cộng riêng được ghi nhận</li>'}</ul>
       <section class="pw-acting" aria-labelledby="pathwayActingTitle"><h4 id="pathwayActingTitle">Nhập vai để tăng Tiêu hóa</h4>
         <ul>${tasks.map(task=>`<li>${esc(task.vi)}${task.desc?` — ${esc(task.desc)}`:""}</li>`).join("")||"<li>Hướng dẫn nhập vai bậc này chưa được công bố trên web.</li>"}</ul>
@@ -61,6 +67,7 @@ function renderDetail(route) {
       <p class="pw-detail-note">“Linh tính gốc” là chi phí trước hệ số điều chỉnh. Kỹ năng bật / tắt có tiêu hao khi duy trì; kỹ năng phản ứng tự kích hoạt theo điều kiện. Mục tiêu mạnh hơn có thể kháng kỹ năng tinh thần.</p>
       <button class="btn pw-copy-link" type="button" id="pathwayCopyLink">Sao chép liên kết Con Đường</button><p class="form-status" id="pathwayCopyStatus" role="status"></p>
     </div>`;
+  initProgress($("pathwayDetail"));
   $("pathwayDetail").querySelectorAll("[data-skill-mode]").forEach(button=>button.addEventListener("click",()=>{
     $("pathwayDetail").querySelectorAll("[data-skill-mode]").forEach(el=>el.setAttribute("aria-pressed",String(el===button)));
     const list=button.dataset.skillMode==="all"?acquired:seq.abilities;
@@ -82,7 +89,11 @@ function syncHash() {
   renderDetail(route);
   if(!hadOpen)dialog.showModal();
   else {
-    if(sequenceFocused)dialog.querySelector('.pw-sequence-nav [aria-current="true"]').focus({preventScroll:true});
+    if(sequenceFocused){
+      const current=dialog.querySelector('.pw-sequence-nav [aria-current="true"]');
+      current.focus({preventScroll:true});
+      current.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+    }
     if(!sequenceFocused){$("pathwayDetailTitle").scrollIntoView({block:"start",behavior:"instant"});}
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       dialog.querySelector('.pw-sequence-title')?.animate([{opacity:.45,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:320,easing:'ease-out'});
@@ -122,6 +133,7 @@ export async function loadPathways() {
     if(responses.some(r=>!r.ok))throw new Error("load");
     const [source,presentation]=await Promise.all(responses.map(r=>r.json()));
     const errors=validatePathways(source);if(errors.length)throw new Error("invalid");
+    await mountGuide().catch(()=>{$("grimoire").textContent="Không tải được sổ tay. Hãy tải lại trang để thử lại.";});
     data=source;display=presentation;loaded=true;
     $("pathwaysTitle").textContent=display.title||"Chọn Con Đường của bạn";
     $("pathwaysIntroduction").textContent=display.introduction||"Khám phá hệ nghề nghiệp của EQUAL SURVIVAL.";

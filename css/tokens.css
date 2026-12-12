@@ -74,3 +74,35 @@
 
   color-scheme: light;
 }
+
+:root {
+  --pw-void: #080914;
+  --pw-nebula: #211a36;
+  --pw-metal: #b29bff;
+  --pw-stardust: #e0d9ff;
+  --pw-fog: #c7c2d6;
+  --pw-line: color-mix(in srgb,var(--pw-metal) 35%,transparent);
+}
+
+.pathways-page {
+  --pw-surface:#121326;
+  --pw-raised:#1e2039;
+  --pw-border:#41415f;
+  --pw-text:#e3e4f7;
+  --pw-seer:#c29aff;
+  --pw-spectator:#77d9d6;
+  --pw-sun:#ffaa55;
+  --pw-hunter:#ff765f;
+  --pw-darkness:#9098ff;
+  --pw-warrior:#f09975;
+  --pw-sailor:#5fdbff;
+  --pw-apothecary:#ff7da8;
+  --pw-apprentice:#79acff;
+  --pw-assassin:#ed83ea;
+  --pw-corpse_collector:#75e9c3;
+  --pw-savant:#67c8f1;
+  --pw-planter:#6fdea3;
+  --pw-prisoner:#b39aff;
+  --pw-arbiter:#edab77;
+  --pw-criminal:#ff697f;
+}

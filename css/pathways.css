@@ -43,6 +43,10 @@
 .pw-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-5); }
 .pw-card { --pw-accent:#6f5792; --pw-tint:#eee8f4; display:flex; flex-direction:column; position:relative; padding:var(--space-5); background:var(--panel); border:1px solid var(--panel-line); border-top:3px solid var(--pw-accent); transition:box-shadow var(--dur-fast); min-width:0; }
 .pw-card:hover { box-shadow:0 8px 24px #23352b14; }
+.pw-tone-planter { --pw-accent:var(--planter-ink); --pw-tint:var(--planter-paper); }
+.pw-tone-prisoner { --pw-accent:var(--prisoner-ink); --pw-tint:var(--prisoner-paper); }
+.pw-tone-arbiter { --pw-accent:var(--arbiter-ink); --pw-tint:var(--arbiter-paper); }
+.pw-tone-criminal { --pw-accent:var(--criminal-ink); --pw-tint:var(--criminal-paper); }
 .pw-tone-violet { --pw-accent:#70508c; --pw-tint:#f0e9f6; }
 .pw-tone-gold { --pw-accent:#8f6425; --pw-tint:#f5eddb; }
 .pw-tone-ember { --pw-accent:#a24b32; --pw-tint:#f7e8e0; }
@@ -57,7 +61,25 @@
 .pw-english { color:var(--muted); font-size:var(--text-sm); margin:0 0 var(--space-4); }
 .pw-card-summary { font-size:var(--text-sm); color:var(--muted); margin-bottom:var(--space-5); flex:1; }
 .pw-card-levels { display:flex; gap:var(--space-1); flex-wrap:wrap; padding:0; list-style:none; margin:0 0 var(--space-5); }
-.pw-card-levels li { font-size:var(--text-xs); padding:.25rem .5rem; background:var(--panel-2); border:1px solid var(--panel-line); }
+.pw-card-levels li { width:100%; }
+.pw-card .pw-card-levels a {
+  justify-content:flex-start;
+  gap:var(--space-2);
+  padding:var(--space-2);
+  border-color:var(--panel-line);
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.pw-card-levels strong { color:var(--pw-accent); }
+.pw-card-levels a:is(:hover,:focus-visible) { background:var(--pw-tint); }
+@media (prefers-reduced-motion:no-preference) {
+  .pw-card-levels a, .pw-sequence-nav a {
+    transition:transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+  }
+  .pw-card-levels a:is(:hover,:focus-visible) strong { transform:translateX(var(--px)); }
+  .pw-card-levels strong { transition:transform var(--dur-fast) var(--ease); }
+  .pw-sequence-nav a:active { transform:translateY(var(--px)); }
+}
 .pw-card a { display:flex; justify-content:center; align-items:center; min-height:44px; border:1px solid var(--pw-accent); text-decoration:none; color:var(--pw-accent); font-weight:600; font-size:var(--text-sm); background:transparent; }
 .pw-card a:hover { background:var(--pw-tint); }
 .pw-empty { text-align:center; padding:var(--space-7) var(--space-4); border:1px dashed var(--line); }

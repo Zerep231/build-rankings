@@ -20,7 +20,7 @@
   ],
   "title": "Chọn Con Đường của bạn",
   "introduction": "Từ một người bình thường đến một Kẻ Phi Phàm. Khám phá hệ nghề nghiệp của EQUAL SURVIVAL, lấy cảm hứng từ Lord of the Mysteries, và tìm lối chơi dành cho bạn.",
-  "balanceNote": "Bản 035 · Kỹ năng được công bố từ Danh sách 9 đến 5. Bản này dừng ở DS5; công thức, nghi thức và hướng dẫn nhập vai DS6–5 không được đưa lên web.",
+  "balanceNote": "Bản 035 · Cẩm nang từ DS9 đến DS5 có đầy đủ công thức và nghi thức. Điểm so sánh nghề chỉ để tham khảo, không phải kết quả đo thực chiến.",
   "roleLabels": {
     "combat": "Chiến đấu",
     "support": "Hỗ trợ",
@@ -238,7 +238,7 @@
       }
     },
     "planter": {
-      "tone": "tide",
+      "tone": "planter",
       "roles": [
         "support",
         "explore"
@@ -247,12 +247,13 @@
       "summary": "Cho golem bảo vệ tuyến sau rồi đổi Gấu hoặc Sói theo tình huống.",
       "suitedFor": "",
       "symbol": {
-        "src": "assets/pathways/planter.png",
-        "pixelArt": true
-      }
+        "src": "assets/pathways/mother.png",
+        "medallion": true
+      },
+      "pathwayName": "Mother"
     },
     "prisoner": {
-      "tone": "night",
+      "tone": "prisoner",
       "roles": [
         "combat",
         "control"
@@ -261,12 +262,13 @@
       "summary": "Dựng Tường Băng chia cắt đội hình rồi áp sát bằng Kính Thiểm.",
       "suitedFor": "",
       "symbol": {
-        "src": "assets/pathways/prisoner.png",
-        "pixelArt": true
-      }
+        "src": "assets/pathways/chained.png",
+        "medallion": true
+      },
+      "pathwayName": "Chained"
     },
     "arbiter": {
-      "tone": "gold",
+      "tone": "arbiter",
       "roles": [
         "control",
         "support"
@@ -275,12 +277,13 @@
       "summary": "Cấm Bay hoặc Cấm Thi Triển rồi trừng phạt người vi phạm.",
       "suitedFor": "",
       "symbol": {
-        "src": "assets/pathways/arbiter.png",
-        "pixelArt": true
-      }
+        "src": "assets/pathways/justiciar.png",
+        "medallion": true
+      },
+      "pathwayName": "Justiciar"
     },
     "criminal": {
-      "tone": "ember",
+      "tone": "criminal",
       "roles": [
         "combat",
         "explore"
@@ -289,9 +292,10 @@
       "summary": "Lao xuống, đánh dấu rồi kích nổ khi đối phương giao chiến.",
       "suitedFor": "",
       "symbol": {
-        "src": "assets/pathways/criminal.png",
-        "pixelArt": true
-      }
+        "src": "assets/pathways/abyss.png",
+        "medallion": true
+      },
+      "pathwayName": "Abyss"
     }
   }
 }
