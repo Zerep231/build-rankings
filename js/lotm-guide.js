@@ -1,11 +1,11 @@
-import {materials,names} from './lotm-names.js';
+let materials;
 import {escapeHTML as e,foldText,cooldownLabel,costLabel} from './pathways-data.js';
 
 let db;
 const $=id=>document.getElementById(id);
 const pct=value=>Number(value).toLocaleString('vi-VN',{maximumSignificantDigits:4})+'%';
 const pathFor=id=>db.paths.find(p=>p.id===id);
-const link=(p,ds)=>`<a href="#${e(p.id)}/${ds}">${e(p.name)} · DS${ds} ↗</a>`;
+const link=(p,ds)=>`<a href="#${e(p.id)}/${e(ds)}">${e(p.name)} · DS${e(ds)} ↗</a>`;
 const box=(name,content)=>`<details class="gr-box"><summary>${e(name)}</summary>${content}</details>`;
 const options=entries=>entries.map(([id,title])=>`<option value="${e(id)}">${e(title)}</option>`).join('');
 const guide=i=>db.guide[i].slice(1).map(t=>`<p>${e(t)}</p>`).join('');
@@ -28,12 +28,12 @@ function source(item){
   const h=db.hunts[item.id],mob=materials[item.mob];
   if(h)return `<p><strong>${e(h.name)}</strong> · ${e(mob)}</p>
     <p>Xuất hiện khi đủ điều kiện, chưa dò <b>${pct(h.untrackedPct)}</b> · Rơi khi hạ <b>${pct(h.ingredientPct)}</b></p>
-    ${box('Chi tiết săn',`<p>${h.hp} HP cơ sở · Vùng nghỉ ${h.restSeconds/60} phút.</p>
-    <p>Nhóm DS${h.ds} có ${h.candidates} biến thể, tỉ lệ xuất hiện chung ${pct(h.tierRollPct)}.</p>
-    <p>${pct(h.dirtyTraitPct)} nhận đặc tính ô nhiễm thay nguyên liệu. Nhận thêm ${h.fragmentCount} mảnh và có ${pct(h.manuscriptPct)} cơ hội nhận bản thảo riêng.</p>`)}`;
+    ${box('Chi tiết săn',`<p>${e(h.hp)} HP cơ sở · Vùng nghỉ ${h.restSeconds/60} phút.</p>
+    <p>Nhóm DS${e(h.ds)} có ${e(h.candidates)} biến thể, tỉ lệ xuất hiện chung ${pct(h.tierRollPct)}.</p>
+    <p>${pct(h.dirtyTraitPct)} nhận đặc tính ô nhiễm thay nguyên liệu. Nhận thêm ${e(h.fragmentCount)} mảnh và có ${pct(h.manuscriptPct)} cơ hội nhận bản thảo riêng.</p>`)}`;
   let text='';
   if(item.route==='craft'&&materials[item.material]){
-    text=`<p>Ghép ${item.amount} ${e(materials[item.material])} với 1 chai thủy tinh.</p>`;
+    text=`<p>Ghép ${e(item.amount)} ${e(materials[item.material])} với 1 chai thủy tinh.</p>`;
   }else if(mob&&item.chancePct!=null){
     text=`<p>Hạ ${e(mob)} · Tỉ lệ rơi <b>${pct(item.chancePct)}</b></p>`;
   }
@@ -53,16 +53,16 @@ function ingredient(item,showUse=false){
     (uses.length?`<p>Cũng dùng cho ${uses.map(([k])=>e(prepNames[k])).join(', ')}.</p>`:'');
 }
 function recipe(r){
-  const key=`lotm:${db.release}:${r.path}:${r.ds}:`;
+  const key=`lotm:${db.release}:${e(r.path)}:${e(r.ds)}:`;
   const lines=Object.entries(r.parts).map(([id,n])=>[db.ingredients[id],n]);
   const group=main=>lines.filter(([item])=>item.primary===main).map(([item,n])=>
     `<div class="gr-part"><label><input type="checkbox" data-key="${e(key+item.id)}" ${read(key+item.id)==='1'?'checked':''}>
-    <span>${e(item.name)}</span>${n>1?`<b>×${n}</b>`:''}</label>${box('Cách kiếm',source(item))}</div>`).join('');
+    <span>${e(item.name)}</span>${n>1?`<b>×${e(n)}</b>`:''}</label>${box('Cách kiếm',source(item))}</div>`).join('');
   return `<section class="gr-recipe">
     <div class="gr-progress-row"><span role="status"></span><button type="button" data-clear>Đặt lại</button></div>
     <progress aria-label="Nguyên liệu đã đánh dấu" max="${lines.length}" value="0"></progress>
     <small>${lines.every(([,n])=>n===1)?'Mỗi món 1 phần cho 1 lọ.':'Định lượng cho 1 lọ.'} Dấu tích lưu trên trình duyệt này.</small>
-    <label class="gr-clean"><input type="checkbox" data-clean data-key="${key}clean" ${read(key+'clean')==='1'?'checked':''}> Dùng 1 đặc tính tinh khiết đúng nghề và bậc thay nhóm chính</label>
+    <label class="gr-clean"><input type="checkbox" data-clean data-key="${e(key)}clean" ${read(key+'clean')==='1'?'checked':''}> Dùng 1 đặc tính tinh khiết đúng nghề và bậc thay nhóm chính</label>
     <div data-main><h4>Nguyên liệu chính</h4>${group(true)}</div><h4>Nguyên liệu phụ</h4>${group(false)}
     ${box('Học công thức và pha tại vạc',guide(1))}
     ${box('Điều kiện uống',r.ds===5?ritual(pathFor(r.path)):guide(0))}
@@ -124,7 +124,7 @@ export function skillInfo(id){
   if(s.upkeep?.spirituality!=null){
     const raw=String(s.upkeep.spirituality);
     const rate=raw.includes('/ power()')?'Linh tính tùy sức mạnh':costLabel(s.upkeep);
-    info.push(`Duy trì · ${rate} mỗi giây`);
+    info.push(`Duy trì · ${e(rate)} mỗi giây`);
   }
   for(const c of s.conditions||[]){
     if(c.time)info.push(c.time==='night'?'Chỉ dùng ban đêm':'Chỉ dùng ban ngày');
@@ -135,14 +135,14 @@ export function skillInfo(id){
   return info.length?`<p class="gr-condition">${info.map(e).join(' · ')}</p>`:'';
 }
 function compare(p){
-  return `<article class="gr-entry"><h3>${link(p,9)}</h3><b>Hạng ${p.rank} · ${p.score.toLocaleString('vi-VN')}/10</b><p>${e(p.role)} · ${e(p.tip)}</p>
-  ${Object.entries(db.ratingLabelsVi).map(([k,v])=>`<div class="gr-rating">${e(v)} <meter min="0" max="10" value="${p.ratings[k]}"></meter> ${p.ratings[k]}</div>`).join('')}
+  return `<article class="gr-entry"><h3>${link(p,9)}</h3><b>Hạng ${e(p.rank)} · ${e(p.score.toLocaleString('vi-VN'))}/10</b><p>${e(p.role)} · ${e(p.tip)}</p>
+  ${Object.entries(db.ratingLabelsVi).map(([k,v])=>`<div class="gr-rating">${e(v)} <meter min="0" max="10" value="${e(p.ratings[k])}"></meter> ${e(p.ratings[k])}</div>`).join('')}
   <p>Hạn chế · ${e(p.limit)}</p></article>`;
 }
-export async function mountGuide(){
-  const response=await fetch(new URL('../data/lotm-035.json',import.meta.url));
-  if(!response.ok)throw Error('035');
-  db=await response.json();
+export function mountGuide(guide,labels){
+  db=guide;
+  materials=labels.materials;
+  const names=labels.names;
   for(const item of Object.values(db.ingredients)){
     item.originalName=item.name;
     item.name=names[item.id]||item.name;
@@ -167,14 +167,17 @@ export async function mountGuide(){
       if(path.value&&path.value!==p?.id||ds.value&&+ds.value!==n)return;
       if(!foldText([title,p?.name,search].join(' ')).includes(foldText(q.value.trim())))return;
       if(mode==='recipes'){
-        rows.push(()=>`<a class="gr-formula" href="#${e(p.id)}/${n}" data-brew><b>DS${n}</b>
+        rows.push(()=>`<a class="gr-formula" href="#${e(p.id)}/${e(n)}" data-brew><b>DS${e(n)}</b>
           <span>${e(title)}${p.name===title?'':`<small>${e(p.name)}</small>`}</span>${html()}<span aria-hidden="true">›</span></a>`);
         return;
       }
       rows.push(()=>`<article class="gr-entry">${p&&mode!=='recipes'?link(p,n):''}<h3>${e(title)}</h3>${html()}</article>`);
     }
     if(['parts','hunt','extra'].includes(mode)){
-      const items=Object.values(db.ingredients);
+      const items=Object.values(db.ingredients).sort((a,b)=>{
+        const x=db.recipes[a.recipe],y=db.recipes[b.recipe];
+        return x.path.localeCompare(y.path)||y.ds-x.ds||Number(b.primary)-Number(a.primary)||a.id.localeCompare(b.id);
+      });
       if(mode==='hunt')items.sort((a,b)=>a.route.localeCompare(b.route));
       for(const item of items){
         const r=db.recipes[item.recipe],h=db.hunts[item.id];
@@ -215,7 +218,7 @@ export async function mountGuide(){
         const metric=$('grSort').value;
         const value=p=>metric==='score'?p.score:p.ratings[metric];
         const sorted=db.paths.filter(p=>p.ratings.difficulty<=+$('grDiff').value&&p.role.toLowerCase().includes($('grRole').value)).sort((a,b)=>value(b)-value(a));
-        $('grRanking').innerHTML=sorted.map(p=>`<div class="gr-rank"><b>#${1+sorted.findIndex(other=>value(p)===value(other))}</b> ${link(p,9)} <span>${e(p.role)}</span> <b>${value(p).toLocaleString('vi-VN')}</b></div>`).join('')||'Không có nghề phù hợp.';
+        $('grRanking').innerHTML=sorted.map(p=>`<div class="gr-rank"><b>#${1+sorted.findIndex(other=>value(p)===value(other))}</b> ${link(p,9)} <span>${e(p.role)}</span> <b>${e(value(p).toLocaleString('vi-VN'))}</b></div>`).join('')||'Không có nghề phù hợp.';
       };
       $('grSort').onchange=$('grDiff').onchange=$('grRole').onchange=rank;rank();
     }else if(mode==='help'){

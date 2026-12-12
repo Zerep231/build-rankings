@@ -1,6 +1,7 @@
-import {mountGuide, progress, initProgress, skillInfo} from './lotm-guide.js?v=039-clean';
-import { abilityDescription,cooldownLabel,costLabel,escapeHTML as esc,orderedPathways,pathwayMatches,routeFor,validatePathways } from "./pathways-data.js";
-import { pathwaySymbol,mountOrbit } from "./pathways-orbit.js?v=039-clean";
+import {loadRelease} from './lotm-release.js';
+import {mountGuide, progress, initProgress, skillInfo} from './lotm-guide.js?v=040-supabase';
+import { abilityDescription,cooldownLabel,costLabel,escapeHTML as esc,orderedPathways,pathwayMatches,routeFor } from "./pathways-data.js";
+import { pathwaySymbol,mountOrbit } from "./pathways-orbit.js?v=040-supabase";
 
 const $=id=>document.getElementById(id);
 const tones=new Set(["violet","gold","ember","night","tide","rose","planter","prisoner","arbiter","criminal"]);
@@ -131,11 +132,9 @@ export async function loadPathways() {
   if(loading)return;loading=true;
   $("pathwayLoadStatus").textContent="Đang mở cẩm nang…";$("pathwayRetry").classList.add("hide");
   try {
-    const responses=await Promise.all([fetch(new URL("../data/pathways.json",import.meta.url),{cache:"no-cache"}),fetch(new URL("../data/pathways-display.json",import.meta.url),{cache:"no-cache"})]);
-    if(responses.some(r=>!r.ok))throw new Error("load");
-    const [source,presentation]=await Promise.all(responses.map(r=>r.json()));
-    const errors=validatePathways(source);if(errors.length)throw new Error("invalid");
-    await mountGuide().catch(()=>{$("grimoire").textContent="Không tải được sổ tay. Hãy tải lại trang để thử lại.";});
+    const {pathways:source,presentation,guide,labels,offline}=await loadRelease();
+    mountGuide(guide,labels);
+    $("releaseSource").textContent=offline?'Bản 035 · Dự phòng':'Bản 035';
     data=source;display=presentation;loaded=true;
     $("pathwaysTitle").textContent=display.title||"Chọn Con Đường của bạn";
     $("pathwaysIntroduction").textContent=display.introduction||"Khám phá hệ nghề nghiệp của EQUAL SURVIVAL.";
