@@ -1,5 +1,5 @@
 import { abilityDescription,cooldownLabel,costLabel,escapeHTML as esc,orderedPathways,pathwayMatches,routeFor,validatePathways } from "./pathways-data.js";
-import { pathwaySymbol,mountOrbit } from "./pathways-orbit.js?v=035";
+import { pathwaySymbol,mountOrbit } from "./pathways-orbit.js?v=035-icons";
 
 const $=id=>document.getElementById(id);
 const tones=new Set(["violet","gold","ember","night","tide","rose"]);

@@ -88,3 +88,7 @@
   .pw-dialog .pw-sequence-nav{display:grid;grid-template-columns:1fr;gap:.35rem}
 }
 @media(prefers-reduced-motion:reduce){.pw-orbit-track{transition:none}}
+.pw-symbol-image.pw-symbol-pixel{image-rendering:pixelated}
+.pw-node-symbol .pw-symbol-image.pw-symbol-pixel,
+.pw-preview-symbol .pw-symbol-image.pw-symbol-pixel,
+.pw-orbit-node[aria-pressed=true] .pw-symbol-image.pw-symbol-pixel{filter:none;opacity:1;scale:1}

@@ -5,7 +5,7 @@ import {pathwaySigil} from './pathways-icons.js';
 export function pathwaySymbol(path,profile={},eager=false) {
   const src=profile.symbol?.src;
   return typeof src==='string'&&/^assets\/pathways\/[a-z0-9_-]+\.png$/.test(src)
-    ? `<img class="pw-symbol-image" src="${src}" width="384" height="384" alt="" loading="${eager?'eager':'lazy'}" decoding="async">`
+    ? `<img class="pw-symbol-image${profile.symbol.pixelArt?' pw-symbol-pixel':''}" src="${src}" width="${profile.symbol.pixelArt?64:384}" height="${profile.symbol.pixelArt?64:384}" alt="" loading="${eager?'eager':'lazy'}" decoding="async">`
     : pathwaySigil(path.emblem);
 }
 

@@ -245,7 +245,11 @@
       ],
       "style": "Biến hình, hộ vệ",
       "summary": "Cho golem bảo vệ tuyến sau rồi đổi Gấu hoặc Sói theo tình huống.",
-      "suitedFor": ""
+      "suitedFor": "",
+      "symbol": {
+        "src": "assets/pathways/planter.png",
+        "pixelArt": true
+      }
     },
     "prisoner": {
       "tone": "night",
@@ -255,7 +259,11 @@
       ],
       "style": "Khống chế cận chiến",
       "summary": "Dựng Tường Băng chia cắt đội hình rồi áp sát bằng Kính Thiểm.",
-      "suitedFor": ""
+      "suitedFor": "",
+      "symbol": {
+        "src": "assets/pathways/prisoner.png",
+        "pixelArt": true
+      }
     },
     "arbiter": {
       "tone": "gold",
@@ -265,7 +273,11 @@
       ],
       "style": "Kiểm soát khu vực",
       "summary": "Cấm Bay hoặc Cấm Thi Triển rồi trừng phạt người vi phạm.",
-      "suitedFor": ""
+      "suitedFor": "",
+      "symbol": {
+        "src": "assets/pathways/arbiter.png",
+        "pixelArt": true
+      }
     },
     "criminal": {
       "tone": "ember",
@@ -275,7 +287,11 @@
       ],
       "style": "Đột kích trên không",
       "summary": "Lao xuống, đánh dấu rồi kích nổ khi đối phương giao chiến.",
-      "suitedFor": ""
+      "suitedFor": "",
+      "symbol": {
+        "src": "assets/pathways/criminal.png",
+        "pixelArt": true
+      }
     }
   }
 }

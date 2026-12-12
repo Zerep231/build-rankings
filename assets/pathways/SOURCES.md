@@ -14,3 +14,7 @@ Nguồn: Lord of Mysteries Wiki (wiki.gg), bộ Official Pathway Symbols. Mô t�
 - assassin.png: https://lordofmysteries.wiki.gg/wiki/File:Demoness_Symbol3.png
 - corpse_collector.png: https://lordofmysteries.wiki.gg/wiki/File:Death_Symbol3.png
 - savant.png: https://lordofmysteries.wiki.gg/wiki/File:Paragon_Symbol3.png
+
+## Biểu tượng bổ sung từ gói LOTM Web 035
+
+- `planter.png`, `prisoner.png`, `arbiter.png`, `criminal.png`: lấy đúng ảnh PNG 64 × 64 tương ứng từ thư mục `icons/` của gói bàn giao. Giữ màu và pixel gốc, không đổi tên Con Đường.

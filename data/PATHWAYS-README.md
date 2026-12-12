@@ -91,5 +91,5 @@ Giữ ID Con Đường và liên kết dạng `#seer/7`. Mục **Đã có** cộ
 được mở ở bậc hiện tại và ở các bậc có số lớn hơn, loại ID trùng lặp.
 
 Không commit gói bàn giao, công thức, nghi thức, dữ liệu Danh sách 6–5 hoặc
-biểu tượng mới chưa rõ quyền sử dụng. Bốn Con Đường mới dùng SVG có sẵn.
+biểu tượng mới chưa rõ quyền sử dụng. Bốn Con Đường bổ sung dùng PNG tương ứng từ gói 035.
 Cẩm nang vẫn đọc JSON tĩnh; cấu hình Supabase của xếp hạng giữ nguyên.
