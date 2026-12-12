@@ -84,7 +84,7 @@ export function mountOrbit(paths,profiles) {
     const path=paths[selected],profile=profiles[path.id]||{};
     const level=Math.max(...path.seqs.map(s=>s.seq));
     const preview=document.getElementById('pathwayPreview');
-    preview.innerHTML=`<span class="pw-preview-symbol">${pathwaySymbol(path,profile,true)}</span><p class="pw-preview-style">${esc(profile.style||'CON ĐƯỜNG CỦA SERVER')}</p><h2>${esc(path.vi)}</h2><p class="pw-preview-english" lang="en">${esc(profile.pathwayName||path.en||path.id)}</p><p class="pw-preview-summary">${esc(path.desc_vi?.trim()||profile.summary||'Khám phá kỹ năng và cách nhập vai của Con Đường này.')}</p><a class="pw-preview-link" href="#${path.id}/${level}">Khám phá kỹ năng <span aria-hidden="true">↗</span></a>`;
+    preview.innerHTML=`<span class="pw-preview-symbol">${pathwaySymbol(path,profile,true)}</span><p class="pw-preview-style">${esc(profile.style||'CON ĐƯỜNG CỦA SERVER')}</p><h2>${esc(path.vi)}</h2>${profile.pathwayName||path.en?`<p class="pw-preview-english" lang="en">${esc(profile.pathwayName||path.en)}</p>`:''}<p class="pw-preview-summary">${esc(path.desc_vi?.trim()||profile.summary||'Khám phá kỹ năng và cách nhập vai của Con Đường này.')}</p><a class="pw-preview-link" href="#${path.id}/${level}">Khám phá kỹ năng <span aria-hidden="true">↗</span></a>`;
     preview.style.setProperty('--selected-color',light(path.id));
     const frame=root.parentElement;
     frame.style.setProperty('--selected-color',light(path.id));

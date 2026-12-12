@@ -315,5 +315,45 @@
 .gr-quick { display:flex;flex-wrap:wrap;gap:var(--space-2);margin-block:var(--space-3); }
 .gr-quick a { display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;color:var(--pw-stardust);background:var(--pw-nebula);border:1px solid var(--pw-line);border-radius:var(--space-5);padding-inline:var(--space-4);font-size:var(--text-sm); }
 .gr-quick a:hover { background:var(--pw-metal);color:var(--pw-void); }
-.gr-recipe [data-missing] button { font-size:var(--text-sm);color:var(--pw-accent); }
 @media(max-width:36rem) { .gr-quick a { flex:1 1 42%;padding-inline:var(--space-1); } }
+.pw-stat-list:empty,.pw-actions:empty { display:none; }
+.gr-entry > a:first-child { text-decoration:none;font-size:var(--text-xs);font-weight:600; }
+.gr-entry h3 { margin-block:var(--space-2); }
+.gr-entry b { color:var(--ink); }
+.gr-entry .gr-box { border:0;background:transparent;margin:0;padding:0; }
+.gr-entry .gr-box summary { font-size:var(--text-sm); }
+.gr-entry .gr-bands span { border-radius:var(--space-1);padding-inline:var(--space-2); }
+#grList.gr-formulas { grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--space-2); }
+.gr-formula { display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:var(--space-3);padding:var(--space-3);background:var(--panel);border:1px solid var(--panel-line);border-radius:var(--space-3);text-decoration:none; }
+.gr-formula:hover { background:var(--panel-2);border-color:var(--pw-metal); }
+.gr-formula b { background:var(--panel-2);padding:var(--space-2);border-radius:var(--space-2);font-size:var(--text-sm); }
+.gr-formula span:first-of-type { color:var(--ink);font-weight:600; }
+.gr-formula small,.gr-recipe small { display:block;color:var(--muted);font-weight:400; }
+.gr-progress-row { display:flex;align-items:center;justify-content:space-between;gap:var(--space-2); }
+.gr-recipe { font-size:var(--text-sm); }
+.gr-recipe progress { width:100%;accent-color:var(--pw-accent);height:var(--space-3); }
+.gr-recipe .gr-clean { margin-top:var(--space-3);padding:var(--space-2);background:var(--pw-tint);border-radius:var(--space-2); }
+.gr-recipe h4 { color:var(--pw-accent);margin-top:var(--space-4); }
+.gr-part { position:relative; }
+.gr-part > label { padding-right:6.75rem;line-height:1.45; }
+.gr-part > label b { white-space:nowrap;margin-left:auto;color:var(--pw-accent); }
+.gr-part > label:has(:checked) span { color:var(--muted);text-decoration:line-through; }
+.gr-part > .gr-box { padding:0;border:0;min-height:0;margin:0;background:transparent; }
+.gr-part > .gr-box > summary { position:absolute;right:0;top:0;font-size:var(--text-xs);min-height:44px; }
+.gr-part > .gr-box[open] { padding:var(--space-2);background:var(--pw-void); }
+.gr-recipe > .gr-box { border:0;padding:0;margin:0; }
+.gr-condition { color:var(--muted); }
+@media(max-width:38rem){
+  .gr-formula { gap:var(--space-2);font-size:var(--text-sm); }
+  .gr-part > label { padding-right:0; }
+  .gr-part > .gr-box > summary { position:static;padding:var(--space-2) 0 var(--space-2) var(--space-5); }
+  .gr-recipe .gr-clean { align-items:flex-start; }
+}
+
+@media(min-width:68rem) {
+  #grList.gr-by-path { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .gr-by-path .gr-formula { grid-template-columns:auto 1fr;align-items:start;gap:var(--space-2);font-size:var(--text-sm); }
+  .gr-by-path .gr-formula > small { grid-column:2; }
+  .gr-by-path .gr-formula > span:last-child { display:none; }
+  .gr-by-path .gr-formula b { grid-row:span 2; }
+}
