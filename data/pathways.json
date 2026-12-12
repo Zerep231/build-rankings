@@ -132,6 +132,162 @@
             }
           }
         ]
+      },
+      {
+        "seq": 6,
+        "vi": "Nhà Sinh Vật Học",
+        "stats": {
+          "max_health": 6
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "planter_biological_enhancement",
+            "vi": "Cải Tạo Sinh Học",
+            "type": "active",
+            "desc_vi": "Tăng sức đánh, tốc độ và hồi phục lâu dài cho bạn hoặc đồng minh.",
+            "cooldown": "16s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          },
+          {
+            "id": "planter_nature_affinity",
+            "vi": "Dưỡng Lực Tự Nhiên",
+            "type": "passive",
+            "desc_vi": "Gần đất hoặc cây tăng hồi máu và linh lực; DS5 mạnh hơn DS6."
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Druid",
+        "stats": {
+          "max_health": 8
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "planter_swamp",
+            "vi": "Đầm Lầy",
+            "type": "active",
+            "desc_vi": "Vùng cố định làm chậm, giữ chân và gây sát thương. Đồng minh cũng chịu; chỉ người tạo được miễn.",
+            "cooldown": "20s",
+            "cost": {
+              "spirituality": "30 * cost_scale()"
+            }
+          },
+          {
+            "id": "planter_poison_cloud",
+            "vi": "Mây Độc",
+            "type": "active",
+            "desc_vi": "Mây tại điểm ngắm gây độc và suy yếu. Tác động cả đồng minh, trừ chính người tạo.",
+            "cooldown": "18s",
+            "cost": {
+              "spirituality": "28 * cost_scale()"
+            }
+          },
+          {
+            "id": "planter_stone_golem",
+            "vi": "Hộ Vệ Đá",
+            "type": "active",
+            "desc_vi": "Một Golem mạnh duy trì đến khi chết hoặc thu hồi; tiêu hao linh lực liên tục.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "30 * cost_scale()"
+            }
+          },
+          {
+            "id": "planter_golem_follow",
+            "vi": "Golem — Đi Theo",
+            "type": "active",
+            "desc_vi": "Cho Hộ Vệ Đá đi theo và hỗ trợ bạn.",
+            "cooldown": "1s",
+            "cost": {
+              "spirituality": 0
+            }
+          },
+          {
+            "id": "planter_golem_attack",
+            "vi": "Golem — Tấn Công",
+            "type": "active",
+            "desc_vi": "Chỉ định mục tiêu hợp lệ để Hộ Vệ Đá tấn công.",
+            "cooldown": "1s",
+            "cost": {
+              "spirituality": 0
+            }
+          },
+          {
+            "id": "planter_golem_guard",
+            "vi": "Golem — Bảo Vệ",
+            "type": "active",
+            "desc_vi": "Cho Hộ Vệ Đá bảo vệ quanh vị trí hiện tại.",
+            "cooldown": "1s",
+            "cost": {
+              "spirituality": 0
+            }
+          },
+          {
+            "id": "planter_golem_recall",
+            "vi": "Golem — Thu Hồi",
+            "type": "active",
+            "desc_vi": "Thu hồi Hộ Vệ Đá và dừng duy trì linh lực.",
+            "cooldown": "1s",
+            "cost": {
+              "spirituality": 0
+            }
+          },
+          {
+            "id": "planter_bear_form",
+            "vi": "Dạng Gấu",
+            "type": "active",
+            "desc_vi": "Biến dạng Gấu tăng giáp và cận chiến, giữ thao tác player. Cần LibsDisguises tương thích.",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "planter_wolf_form",
+            "vi": "Dạng Sói",
+            "type": "active",
+            "desc_vi": "Biến dạng Sói tăng tốc truy đuổi, giữ thao tác player. Cần LibsDisguises tương thích.",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "planter_earth_travel",
+            "vi": "Độn Thổ",
+            "type": "active",
+            "desc_vi": "Chìm xuống rồi trồi lên tại điểm đứng an toàn cách tối đa 80 block; không sửa địa hình.",
+            "cooldown": "6s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          },
+          {
+            "id": "planter_wrath_of_nature",
+            "vi": "Nộ Thiên Nhiên",
+            "type": "active",
+            "desc_vi": "Rễ và đá ảo liên tiếp tấn công theo vị trí những mục tiêu đã chọn.",
+            "cooldown": "20s",
+            "cost": {
+              "spirituality": "34 * cost_scale()"
+            }
+          },
+          {
+            "id": "planter_child_of_oak",
+            "vi": "Con Của Cây Sồi",
+            "type": "active",
+            "desc_vi": "Tăng mạnh giáp và kháng hất lùi lâu dài; hiệu ứng giáp mỏng và vòng sau lưng.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          }
+        ]
       }
     ]
   },
@@ -292,6 +448,96 @@
             }
           }
         ]
+      },
+      {
+        "seq": 6,
+        "vi": "Phong Quyến Giả",
+        "stats": {
+          "max_health": 8
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "sailor_windblade",
+            "vi": "Phong Nhận",
+            "type": "active",
+            "desc_vi": "Lưỡi gió sắc, công kích theo hướng ngắm.",
+            "cooldown": "1.5s",
+            "cost": {
+              "spirituality": "8 * cost_scale()"
+            }
+          },
+          {
+            "id": "sailor_pressure_wave",
+            "vi": "Sóng Áp Lực",
+            "type": "active",
+            "desc_vi": "Đẩy bật mục tiêu bằng sóng áp lực gió.",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "sailor_wind_lift",
+            "vi": "Gió Nâng",
+            "type": "active",
+            "desc_vi": "Gió nâng người trong thời gian ngắn, dừng trước vật cản.",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Hải Dương Ca Giả",
+        "stats": {
+          "max_health": 12
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "sailor_lightning_strike",
+            "vi": "Sét Đánh",
+            "type": "active",
+            "desc_vi": "Gọi sét Minecraft đánh mục tiêu trong 24 khối. Sát thương lôi tăng theo Danh sách; hồi 4 giây.",
+            "cooldown": "4s",
+            "cost": {
+              "spirituality": "24 * cost_scale()"
+            }
+          },
+          {
+            "id": "sailor_lightning_arrow",
+            "vi": "Lôi Tiễn",
+            "type": "active",
+            "desc_vi": "Phóng Lôi Tiễn theo hướng nhìn, tầm 32 khối; trúng đích gọi sét. Không cần cung, nỏ hoặc mũi tên; hồi 3 giây.",
+            "cooldown": "3s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          },
+          {
+            "id": "sailor_water_curtain",
+            "vi": "Màn Nước",
+            "type": "active",
+            "desc_vi": "Màn nước đi theo hướng nhìn, giảm 65% sát thương đạn từ phía trước.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "sailor_ocean_song",
+            "vi": "Hải Ca",
+            "type": "active",
+            "desc_vi": "Hải ca khiến địch quanh bạn suy yếu và chậm lại; không gây sát thương trực tiếp.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "26 * cost_scale()"
+            }
+          }
+        ]
       }
     ]
   },
@@ -449,6 +695,78 @@
             "desc_vi": "Nội tại theo vũ khí đang cầm: kiếm +1 sát thương/+0,3 tốc đánh; rìu +2 sát thương/+0,15 tốc đánh; đinh ba +1 sát thương; tay không +0,5 tốc đánh. Cập nhật khi đổi vũ khí."
           }
         ]
+      },
+      {
+        "seq": 6,
+        "vi": "Thánh Kỵ Sĩ Bình Minh",
+        "stats": {
+          "max_health": 12,
+          "attack_damage": 2.5
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "warrior_dawn_armor",
+            "vi": "Giáp Bình Minh",
+            "type": "active",
+            "desc_vi": "Hào quang sau lưng tăng 10 điểm giáp ở Danh sách 6, 12 ở Danh sách 5; tồn tại 60–120 giây tùy sức mạnh.",
+            "cooldown": "30s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "warrior_dawn_sword",
+            "vi": "Kiếm Bình Minh",
+            "type": "active",
+            "desc_vi": "Một kiếm giáng từ trời sau 0,8 giây, đánh địch trong vùng 6 khối quanh điểm ngắm. Không thay vũ khí trên tay.",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            }
+          },
+          {
+            "id": "warrior_dawn_light",
+            "vi": "Ánh Sáng Bình Minh",
+            "type": "active",
+            "desc_vi": "Vùng ánh sáng làm lộ ẩn thân bóng tối của LOTM; không giải mọi hiệu ứng của plugin khác.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            }
+          },
+          {
+            "id": "warrior_hurricane_light",
+            "vi": "Bão Ánh Sáng",
+            "type": "active",
+            "desc_vi": "Bão ánh sáng tiến về trước tối đa 30 khối sau 0,6 giây tụ lực, đánh mỗi địch một lần. Hồi 25 giây.",
+            "cooldown": "25s",
+            "cost": {
+              "spirituality": "28 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Người Bảo Hộ",
+        "stats": {
+          "max_health": 16,
+          "attack_damage": 3
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "warrior_guardian_protection",
+            "vi": "Thế Thủ Bảo Hộ",
+            "type": "active",
+            "desc_vi": "Đứng yên bảo vệ bạn và đồng đội trong 8 khối suốt 30 giây: chắn 40%, tối đa 4 HP/đòn, tổng khiên 80 HP. Di chuyển hoặc tấn công phá thế.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "24 * cost_scale()"
+            }
+          }
+        ]
       }
     ]
   },
@@ -593,6 +911,86 @@
             }
           }
         ]
+      },
+      {
+        "seq": 6,
+        "vi": "An Hồn Sư",
+        "stats": {
+          "max_health": 8
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "darkness_requiem",
+            "vi": "An Hồn Khúc",
+            "type": "active",
+            "desc_vi": "Khống chế diện rộng, Chậm II + Yếu I và khóa skill LOTM. Tầm và thời gian tăng theo Sequence; tối đa 8 giây áp chế, 3 giây khóa skill.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Vu Sĩ Thông Linh",
+        "stats": {
+          "max_health": 12
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "darkness_spirit_guardian",
+            "vi": "Hào Quang Hộ Vệ",
+            "type": "active",
+            "desc_vi": "Cần thu phục Hộ Vệ. Hào quang sau lưng 120 giây: chắn 35%, tối đa 8 HP/đòn, tổng 120 HP; không gọi sinh vật riêng.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "16 * cost_scale()"
+            }
+          },
+          {
+            "id": "darkness_spirit_scout",
+            "vi": "Quét Linh Giới",
+            "type": "active",
+            "desc_vi": "Cần thu phục Trinh Sát. Quét 16 khối trong 120 giây, hiển thị tổng số và loại mob; không triệu hồi sinh vật.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "16 * cost_scale()"
+            }
+          },
+          {
+            "id": "darkness_spirit_attack",
+            "vi": "Triệu Hồi Linh Hồn",
+            "type": "active",
+            "desc_vi": "Cần thu phục Công Kích. Mỗi lần gọi một linh hồn trong 120 giây, tối đa 5. Chúng đuổi và đánh mục tiêu chỉ định, phản kích quái đe dọa bạn.",
+            "cooldown": "1s",
+            "cost": {
+              "spirituality": "16 * cost_scale()"
+            }
+          },
+          {
+            "id": "darkness_spirit_command",
+            "vi": "Lệnh Linh Thể",
+            "type": "active",
+            "desc_vi": "Chỉ định địch nhìn thấy trong 24 khối cho các linh hồn công kích đang gọi. Chúng phải tới gần mới đánh, không xuyên tường.",
+            "cooldown": "2s",
+            "cost": {
+              "spirituality": "4 * cost_scale()"
+            }
+          },
+          {
+            "id": "darkness_spirit_dismiss",
+            "vi": "Thu Hồi Linh Thể",
+            "type": "active",
+            "desc_vi": "Thu hồi mọi linh hồn đang gọi và tắt hào quang/quét. Không mất linh hồn đã thu phục.",
+            "cooldown": "1s",
+            "cost": {
+              "spirituality": 0
+            }
+          }
+        ]
       }
     ]
   },
@@ -725,6 +1123,186 @@
             "cooldown": "3s",
             "cost": {
               "spirituality": "10 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "vi": "Hoạt Thi",
+        "stats": {
+          "max_health": 6
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "prisoner_ice_stun",
+            "vi": "Đóng Băng",
+            "type": "active",
+            "desc_vi": "Đóng băng mục tiêu thấy rõ tối đa 5 giây; đối thủ mạnh hơn kháng trói, boss chỉ chịu hiệu ứng mềm.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_rot_sludge",
+            "vi": "Bùn Mục Rữa",
+            "type": "active",
+            "desc_vi": "Vũng mục rữa cố định 10 giây gây Chậm II, Yếu I và sát thương nhẹ mỗi giây; tối đa 8 mục tiêu mỗi đợt.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_decay_aura",
+            "vi": "Hào Quang Mục Rữa",
+            "type": "active",
+            "desc_vi": "Hào quang theo người 30 giây làm Chậm I và Yếu I trong 4 khối; đòn vũ khí cận chiến có thêm sát thương mục rữa, tối đa một lần mỗi mục tiêu mỗi giây.",
+            "cooldown": "20s",
+            "cost": {
+              "spirituality": "24 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_zombie_form",
+            "vi": "Dạng Hoạt Thi",
+            "type": "active",
+            "desc_vi": "Duy trì tối đa 60 giây: thêm 10 giáp, Sức Mạnh III và Chậm I; dùng lại để thu hồi.",
+            "cooldown": "20s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_frost_touch",
+            "vi": "Băng Hàn Tiếp Xúc",
+            "type": "active",
+            "desc_vi": "Tiếp xúc trong 3 khối gây sát thương và Chậm III 4 giây.",
+            "cooldown": "6s",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_ice_lance",
+            "vi": "Băng Chùy",
+            "type": "active",
+            "desc_vi": "Mục tiêu thấy rõ trong 28 khối chịu sát thương băng và Chậm II ngắn.",
+            "cooldown": "2s",
+            "cost": {
+              "spirituality": "8 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_ice_wall",
+            "vi": "Tường Băng",
+            "type": "active",
+            "desc_vi": "Tường băng cố định bảo vệ bạn khi đứng trong 3 khối quanh điểm dựng: giảm 65% đạn từ trước; đi xa mất bảo vệ.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_ice_floor",
+            "vi": "Sàn Băng",
+            "type": "active",
+            "desc_vi": "Tạo vùng băng cố định 10 giây; làm chậm mục tiêu hợp lệ đi vào, tối đa 8 mỗi đợt.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_withering",
+            "vi": "Hàn Khí Điêu Tàn",
+            "type": "active",
+            "desc_vi": "Bùng hàn khí gây sát thương quanh bạn; không phá cây hoặc block của người chơi.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "22 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_decay",
+            "vi": "Ăn Mòn Thối Rữa",
+            "type": "active",
+            "desc_vi": "Mục tiêu thấy rõ chịu sát thương mỗi giây và Yếu II trong tối đa 12 giây.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "22 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_undead_control",
+            "vi": "Điều Khiển Xác Sống",
+            "type": "active",
+            "desc_vi": "Thu phục undead thường tối đa 30 giây, tổng cộng 3 con cùng lúc; không điều khiển boss, pet, NPC hoặc player.",
+            "cooldown": "20s",
+            "cost": {
+              "spirituality": "22 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Oan Hồn",
+        "stats": {
+          "max_health": 8
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "prisoner_wraith_form",
+            "vi": "Dạng Oan Hồn",
+            "type": "active",
+            "desc_vi": "Trong 30 giây: tàng hình, Tốc Độ II và giảm 40% đòn vật lý; không miễn sát thương linh thể, lửa.",
+            "cooldown": "25s",
+            "cost": {
+              "spirituality": "24 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_shriek",
+            "vi": "Tiếng Thét Oan Hồn",
+            "type": "active",
+            "desc_vi": "Sát thương linh thể diện rộng, Chậm III 3 giây và gián đoạn skill ngắn.",
+            "cooldown": "14s",
+            "cost": {
+              "spirituality": "26 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_possession",
+            "vi": "Nhập Hồn",
+            "type": "active",
+            "desc_vi": "Chiếm mob thường tối đa 12 giây; player và boss chỉ chịu Chậm IV, Yếu I và gián đoạn ngắn.",
+            "cooldown": "16s",
+            "cost": {
+              "spirituality": "25 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_mirror_blink",
+            "vi": "Kính Thiểm",
+            "type": "active",
+            "desc_vi": "Nhìn mặt băng, kính hoặc kim loại phản chiếu trong 32 khối; cần điểm đứng an toàn phía trên.",
+            "cooldown": "4s",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            }
+          },
+          {
+            "id": "prisoner_entanglement",
+            "vi": "Oan Hồn Triền Phược",
+            "type": "active",
+            "desc_vi": "Oan hồn trói vùng gần bằng Chậm V và Yếu I 6 giây; không điều khiển player.",
+            "cooldown": "14s",
+            "cost": {
+              "spirituality": "24 * cost_scale()"
             }
           }
         ]
@@ -899,6 +1477,88 @@
             }
           }
         ]
+      },
+      {
+        "seq": 6,
+        "vi": "Giáo Sư Ma Dược",
+        "stats": {
+          "max_health": 8,
+          "movement_speed": 0.015
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "apothecary_extraordinary_potions",
+            "vi": "Chế Phẩm Siêu Phàm",
+            "type": "active",
+            "desc_vi": "Pha Nước Thái Dương và Hơi Thở Rồng tại bàn chế tạo bằng nguyên liệu đúng mã.",
+            "cooldown": "1s",
+            "cost": {
+              "spirituality": 0
+            }
+          },
+          {
+            "id": "apothecary_dragon_exhale",
+            "vi": "Thở Hơi Rồng",
+            "type": "active",
+            "desc_vi": "Sau khi uống chế phẩm, tụ hơi rồi phóng một đợt hình nón; chỉ dùng được một lần.",
+            "cooldown": "1s",
+            "cost": {
+              "spirituality": 0
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Học Giả Đỏ Thẫm",
+        "stats": {
+          "max_health": 12,
+          "movement_speed": 0.02
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "apothecary_full_moon",
+            "vi": "Vùng Trăng Tròn",
+            "type": "active",
+            "desc_vi": "Ban đêm tạo vùng 7 khối, liên tục Hồi phục III cho bạn và đồng đội trong 60–120 giây. Không thay trăng thật cho nghi thức.",
+            "cooldown": "20s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "apothecary_moonless_zone",
+            "vi": "Vùng Vô Nguyệt",
+            "type": "active",
+            "desc_vi": "Tạo vùng 7 khối gây Yếu I và Chậm I cho địch trong 60–120 giây; không ảnh hưởng đồng đội.",
+            "cooldown": "20s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "apothecary_moonlight_form",
+            "vi": "Hóa Ánh Trăng",
+            "type": "active",
+            "desc_vi": "Kích hoạt ban đêm: 90–180 giây giảm 40% sát thương, tăng tốc theo Danh sách và tăng sát thương kỹ năng Mặt Trăng.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          },
+          {
+            "id": "apothecary_moon_flash",
+            "vi": "Nguyệt Thiểm",
+            "type": "active",
+            "desc_vi": "Tốc biến 8 block theo hướng nhìn, hồi 2 giây; dùng cả ngày, không cần Hóa Ánh Trăng. Đường đi phải thông thoáng.",
+            "cooldown": "2s",
+            "cost": {
+              "spirituality": 0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1032,6 +1692,156 @@
             }
           }
         ]
+      },
+      {
+        "seq": 6,
+        "vi": "Phán Quan",
+        "stats": {
+          "max_health": 6
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "arbiter_prohibit_attack",
+            "vi": "Cấm Công Kích",
+            "type": "active",
+            "desc_vi": "Cấm nhóm công kích trong vùng hữu hạn; tối đa 20 giây, không cấm mọi hành động.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          },
+          {
+            "id": "arbiter_prohibit_jump",
+            "vi": "Cấm Nhảy",
+            "type": "active",
+            "desc_vi": "Cấm nhảy mục tiêu hợp lệ trong vùng; vẫn được đi bộ.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "16 * cost_scale()"
+            }
+          },
+          {
+            "id": "arbiter_prohibit_sprint",
+            "vi": "Cấm Chạy Nước Rút",
+            "type": "active",
+            "desc_vi": "Cấm chạy nước rút trong vùng hữu hạn; không khóa di chuyển.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "14 * cost_scale()"
+            }
+          },
+          {
+            "id": "arbiter_prohibit_skill",
+            "vi": "Cấm Thi Triển",
+            "type": "active",
+            "desc_vi": "Khóa kỹ năng chủ động LOTM ngắn trên mục tiêu không mạnh hơn; không khóa lệnh hệ thống.",
+            "cooldown": "16s",
+            "cost": {
+              "spirituality": "26 * cost_scale()"
+            }
+          },
+          {
+            "id": "arbiter_prohibit_flight",
+            "vi": "Cấm Bay",
+            "type": "active",
+            "desc_vi": "Cấm bay và lướt Elytra trong vùng 8 block; hạ mục tiêu an toàn. DS6 giữ 1 luật, DS5 giữ 2 luật.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "22 * cost_scale()"
+            }
+          },
+          {
+            "id": "arbiter_release",
+            "vi": "Giải Lệnh",
+            "type": "active",
+            "desc_vi": "Thu hồi lệnh cấm và giam giữ do chính bạn tạo ra; trả lại quyền di chuyển, AI và dọn hiệu ứng.",
+            "cooldown": "1s",
+            "cost": {
+              "spirituality": "0 * cost_scale()"
+            }
+          },
+          {
+            "id": "arbiter_imprison",
+            "vi": "Giam Cầm",
+            "type": "active",
+            "desc_vi": "Giữ mục tiêu hợp lệ trong tầm nhìn 24 khối tối đa 5 giây; boss chỉ chịu hiệu ứng mềm, đối thủ mạnh hơn kháng khống chế.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "22 * cost_scale()"
+            }
+          },
+          {
+            "id": "arbiter_confinement",
+            "vi": "Phong Tỏa",
+            "type": "active",
+            "desc_vi": "Giam giữ tối đa 8 mục tiêu hợp lệ trong vùng 8 khối trong 4 giây; boss chỉ chịu hiệu ứng mềm.",
+            "cooldown": "16s",
+            "cost": {
+              "spirituality": "28 * cost_scale()"
+            }
+          },
+          {
+            "id": "arbiter_exile",
+            "vi": "Trục Xuất",
+            "type": "active",
+            "desc_vi": "Đẩy mục tiêu ra xa kèm sát thương; không dịch chuyển vào hư không hoặc phá bảo hộ.",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "arbiter_flog",
+            "vi": "Quất Roi",
+            "type": "active",
+            "desc_vi": "Đòn phán quyết tầm nhìn 24 khối; sát thương tăng theo Sequence, không đánh xuyên tường.",
+            "cooldown": "2s",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            }
+          },
+          {
+            "id": "arbiter_death_verdict",
+            "vi": "Phán Quyết Tử Vong",
+            "type": "active",
+            "desc_vi": "Phán quyết cận chiến mạnh lên mục tiêu thấy rõ trong 3,5 khối; không hành quyết từ xa hoặc tức tử.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "25 * cost_scale()"
+            }
+          },
+          {
+            "id": "arbiter_secrecy",
+            "vi": "Duy Trì Bí Mật",
+            "type": "active",
+            "desc_vi": "Vùng bí mật cố định che truy vết, định vị và dấu LOTM từ ngoài vùng; không ẩn player hoặc thông tin quản trị.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Kỵ Sĩ Trừng Phạt",
+        "stats": {
+          "max_health": 8
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "arbiter_punishment",
+            "vi": "Trừng Phạt",
+            "type": "active",
+            "desc_vi": "Chọn kẻ thực sự vi phạm Cấm Lệnh của bạn: tăng 35% sát thương lên riêng mục tiêu đó trong 30 giây.",
+            "cooldown": "16s",
+            "cost": {
+              "spirituality": "26 * cost_scale()"
+            }
+          }
+        ]
       }
     ]
   },
@@ -1155,6 +1965,138 @@
             "cooldown": "6s",
             "cost": {
               "spirituality": "12 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "vi": "Ác Ma",
+        "stats": {
+          "max_health": 5
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "criminal_devil_form",
+            "vi": "Dạng Ác Ma",
+            "type": "active",
+            "desc_vi": "Bay tối đa 5 phút, tăng giáp và sức mạnh; tiêu hao linh lực liên tục. Dùng lại để tắt; hồi chiêu tính khi kết thúc.",
+            "cooldown": "0s",
+            "cost": {
+              "spirituality": 15
+            }
+          },
+          {
+            "id": "criminal_devil_dive",
+            "vi": "Ác Ma Lao Xuống",
+            "type": "active",
+            "desc_vi": "Trong Dạng Ác Ma, lao xuống gây sát thương diện rộng khi chạm đất.",
+            "cooldown": "6s",
+            "cost": {
+              "spirituality": 12
+            }
+          },
+          {
+            "id": "criminal_sulfur_fireball",
+            "vi": "Hỏa Cầu Lưu Huỳnh",
+            "type": "active",
+            "desc_vi": "Hỏa cầu nổ diện rộng, gây sát thương mạnh rồi thiêu đốt mục tiêu trúng đòn 30 giây; không đốt địa hình.",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "16 * cost_scale()"
+            }
+          },
+          {
+            "id": "criminal_foul_incantation",
+            "vi": "Chú Ngôn Ô Uế",
+            "type": "active",
+            "desc_vi": "Nguyền rủa diện rộng: làm chậm mạnh, tổn thương kéo dài và giảm 50% hồi máu trong 60 giây.",
+            "cooldown": "20s",
+            "cost": {
+              "spirituality": "22 * cost_scale()"
+            }
+          },
+          {
+            "id": "criminal_word_die",
+            "vi": "Chú Ngôn — Chết",
+            "type": "active",
+            "desc_vi": "Nhắm mục tiêu trong 24 block. Sát thương đơn mạnh, tăng khi mục tiêu còn không quá 35% máu; không kết liễu tức thì.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "criminal_devil_identity",
+            "vi": "Thể Chất Ác Ma",
+            "type": "passive",
+            "desc_vi": "Kháng lửa và độc; tăng sát thương lên mục tiêu đang chịu lời nguyền hoặc dấu ấn của chính bạn. Mạnh hơn ở DS5."
+          },
+          {
+            "id": "criminal_danger_premonition",
+            "vi": "Dự Cảm Nguy Hiểm",
+            "type": "passive",
+            "desc_vi": "Phát hiện đòn đánh và đạn đang tiến tới, báo hướng và tăng tốc mạnh kéo dài; có hồi nội tại."
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Sứ Đồ Dục Vọng",
+        "stats": {
+          "max_health": 7
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "criminal_desire_mark",
+            "vi": "Dấu Ấn Dục Vọng",
+            "type": "active",
+            "desc_vi": "Đánh dấu nhiều mục tiêu trong 60 giây. Mục tiêu tấn công hoặc dùng thành công kỹ năng sẽ tích tối đa 5 tầng.",
+            "cooldown": "6s",
+            "cost": {
+              "spirituality": 14
+            }
+          },
+          {
+            "id": "criminal_desire_detonate",
+            "vi": "Kích Nổ Dục Vọng",
+            "type": "active",
+            "desc_vi": "Kích nổ dấu ấn của bạn trong 40 block, gây sát thương theo tầng và Suy Yếu II 30 giây.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": 18
+            }
+          },
+          {
+            "id": "criminal_desire_incarnation",
+            "vi": "Hóa Thân Dục Vọng",
+            "type": "active",
+            "desc_vi": "Duy trì tối đa 90 giây: tăng tốc III và giảm sát thương vật lý 40%; dùng được vũ khí. Dùng lại để tắt.",
+            "cooldown": "20s",
+            "cost": {
+              "spirituality": 20
+            }
+          },
+          {
+            "id": "criminal_evasion_dash",
+            "vi": "Lướt Né",
+            "type": "active",
+            "desc_vi": "Cần Hóa Thân Dục Vọng: lướt tối đa 8 block tới vị trí an toàn, không xuyên tường.",
+            "cooldown": "3s",
+            "cost": {
+              "spirituality": 4
+            }
+          },
+          {
+            "id": "criminal_mental_shock",
+            "vi": "Chấn Động Tinh Thần",
+            "type": "active",
+            "desc_vi": "Sóng tinh thần quanh bản thân gây sát thương, ngắt niệm và khóa kỹ năng LOTM 3 giây; không cần chuẩn bị riêng.",
+            "cooldown": "18s",
+            "cost": {
+              "spirituality": 30
             }
           }
         ]
@@ -1310,6 +2252,86 @@
             "cooldown": "8s",
             "cost": {
               "spirituality": "20 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "vi": "Công Chứng Viên",
+        "stats": {
+          "max_health": 8
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "sun_authentication",
+            "vi": "Xác Thực",
+            "type": "active",
+            "desc_vi": "Đọc loại vật phẩm và mã LOTM thực tế của mục tiêu.",
+            "cooldown": "3s",
+            "cost": {
+              "spirituality": "5 * cost_scale()"
+            }
+          },
+          {
+            "id": "sun_amplification",
+            "vi": "Công Chứng Hữu Hiệu",
+            "type": "active",
+            "desc_vi": "Tăng sát thương mục tiêu đang nhắm; không nhắm ai thì tăng cho bản thân.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          },
+          {
+            "id": "sun_nullification",
+            "vi": "Công Chứng Vô Hiệu",
+            "type": "active",
+            "desc_vi": "Làm suy yếu năng lực mục tiêu trong thời hạn.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "22 * cost_scale()"
+            }
+          },
+          {
+            "id": "sun_contract",
+            "vi": "Khế Ước",
+            "type": "active",
+            "desc_vi": "Đề nghị khế ước không gây hại lẫn nhau; cần đối phương ký.",
+            "cooldown": "5s",
+            "cost": {
+              "spirituality": "15 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Tư Tế Ánh Sáng",
+        "stats": {
+          "max_health": 12
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "sun_light_of_holiness",
+            "vi": "Ánh Sáng Thần Thánh",
+            "type": "active",
+            "desc_vi": "Cột sáng giáng xuống, khắc chế vong linh.",
+            "cooldown": "4s",
+            "cost": {
+              "spirituality": "28 * cost_scale()"
+            }
+          },
+          {
+            "id": "sun_purification_halo",
+            "vi": "Hào Quang Thanh Tẩy",
+            "type": "active",
+            "desc_vi": "Thanh tẩy vong linh, bảo hộ bản thân và đồng đội cùng đội.",
+            "cooldown": "16s",
+            "cost": {
+              "spirituality": "30 * cost_scale()"
             }
           }
         ]
@@ -1471,6 +2493,76 @@
             }
           }
         ]
+      },
+      {
+        "seq": 6,
+        "vi": "Vô Diện",
+        "stats": {
+          "max_health": 8
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "seer_faceless",
+            "vi": "Vô Diện",
+            "type": "toggle",
+            "desc_vi": "Mượn diện mạo đã quan sát; không sao chép quyền, trang bị hay kỹ năng.",
+            "cooldown": "3s",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Bí Ngẫu Đại Sư",
+        "stats": {
+          "max_health": 12
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "seer_thread_sight",
+            "vi": "Nhìn Tơ Linh Thể",
+            "type": "toggle",
+            "desc_vi": "Nhìn mục tiêu trong 60 khối, kể cả sau tường; không tải khu vực chưa có thực thể.",
+            "cooldown": "2s",
+            "cost": {
+              "spirituality": "6 * cost_scale()"
+            }
+          },
+          {
+            "id": "seer_thread_pull",
+            "vi": "Kéo Tơ Linh Thể",
+            "type": "active",
+            "desc_vi": "Kéo tơ 5 giây trong 20 khối; chọn tối đa 3 mob hợp lệ. Người chơi chịu Chậm IV và Mù 30 giây.",
+            "cooldown": "2s",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            }
+          },
+          {
+            "id": "seer_marionettes",
+            "vi": "Bí Ngẫu",
+            "type": "active",
+            "desc_vi": "Điều khiển tối đa 3 mục tiêu đã chọn trong 6 phút. Dùng lại ngắt toàn bộ liên kết để đổi rối.",
+            "cooldown": "2s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "seer_marionette_command",
+            "vi": "Lệnh Bí Ngẫu",
+            "type": "active",
+            "desc_vi": "Ra lệnh rối tấn công mục tiêu hợp lệ hoặc bảo vệ bản thân.",
+            "cooldown": "1s",
+            "cost": {
+              "spirituality": "1 * cost_scale()"
+            }
+          }
+        ]
       }
     ]
   },
@@ -1621,6 +2713,62 @@
             "type": "active",
             "desc_vi": "Nghi thức linh thể gây sát thương và làm chậm tối đa 6 mục tiêu.",
             "cooldown": "10s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "vi": "Dẫn Hồn Nhân",
+        "stats": {
+          "max_health": 6
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "corpse_spirit_command",
+            "vi": "Ngôn Ngữ Tử Vong",
+            "type": "active",
+            "desc_vi": "Xướng chú ngữ tử giới tầm 10 khối; cưỡng chế undead thường dừng thù địch hoặc đổi mục tiêu trong 8 giây, đồng thời gây sát thương tử khí, Chậm II và Yếu I lên sinh vật sống.",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "corpse_death_shroud",
+            "vi": "Khí Tức Minh Giới",
+            "type": "passive",
+            "desc_vi": "Tăng giáp theo sức mạnh (tối đa 8 điểm) và kháng hất lùi (tối đa 25%); thanh tẩy Độc/Khô Héo mỗi 2 giây. Không cộng thêm máu."
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Người Giữ Cổng",
+        "stats": {
+          "max_health": 10
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "corpse_underworld_gate",
+            "vi": "Cánh Cổng Minh Giới",
+            "type": "active",
+            "desc_vi": "Dựng Cánh Cổng Minh Giới trước mặt trong 7 giây (bán kính 5,5 khối), kéo kẻ địch về ngưỡng cửa, gây sát thương tử khí + Khô Héo I + Chậm III và thu giữ U Hồn từ xác sống suy yếu.",
+            "cooldown": "16s",
+            "cost": {
+              "spirituality": "30 * cost_scale()"
+            }
+          },
+          {
+            "id": "corpse_internal_underworld",
+            "vi": "Nội Minh Giới",
+            "type": "active",
+            "desc_vi": "Thu giữ U Hồn từ undead thường trong 10 khối (tối đa 2 U Hồn) hoặc phóng thích Hàn Hồn / Cốt Vệ đã lưu giữ để càn quét kẻ địch phía trước.",
+            "cooldown": "6s",
             "cost": {
               "spirituality": "20 * cost_scale()"
             }
@@ -1784,6 +2932,58 @@
             }
           }
         ]
+      },
+      {
+        "seq": 6,
+        "vi": "Ma Nữ Hoan Du",
+        "stats": {
+          "max_health": 8,
+          "movement_speed": 0.01
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "assassin_silken_bind",
+            "vi": "Tơ Khống Chế",
+            "type": "active",
+            "desc_vi": "Trói một mục tiêu trong bán kính 0,6 khối suốt 4 giây; vẫn nhìn, nhảy và tấn công. Dịch chuyển giải tơ.",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            }
+          },
+          {
+            "id": "assassin_silk_snare",
+            "vi": "Bẫy Tơ",
+            "type": "active",
+            "desc_vi": "Bẫy tồn tại 20 giây; kích hoạt trói tối đa 24 địch trong vùng 6 khối suốt 6 giây. Tối đa 2 bẫy.",
+            "cooldown": "6s",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Ma Nữ Thống Khổ",
+        "stats": {
+          "max_health": 12,
+          "movement_speed": 0.015
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "assassin_affliction",
+            "vi": "Dịch Bệnh",
+            "type": "active",
+            "desc_vi": "Nguồn lây 300 giây trong 12 khối; phơi nhiễm 4 giây mắc bệnh 300 giây và lây tiếp trong 4 khối khi nguồn còn hoạt động. Triệu chứng nặng dần; lửa giải bệnh, undead miễn nhiễm.",
+            "cooldown": "20s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          }
+        ]
       }
     ]
   },
@@ -1931,6 +3131,66 @@
             }
           }
         ]
+      },
+      {
+        "seq": 6,
+        "vi": "Nhà Thôi Miên",
+        "stats": {
+          "max_health": 8
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "spectator_hypnosis",
+            "vi": "Thôi Miên",
+            "type": "active",
+            "desc_vi": "Làm mục tiêu chậm gần như đứng yên và mù trong 3 phút. Nhận sát thương không đánh thức; có thể giải hiệu ứng.",
+            "cooldown": "20s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          },
+          {
+            "id": "spectator_mental_invisibility",
+            "vi": "Tàng Hình Tâm Lý",
+            "type": "toggle",
+            "desc_vi": "Che giấu bản thân với nhiều thực thể trong vùng 20 khối, hao linh lực liên tục. Tấn công làm lộ với mục tiêu đó trong 5 giây.",
+            "cooldown": "3s",
+            "cost": {
+              "spirituality": "10 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Mộng Hành Giả",
+        "stats": {
+          "max_health": 12
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "spectator_dream_guidance",
+            "vi": "Dẫn Mộng",
+            "type": "active",
+            "desc_vi": "Mục tiêu đang Thôi Miên chịu Yếu II và giảm kháng tâm trí trong 30 giây.",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "16 * cost_scale()"
+            }
+          },
+          {
+            "id": "spectator_dreamwalk",
+            "vi": "Mộng Hành",
+            "type": "active",
+            "desc_vi": "Đến gần mục tiêu ngủ hoặc đang Thôi Miên, tối đa 30 khối; cần điểm đáp an toàn cùng thế giới.",
+            "cooldown": "5s",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            }
+          }
+        ]
       }
     ]
   },
@@ -2066,6 +3326,66 @@
             "cooldown": "6s",
             "cost": {
               "spirituality": "10 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "vi": "Nghệ Nhân",
+        "stats": {
+          "max_health": 6
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "savant_clockwork_turret",
+            "vi": "Tháp Máy Tinh Chuẩn",
+            "type": "active",
+            "desc_vi": "Đặt tháp máy cách 2 khối phía trước trong 10 giây; tự bắn kẻ địch hợp lệ có đường ngắm trong 11 khối mỗi giây. Dùng lại để thu hồi; duy trì tốn linh lực.",
+            "cooldown": "10s",
+            "cost": {
+              "spirituality": "18 * cost_scale()"
+            }
+          },
+          {
+            "id": "savant_artisan_temper",
+            "vi": "Gia Cường Cơ Khí",
+            "type": "active",
+            "desc_vi": "Gia cường bản thân và một đồng minh đang ngắm trong 8 khối suốt 10 giây: tăng tối đa 6 giáp, 3,5 sát thương cận chiến và Đào Nhanh.",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "16 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Thiên Văn Học Gia",
+        "stats": {
+          "max_health": 10
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "savant_false_constellations",
+            "vi": "Chòm Sao Giả",
+            "type": "active",
+            "desc_vi": "Dựng vùng tinh tượng bán kính 6 khối trong 8 giây; mỗi giây ép kẻ địch bằng trọng lực và Chậm II. Bảo hộ nhận Kháng Cự I và Rơi Chậm; dùng lại để hủy.",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "24 * cost_scale()"
+            }
+          },
+          {
+            "id": "savant_star_curses",
+            "vi": "Tinh Quang Nguyền Rủa",
+            "type": "active",
+            "desc_vi": "Đánh mục tiêu đang ngắm trong 18 khối (tăng theo trình tự), cần đường ngắm. Gây sát thương phép kèm Yếu I và Chậm I trong 4 giây; trời đêm thoáng tăng 12% sát thương, tối đa 31.",
+            "cooldown": "6s",
+            "cost": {
+              "spirituality": "22 * cost_scale()"
             }
           }
         ]
@@ -2226,6 +3546,66 @@
             }
           }
         ]
+      },
+      {
+        "seq": 6,
+        "vi": "Âm Mưu Gia",
+        "stats": {
+          "max_health": 8
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "hunter_flame_transformation",
+            "vi": "Hóa Lửa",
+            "type": "active",
+            "desc_vi": "Dạng lửa 1,8 giây, lướt 12–20 khối theo hướng nhìn; kháng nhiệt, dừng trước vật cản.",
+            "cooldown": "6s",
+            "cost": {
+              "spirituality": "20 * cost_scale()"
+            }
+          },
+          {
+            "id": "hunter_blazing_spear",
+            "vi": "Giáo Lửa",
+            "type": "active",
+            "desc_vi": "Giáo lửa nén đặc xuyên về phía mục tiêu.",
+            "cooldown": "2s",
+            "cost": {
+              "spirituality": "15 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Người Thu Hoạch",
+        "stats": {
+          "max_health": 12
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "hunter_weakness_investigation",
+            "vi": "Dò Điểm Yếu",
+            "type": "active",
+            "desc_vi": "Đánh dấu điểm yếu cho đòn Thu Hoạch tiếp theo.",
+            "cooldown": "3s",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            }
+          },
+          {
+            "id": "hunter_cull",
+            "vi": "Thu Hoạch",
+            "type": "active",
+            "desc_vi": "Tấn công điểm yếu; tiêu thụ dấu ấn để tăng sát thương một lần.",
+            "cooldown": "6s",
+            "cost": {
+              "spirituality": "24 * cost_scale()"
+            }
+          }
+        ]
       }
     ]
   },
@@ -2382,6 +3762,76 @@
             "cooldown": "6s",
             "cost": {
               "spirituality": "9 * cost_scale()"
+            }
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "vi": "Thư Ký Quan",
+        "stats": {
+          "max_health": 6
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "apprentice_record",
+            "vi": "Ghi Chép",
+            "type": "active",
+            "desc_vi": "Quan sát trong 8 giây (tầm 20 khối, có đường ngắm) để chép 1 kỹ năng chủ động LOTM của Beyonder khác vào Sổ Tay Linh Tính (tối đa 3 trang ở Danh sách 6, 4 trang ở Danh sách 5).",
+            "cooldown": "8s",
+            "cost": {
+              "spirituality": "14 * cost_scale()"
+            }
+          },
+          {
+            "id": "apprentice_scribe_release",
+            "vi": "Phóng Thích Trang Ghi",
+            "type": "active",
+            "desc_vi": "Thi triển kỹ năng đang chọn trong Sổ Tay Linh Tính với uy lực trần Thư Ký Quan (80% ở Danh sách 6, 95% ở Danh sách 5) và tiêu hao trang ghi đó.",
+            "cooldown": "4s",
+            "cost": {
+              "spirituality": "16 * cost_scale()"
+            }
+          },
+          {
+            "id": "apprentice_scribe_cycle",
+            "vi": "Lật Trang Ghi",
+            "type": "active",
+            "desc_vi": "Chuyển sang trang kỹ năng tiếp theo trong Sổ Tay Linh Tính mà không tốn linh lực.",
+            "cooldown": "0.5s",
+            "cost": {
+              "spirituality": 0
+            }
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "vi": "Lữ Hành Gia",
+        "stats": {
+          "max_health": 8
+        },
+        "acting": [],
+        "abilities": [
+          {
+            "id": "apprentice_blink",
+            "vi": "Thiểm Hiện",
+            "type": "active",
+            "desc_vi": "Bước nhảy không gian tức thời tối đa 12 khối theo hướng ngắm tới mặt đất an toàn trong vùng đã tải.",
+            "cooldown": "3s",
+            "cost": {
+              "spirituality": "12 * cost_scale()"
+            }
+          },
+          {
+            "id": "apprentice_travelers_gate",
+            "vi": "Cánh Cổng Lữ Hành",
+            "type": "active",
+            "desc_vi": "Ngồi (Shift) + dùng kỹ năng để đặt tối đa 4 tọa độ neo Linh Giới; đứng dùng để mở Cánh Cổng Lữ Hành dịch chuyển tới điểm neo hợp lệ trong cùng thế giới (tối đa 1500 khối).",
+            "cooldown": "12s",
+            "cost": {
+              "spirituality": "28 * cost_scale()"
             }
           }
         ]

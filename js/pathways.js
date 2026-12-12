@@ -1,5 +1,5 @@
 import { abilityDescription,cooldownLabel,costLabel,escapeHTML as esc,orderedPathways,pathwayMatches,routeFor,validatePathways } from "./pathways-data.js";
-import { pathwaySymbol,mountOrbit } from "./pathways-orbit.js?v=035-icons";
+import { pathwaySymbol,mountOrbit } from "./pathways-orbit.js?v=035-levels";
 
 const $=id=>document.getElementById(id);
 const tones=new Set(["violet","gold","ember","night","tide","rose"]);
@@ -49,11 +49,11 @@ function renderDetail(route) {
     <div class="pw-detail-body">
       ${profile.suitedFor?`<p class="pw-suited"><strong>Phù hợp với</strong><br>${esc(profile.suitedFor)}</p>`:""}
       <p class="eyebrow">HÀNH TRÌNH THĂNG TIẾN</p>
-      <nav class="pw-sequence-nav" aria-label="Chọn Danh sách">${seqs.map(s=>`<a href="#${path.id}/${s.seq}" ${s.seq===seq.seq?'aria-current="true"':""}>Danh sách ${s.seq}</a>`).join("")}</nav>
+      <nav class="pw-sequence-nav" aria-label="Chọn Danh sách">${seqs.map(s=>`<a href="#${path.id}/${s.seq}" ${s.seq===seq.seq?'aria-current="true"':""}><span class="pw-seq-number">DS${s.seq}</span><span class="pw-seq-label">${esc(s.vi)}</span></a>`).join("")}</nav>
       <div class="pw-sequence-title"><h3>Danh sách ${seq.seq} · ${esc(seq.vi)}</h3>${seq.en?`<span class="muted" lang="en">${esc(seq.en)}</span>`:""}</div>
       <ul class="pw-stat-list" aria-label="Chỉ số cộng">${stats.length?stats.map(([key,value])=>`<li>${value>=0?"+":""}${Number(value).toLocaleString("vi-VN",{maximumFractionDigits:5})} ${esc(display.statLabels?.[key]||key)}</li>`).join(""):'<li>Không có chỉ số cộng riêng được ghi nhận</li>'}</ul>
       <section class="pw-acting" aria-labelledby="pathwayActingTitle"><h4 id="pathwayActingTitle">Nhập vai để tăng Tiêu hóa</h4>
-        <ul>${tasks.map(task=>`<li>${esc(task.vi)}${task.desc?` — ${esc(task.desc)}`:""}</li>`).join("")||"<li>Chưa có hướng dẫn nhập vai cho bậc này.</li>"}</ul>
+        <ul>${tasks.map(task=>`<li>${esc(task.vi)}${task.desc?` — ${esc(task.desc)}`:""}</li>`).join("")||"<li>Hướng dẫn nhập vai bậc này chưa được công bố trên web.</li>"}</ul>
         <div class="pw-actions">${actions.map(action=>`<span>${esc(display.actionLabels?.[action]||action)}</span>`).join("")}</div>
       </section>
       <div class="pw-skill-heading"><h3 class="pw-ability-heading">Kỹ năng</h3><div class="pw-skill-switch" role="group" aria-label="Phạm vi kỹ năng"><button type="button" aria-pressed="true" data-skill-mode="new">Mới mở · ${seq.abilities.length}</button><button type="button" aria-pressed="false" data-skill-mode="all">Đã có · ${acquired.length}</button></div></div>
@@ -83,7 +83,11 @@ function syncHash() {
   if(!hadOpen)dialog.showModal();
   else {
     if(sequenceFocused)dialog.querySelector('.pw-sequence-nav [aria-current="true"]').focus({preventScroll:true});
-    $("pathwayDetailTitle").scrollIntoView({block:"start",behavior:"instant"});
+    if(!sequenceFocused){$("pathwayDetailTitle").scrollIntoView({block:"start",behavior:"instant"});}
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      dialog.querySelector('.pw-sequence-title')?.animate([{opacity:.45,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:320,easing:'ease-out'});
+      [...dialog.querySelectorAll('.pw-skill')].slice(0,8).forEach((card,i)=>card.animate([{opacity:.3,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:280,delay:i*26,easing:'ease-out',fill:'backwards'}));
+    }
   }
 }
 

@@ -86,10 +86,10 @@ Nguồn từng ảnh được ghi trong `assets/pathways/SOURCES.md`. Hình tả
 ## Bản công khai 035
 
 Dữ liệu trên trang được trích từ bản 035 theo danh sách trường cho phép:
-tên, vai trò, gợi ý chơi, Danh sách 9–7, chỉ số cộng, mục nhập vai và kỹ năng.
+tên, vai trò, gợi ý chơi, Danh sách 9–5, chỉ số cộng và kỹ năng. Mục nhập vai chỉ công bố ở DS9–7.
 Giữ ID Con Đường và liên kết dạng `#seer/7`. Mục **Đã có** cộng các kỹ năng
 được mở ở bậc hiện tại và ở các bậc có số lớn hơn, loại ID trùng lặp.
 
-Không commit gói bàn giao, công thức, nghi thức, dữ liệu Danh sách 6–5 hoặc
+Không commit gói bàn giao, công thức, nghi thức, hướng dẫn nhập vai DS6–5 hoặc
 biểu tượng mới chưa rõ quyền sử dụng. Bốn Con Đường bổ sung dùng PNG tương ứng từ gói 035.
 Cẩm nang vẫn đọc JSON tĩnh; cấu hình Supabase của xếp hạng giữ nguyên.

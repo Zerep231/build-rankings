@@ -92,3 +92,25 @@
 .pw-node-symbol .pw-symbol-image.pw-symbol-pixel,
 .pw-preview-symbol .pw-symbol-image.pw-symbol-pixel,
 .pw-orbit-node[aria-pressed=true] .pw-symbol-image.pw-symbol-pixel{filter:none;opacity:1;scale:1}
+
+/* Chòm sao chỉ vẽ khi đổi nghề; không có vòng quay liên tục. */
+.pw-constellation{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible;color:var(--selected-color,#86e5c5)}
+.pw-constellation-outline,.pw-constellation-ray{fill:none;stroke:currentColor;stroke-width:1px;vector-effect:non-scaling-stroke}
+.pw-constellation-outline{opacity:.19}
+.pw-constellation-ray{opacity:0;stroke-dasharray:1;stroke-dashoffset:0;stroke-width:1.5px}
+.pw-constellation-ray.is-active{opacity:.78}
+.pw-dialog .pw-sequence-nav{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:.4rem;isolation:isolate}
+.pw-dialog .pw-sequence-nav:before{content:'';position:absolute;z-index:-1;top:1.32rem;left:9%;right:9%;height:1px;background:var(--panel-line)}
+.pw-dialog .pw-sequence-nav a{display:grid;justify-items:center;align-content:start;gap:.27rem;min-width:0;text-align:center;padding:.18rem .25rem .55rem;border-radius:.75rem;border-color:transparent;font-size:.72rem;line-height:1.3}
+.pw-dialog .pw-sequence-nav a:hover{background:var(--pw-tint)}
+.pw-seq-number{display:grid;place-items:center;min-width:2.35rem;height:2.35rem;padding:0 .2rem;border-radius:50%;background:var(--panel);border:1px solid var(--panel-line);font-variant-numeric:tabular-nums}
+.pw-seq-label{overflow-wrap:anywhere}
+.pw-dialog .pw-sequence-nav a[aria-current=true] .pw-seq-number{background:var(--pw-accent);border-color:var(--pw-accent);color:white;box-shadow:0 0 0 .22rem var(--pw-tint)}
+.pw-dialog .pw-skill{border-radius:.85rem;border-left:3px solid var(--pw-accent)}
+@media(max-width:760px){
+  .pw-constellation{display:none}
+  .pw-dialog .pw-sequence-nav{grid-template-columns:minmax(0,1fr);gap:.3rem}
+  .pw-dialog .pw-sequence-nav:before{top:1rem;bottom:1rem;left:1.5rem;right:auto;width:1px;height:auto}
+  .pw-dialog .pw-sequence-nav a{display:flex;align-items:center;justify-content:flex-start;gap:.6rem;min-height:44px;text-align:left;padding:.15rem .35rem}
+}
+.pw-orbit-expanded .pw-constellation{display:none}

@@ -16,10 +16,20 @@ export function mountOrbit(paths,profiles) {
   const colors={violet:'#c6a4ff',gold:'#e5c879',ember:'#ff9a79',night:'#a5baff',tide:'#80dfcf',rose:'#f5a4d2'};
   root.innerHTML=paths.map((p,i)=>`<button type="button" class="pw-orbit-node" data-orbit-index="${i}" aria-label="Xem trước ${esc(p.vi)}" aria-pressed="${i===0}" tabindex="${i===0?0:-1}"><span class="pw-node-symbol">${pathwaySymbol(p,profiles[p.id],true)}</span><span class="pw-node-label">${esc(p.vi)}</span></button>`).join('');
   const buttons=[...root.children];
-  buttons.forEach((button,i)=>{
+  const map=root.parentElement.querySelector('.pw-constellation');
+  const points=paths.map((_,i)=>{
     const angle=2*Math.PI*i/paths.length-Math.PI/2;
-    button.style.setProperty('--orbit-x',`${50+46*Math.cos(angle)}%`);
-    button.style.setProperty('--orbit-y',`${50+44*Math.sin(angle)}%`);
+    return [50+46*Math.cos(angle),50+44*Math.sin(angle)];
+  });
+  if(map){
+    const outline=points.map(point=>point.join(',')).join(' ');
+    map.innerHTML='<polygon class="pw-constellation-outline" points="'+outline+'"/>'+points.map(([x,y])=>`<line class="pw-constellation-ray" x1="50" y1="50" x2="${x}" y2="${y}" pathLength="1"/>`).join('');
+  }
+  const rays=map?[...map.querySelectorAll('.pw-constellation-ray')]:[];
+  buttons.forEach((button,i)=>{
+    const [x,y]=points[i];
+    button.style.setProperty('--orbit-x',`${x}%`);
+    button.style.setProperty('--orbit-y',`${y}%`);
     button.style.setProperty('--node-color',colors[profiles[paths[i].id]?.tone]||colors.violet);
     button.style.setProperty('--arrival',`${Math.min(i*45,500)}ms`);
     button.addEventListener('click',()=>select(i));
@@ -29,6 +39,7 @@ export function mountOrbit(paths,profiles) {
   function select(index,focus=false) {
     selected=(index+paths.length)%paths.length;
     buttons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===selected));button.tabIndex=i===selected?0:-1;});
+    rays.forEach((ray,i)=>ray.classList.toggle('is-active',i===selected));
     const path=paths[selected],profile=profiles[path.id]||{};
     const level=Math.max(...path.seqs.map(s=>s.seq));
     const preview=document.getElementById('pathwayPreview');
@@ -38,6 +49,9 @@ export function mountOrbit(paths,profiles) {
     frame.style.setProperty('--selected-color',colors[profile.tone]||colors.violet);
     const motion=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(motion){
+      rays.forEach(ray=>ray.getAnimations().forEach(animation=>animation.cancel()));
+      rays[selected]?.animate([{strokeDashoffset:1,opacity:.1},{strokeDashoffset:0,opacity:.9}],{duration:520,easing:'cubic-bezier(.22,.75,.3,1)'});
+      buttons[selected].querySelector('.pw-node-symbol')?.animate([{scale:.87},{scale:1.12,offset:.65},{scale:1}],{duration:360,easing:'ease-out'});
       preview.querySelector('.pw-preview-symbol')?.animate([{opacity:.45,scale:.88},{opacity:1,scale:1}],{duration:360,easing:'cubic-bezier(.2,.7,.2,1)'});
       preview.querySelectorAll('h2,p,a').forEach((item,i)=>item.animate([{opacity:.15,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:240,delay:Math.min(i*24,85),easing:'ease-out',fill:'backwards'}));
       const glow=frame.querySelector('.pw-orbit-glow');
